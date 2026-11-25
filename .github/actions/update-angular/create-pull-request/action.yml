@@ -17,6 +17,10 @@ inputs:
     description: "Branch the pull request targets"
     required: false
     default: develop
+outputs:
+  number:
+    description: "Number of the pull request"
+    value: ${{ steps.create.outputs.number }}
 runs:
   using: "composite"
   steps:
