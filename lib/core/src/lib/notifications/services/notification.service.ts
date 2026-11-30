@@ -17,7 +17,7 @@
 
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { Injectable, inject } from '@angular/core';
-import { MatSnackBar, MatSnackBarRef, MatSnackBarConfig } from '@angular/material/snack-bar';
+import { MAT_SNACK_BAR_DEFAULT_OPTIONS, MatSnackBar, MatSnackBarRef, MatSnackBarConfig } from '@angular/material/snack-bar';
 import { TranslationService } from '../../translation/translation.service';
 import { Subject } from 'rxjs';
 import { NotificationModel } from '../models/notification.model';
@@ -36,6 +36,7 @@ export class NotificationService {
     private readonly snackBar = inject(MatSnackBar);
     private readonly translationService = inject(TranslationService);
     private readonly liveAnnouncer = inject(LiveAnnouncer);
+    private readonly snackBarDefaults = inject(MAT_SNACK_BAR_DEFAULT_OPTIONS);
 
     notifications$: Subject<NotificationModel> = new Subject();
 
@@ -168,25 +169,30 @@ export class NotificationService {
         const translatedAction: string = this.translationService.instant(action, interpolateArgs);
         const createNotification = this.getNotificationCreator(config);
         this.notifications$.next(createNotification(translatedMessage));
-        const requestedPoliteness = typeof config === 'object' ? config.politeness : undefined;
+        const requestedPoliteness = (typeof config === 'object' ? config.politeness : undefined) ?? this.snackBarDefaults.politeness;
+        const customAnnouncement = typeof config === 'object' ? config.announcementMessage : undefined;
+        const data = {
+            actionLabel: translatedAction,
+            actionIcon: 'close',
+            actionIconAriaLabel: 'CLOSE',
+            message: translatedMessage,
+            showAction: true,
+            callActionOnIconClick: false,
+            ...(typeof config === 'object' ? config.data : {})
+        };
         const snackBarRef = this.snackBar.openFromComponent<SnackbarContentComponent, SnackBarData>(SnackbarContentComponent, {
             ...(typeof config === 'number' && { duration: config }),
             panelClass: INFO_SNACK_CLASS,
             ...(typeof config === 'object' ? config : {}),
-            // The snackbar content is not a live region: the message is announced below, without the close button
+            // The snackbar content is not a live region: the message is announced below, without the close button.
+            // Material would also announce announcementMessage with politeness 'off', replacing our announcement.
             politeness: 'off',
-            data: {
-                actionLabel: translatedAction,
-                actionIcon: 'close',
-                actionIconAriaLabel: 'CLOSE',
-                message: translatedMessage,
-                showAction: true,
-                callActionOnIconClick: false,
-                ...(typeof config === 'object' ? config.data : {})
-            }
+            announcementMessage: undefined,
+            data
         });
 
-        this.announce(translatedMessage, translatedAction, requestedPoliteness);
+        // The action label is only announced when the action button is shown
+        this.announce(customAnnouncement || translatedMessage, data.showAction ? translatedAction : undefined, requestedPoliteness);
 
         return snackBarRef;
     }

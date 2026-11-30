@@ -18,7 +18,7 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { Component, inject as inject_1 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatSnackBarConfig, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MAT_SNACK_BAR_DEFAULT_OPTIONS, MatSnackBarConfig, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSnackBarHarness } from '@angular/material/snack-bar/testing';
 import { NotificationService } from './notification.service';
 import { TranslationService } from '../../translation/translation.service';
@@ -161,6 +161,34 @@ describe('NotificationService', () => {
             fixture.componentInstance.notificationService.openSnackMessage('Test notification', { politeness: 'off' });
 
             expect(liveAnnouncer.announce).not.toHaveBeenCalled();
+        });
+
+        it('should announce with the default politeness of the app when the caller does not give one', () => {
+            TestBed.inject(MAT_SNACK_BAR_DEFAULT_OPTIONS).politeness = 'assertive';
+
+            fixture.componentInstance.notificationService.openSnackMessage('Test notification');
+
+            expect(liveAnnouncer.announce).toHaveBeenCalledOnceWith('Test notification', 'assertive');
+        });
+
+        it('should not announce when the default politeness of the app is off', () => {
+            TestBed.inject(MAT_SNACK_BAR_DEFAULT_OPTIONS).politeness = 'off';
+
+            fixture.componentInstance.notificationService.openSnackMessage('Test notification');
+
+            expect(liveAnnouncer.announce).not.toHaveBeenCalled();
+        });
+
+        it('should announce the custom announcement message of the caller', () => {
+            fixture.componentInstance.notificationService.openSnackMessage('Test notification', { announcementMessage: 'Custom announcement' });
+
+            expect(liveAnnouncer.announce).toHaveBeenCalledOnceWith('Custom announcement', 'polite');
+        });
+
+        it('should not announce the action label when the action is not visible', () => {
+            fixture.componentInstance.notificationService.showError('Test notification', 'TestWarn', null, false);
+
+            expect(liveAnnouncer.announce).toHaveBeenCalledOnceWith('Test notification', 'polite');
         });
     });
 
