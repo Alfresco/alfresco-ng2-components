@@ -27,11 +27,12 @@ import {
 } from '@alfresco/adf-core';
 import {
     AfterContentInit,
+    ChangeDetectionStrategy,
+    ChangeDetectorRef,
     Component,
     ContentChild,
     EventEmitter,
     Input,
-    NgZone,
     OnChanges,
     Output,
     SimpleChanges,
@@ -58,13 +59,14 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     ],
     styleUrls: ['./process-attachment-list.component.scss'],
     templateUrl: './process-attachment-list.component.html',
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProcessAttachmentListComponent implements OnChanges, AfterContentInit {
     private readonly processContentService = inject(ProcessContentService);
     private readonly downloadService = inject(DownloadService);
     private readonly thumbnailService = inject(ThumbnailService);
-    private readonly ngZone = inject(NgZone);
+    private readonly cdr = inject(ChangeDetectorRef);
 
     @ContentChild(EmptyListComponent)
     emptyTemplate: EmptyListComponent;
@@ -119,27 +121,25 @@ export class ProcessAttachmentListComponent implements OnChanges, AfterContentIn
 
     reset() {
         this.attachments = [];
+        this.cdr.markForCheck();
     }
 
     reload(): void {
-        this.ngZone.run(() => {
-            this.loadAttachmentsByProcessInstanceId(this.processInstanceId);
-        });
+        this.loadAttachmentsByProcessInstanceId(this.processInstanceId);
     }
 
     add(content: any): void {
-        this.ngZone.run(() => {
-            this.attachments = [
-                ...this.attachments,
-                {
-                    id: content.id,
-                    name: content.name,
-                    created: content.created,
-                    createdBy: content.createdBy.firstName + ' ' + content.createdBy.lastName,
-                    icon: this.thumbnailService.getMimeTypeIcon(content.mimeType)
-                }
-            ];
-        });
+        this.attachments = [
+            ...this.attachments,
+            {
+                id: content.id,
+                name: content.name,
+                created: content.created,
+                createdBy: content.createdBy.firstName + ' ' + content.createdBy.lastName,
+                icon: this.thumbnailService.getMimeTypeIcon(content.mimeType)
+            }
+        ];
+        this.cdr.markForCheck();
     }
 
     onShowRowActionsMenu(event: any) {
@@ -207,6 +207,7 @@ export class ProcessAttachmentListComponent implements OnChanges, AfterContentIn
         if (processInstanceId) {
             this.reset();
             this.isLoading = true;
+            this.cdr.markForCheck();
             const isRelatedContent = 'true';
             this.processContentService.getProcessRelatedContent(processInstanceId, { isRelatedContent }).subscribe(
                 (res) => {
@@ -219,10 +220,12 @@ export class ProcessAttachmentListComponent implements OnChanges, AfterContentIn
                     }));
                     this.success.emit(this.attachments);
                     this.isLoading = false;
+                    this.cdr.markForCheck();
                 },
                 (err) => {
                     this.error.emit(err);
                     this.isLoading = false;
+                    this.cdr.markForCheck();
                 }
             );
         }
@@ -233,6 +236,7 @@ export class ProcessAttachmentListComponent implements OnChanges, AfterContentIn
             this.processContentService.deleteRelatedContent(contentId).subscribe(
                 () => {
                     this.attachments = this.attachments.filter((content) => content.id !== contentId);
+                    this.cdr.markForCheck();
                 },
                 (err) => {
                     this.error.emit(err);
