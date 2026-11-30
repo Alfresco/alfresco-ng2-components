@@ -19,6 +19,7 @@ import { SimpleChange, Component, DebugElement } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { of, Subscription, throwError } from 'rxjs';
+import { EmptyListComponent, EmptyListHeaderDirective } from '@alfresco/adf-core';
 import { TaskAttachmentListComponent } from './task-attachment-list.component';
 import { mockEmittedTaskAttachments, mockTaskAttachments } from '../../testing/mock/task/task-attachments.mock';
 import { ProcessContentService } from '../../form/services/process-content.service';
@@ -300,7 +301,7 @@ describe('TaskAttachmentList', () => {
             </adf-empty-list>
         </adf-task-attachment-list>
     `,
-    standalone: false
+    imports: [TaskAttachmentListComponent, EmptyListComponent, EmptyListHeaderDirective]
 })
 class CustomEmptyTemplateComponent {}
 
@@ -309,7 +310,7 @@ describe('Custom CustomEmptyTemplateComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            declarations: [CustomEmptyTemplateComponent]
+            imports: [CustomEmptyTemplateComponent]
         });
         fixture = TestBed.createComponent(CustomEmptyTemplateComponent);
         fixture.detectChanges();
@@ -319,10 +320,7 @@ describe('Custom CustomEmptyTemplateComponent', () => {
         fixture.destroy();
     });
 
-    it('should render the custom template', async () => {
-        fixture.detectChanges();
-        await fixture.whenStable();
-
+    it('should render the custom template after only the initial render', () => {
         const title: DebugElement[] = fixture.debugElement.queryAll(By.css('[adf-empty-list-header]'));
         expect(title.length).toBe(1);
         expect(title[0].nativeElement.innerText).toBe('Custom header');

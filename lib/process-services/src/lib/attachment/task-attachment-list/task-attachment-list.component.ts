@@ -114,6 +114,7 @@ export class TaskAttachmentListComponent implements OnChanges, AfterContentInit 
     ngAfterContentInit() {
         if (this.emptyTemplate) {
             this.hasCustomTemplate = true;
+            this.cdr.markForCheck();
         }
     }
 

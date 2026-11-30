@@ -116,6 +116,7 @@ export class ProcessAttachmentListComponent implements OnChanges, AfterContentIn
     ngAfterContentInit() {
         if (this.emptyTemplate) {
             this.hasCustomTemplate = true;
+            this.cdr.markForCheck();
         }
     }
 

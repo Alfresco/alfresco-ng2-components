@@ -279,10 +279,7 @@ describe('Custom CustomEmptyTemplateComponent', () => {
         fixture.destroy();
     });
 
-    it('should render the custom template', async () => {
-        fixture.detectChanges();
-        await fixture.whenStable();
-
+    it('should render the custom template after only the initial render', () => {
         const title: any = fixture.debugElement.queryAll(By.css('[adf-empty-list-header]'));
         expect(title.length).toBe(1);
         expect(title[0].nativeElement.innerText).toBe('Custom header');
