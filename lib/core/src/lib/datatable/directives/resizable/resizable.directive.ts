@@ -91,7 +91,9 @@ export class ResizableDirective implements OnInit, OnDestroy {
 
     constructor() {
         this.pointerDown = new Observable((observer: Observer<IResizeMouseEvent>) => {
-            this.unsubscribeMouseDown = this.renderer.listen('document', 'mousedown', (event: MouseEvent) => observer.next(event));
+            this.zone.runOutsideAngular(() => {
+                this.unsubscribeMouseDown = this.renderer.listen('document', 'mousedown', (event: MouseEvent) => observer.next(event));
+            });
         }).pipe(share());
 
         this.pointerMove = new Observable((observer: Observer<IResizeMouseEvent>) => {
@@ -101,7 +103,9 @@ export class ResizableDirective implements OnInit, OnDestroy {
         }).pipe(share());
 
         this.pointerUp = new Observable((observer: Observer<IResizeMouseEvent>) => {
-            this.unsubscribeMouseUp = this.renderer.listen('document', 'mouseup', (event: MouseEvent) => observer.next(event));
+            this.zone.runOutsideAngular(() => {
+                this.unsubscribeMouseUp = this.renderer.listen('document', 'mouseup', (event: MouseEvent) => observer.next(event));
+            });
         }).pipe(share());
     }
 

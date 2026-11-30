@@ -196,32 +196,39 @@ describe('ResizableDirective', () => {
         expect(changeDetectorRefMock.markForCheck).toHaveBeenCalledTimes(1);
     });
 
-    it('should register only the document mousemove listener outside Angular zone', () => {
+    it('should register document mouse listeners outside Angular zone', () => {
+        rendererMock.listen.calls.reset();
         const zone = TestBed.inject(NgZone);
-        const runOutsideAngularSpy = spyOn(zone, 'runOutsideAngular').and.callThrough();
-        const listenedOutside: string[] = [];
+        const listenedInsideAngularZone: string[] = [];
         rendererMock.listen.and.callFake((_target: string, eventName: string) => {
-            if (runOutsideAngularSpy.calls.count() > listenedOutside.length) {
-                listenedOutside.push(eventName);
+            if (NgZone.isInAngularZone()) {
+                listenedInsideAngularZone.push(eventName);
             }
             return () => {};
         });
 
-        const newDirective = runInInjectionContext(
-            Injector.create({
-                providers: [
-                    { provide: Renderer2, useValue: renderer },
-                    { provide: ElementRef, useValue: element },
-                    { provide: ChangeDetectorRef, useValue: changeDetectorRefMock }
-                ],
-                parent: TestBed.inject(Injector)
-            }),
-            () => new ResizableDirective()
-        );
-        newDirective.ngOnInit();
-        newDirective.mousedown.next({ ...new MouseEvent('mousedown'), resize: true });
+        zone.run(() => {
+            const newDirective = runInInjectionContext(
+                Injector.create({
+                    providers: [
+                        { provide: Renderer2, useValue: renderer },
+                        { provide: ElementRef, useValue: element },
+                        { provide: ChangeDetectorRef, useValue: changeDetectorRefMock }
+                    ],
+                    parent: TestBed.inject(Injector)
+                }),
+                () => new ResizableDirective()
+            );
+            newDirective.ngOnInit();
+            newDirective.mousedown.next({ ...new MouseEvent('mousedown'), resize: true });
+        });
 
-        expect(runOutsideAngularSpy).toHaveBeenCalledTimes(1);
-        expect(listenedOutside).toEqual(['mousemove']);
+        expect(
+            rendererMock.listen.calls
+                .allArgs()
+                .map(([, eventName]) => eventName)
+                .sort()
+        ).toEqual(['mousedown', 'mousemove', 'mouseup']);
+        expect(listenedInsideAngularZone).toEqual([]);
     });
 });
