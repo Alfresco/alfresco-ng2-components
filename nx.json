@@ -13,6 +13,9 @@
       "cache": true,
       "outputs": ["{workspaceRoot}/coverage/{projectName}"]
     },
+    "test-zoneless": {
+      "cache": true
+    },
     "stylelint": {
       "cache": true
     },

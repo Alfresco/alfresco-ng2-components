@@ -62,10 +62,8 @@ export class ResizeHandleDirective implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
-        this.zone.runOutsideAngular(() => {
-            this.unlistenMouseDown = this.renderer.listen(this.element.nativeElement, 'mousedown', (mouseDownEvent: MouseEvent) => {
-                this.onMousedown(mouseDownEvent);
-            });
+        this.unlistenMouseDown = this.renderer.listen(this.element.nativeElement, 'mousedown', (mouseDownEvent: MouseEvent) => {
+            this.onMousedown(mouseDownEvent);
         });
     }
 
@@ -81,8 +79,10 @@ export class ResizeHandleDirective implements OnInit, OnDestroy {
         }
 
         if (!this.unlistenMouseMove) {
-            this.unlistenMouseMove = this.renderer.listen(this.element.nativeElement, 'mousemove', (mouseMoveEvent: MouseEvent) => {
-                this.onMousemove(mouseMoveEvent);
+            this.zone.runOutsideAngular(() => {
+                this.unlistenMouseMove = this.renderer.listen(this.element.nativeElement, 'mousemove', (mouseMoveEvent: MouseEvent) => {
+                    this.onMousemove(mouseMoveEvent);
+                });
             });
         }
 
