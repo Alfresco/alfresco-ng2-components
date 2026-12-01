@@ -168,6 +168,17 @@ describe('LayoutContainerComponent', () => {
         });
     });
 
+    describe('main content', () => {
+        it('should not be in tab key navigation order', () => {
+            fixture.detectChanges();
+
+            const main: HTMLElement = unitTestingUtils.getByDataAutomationId('adf-main-content').nativeElement;
+
+            expect(main).toBeTruthy();
+            expect(main.getAttribute('tabindex')).toBe('-1');
+        });
+    });
+
     describe('toggleMenu()', () => {
         let sidenav: MatSidenavHarness;
 
