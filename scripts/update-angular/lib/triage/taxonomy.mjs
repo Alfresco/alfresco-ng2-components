@@ -102,6 +102,7 @@ export const ERROR_CLASSES = {
     'infra-network': { category: 'infrastructure', title: 'Network failure' },
     'infra-package-manager': { category: 'infrastructure', title: 'Package manager failure' },
     'infra-cancelled': { category: 'infrastructure', title: 'Step cancelled or timed out' },
+    'infra-stale-validation': { category: 'infrastructure', title: 'Validation from an outdated commit' },
     'update-stage-failed': { category: 'infrastructure', title: 'Update stage failed' },
     unparsed: { category: 'unclassified', title: 'Output that resisted parsing' },
     'step-failed-without-errors': { category: 'unclassified', title: 'Step failed without a recognised error' }

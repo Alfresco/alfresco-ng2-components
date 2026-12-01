@@ -30,11 +30,13 @@ const UPDATE_STAGES = [
     'update-angular-packages',
     'align-peers',
     'run-migrations',
+    'format-and-check',
     'lockfile',
     'peers',
     'available-releases',
     'clean-overrides'
 ];
+const HEAD_BOUND_CHECKS = /^(?:build|lint|test-.+)$/;
 const CONFIG_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'triage-config.json');
 const SOURCE_CONTEXT_LINES = 2;
 
@@ -74,7 +76,7 @@ function readLog(name, validationDir, fullLogsDir) {
  * @param fullLogsDir directory with the full logs of the failed steps
  * @returns steps with their name, outcome, log and whether they are update stages
  */
-function readSteps(validationDir, fullLogsDir) {
+function readSteps(validationDir, fullLogsDir, headSha) {
     if (!fs.existsSync(validationDir)) {
         return [];
     }
@@ -85,10 +87,14 @@ function readSteps(validationDir, fullLogsDir) {
         .sort()
         .map((file) => {
             const name = path.basename(file, '.status');
+            const sha = readIfExists(path.join(validationDir, `${name}.sha`)).trim();
+            const isStaleCheck = HEAD_BOUND_CHECKS.test(name) && sha !== headSha;
             return {
                 name,
-                outcome: readIfExists(path.join(validationDir, file)).trim(),
-                log: readLog(name, validationDir, fullLogsDir),
+                outcome: isStaleCheck ? 'outdated' : readIfExists(path.join(validationDir, file)).trim(),
+                log: isStaleCheck ? '' : readLog(name, validationDir, fullLogsDir),
+                sha,
+                headSha,
                 isUpdateStage: UPDATE_STAGES.includes(name)
             };
         });
@@ -137,7 +143,7 @@ function attachSource(result, workspaceRoot) {
  * @param result triage result
  * @param batches dispatched batches
  */
-function writeBatches(outDir, result, batches) {
+function writeBatches(outDir, result, batches, headSha) {
     const batchDir = path.join(outDir, 'batches');
     fs.mkdirSync(batchDir, { recursive: true });
 
@@ -149,7 +155,7 @@ function writeBatches(outDir, result, batches) {
                 fingerprints: records.map((record) => record.fingerprint),
                 playbookDetails: PLAYBOOKS[group.playbook]
             }));
-        fs.writeFileSync(path.join(batchDir, `${batch.id}.json`), `${JSON.stringify({ ...batch, escalations }, null, 2)}\n`);
+        fs.writeFileSync(path.join(batchDir, `${batch.id}.json`), `${JSON.stringify({ ...batch, headSha, escalations }, null, 2)}\n`);
     });
 }
 
@@ -160,21 +166,25 @@ function writeBatches(outDir, result, batches) {
  * @param fullLogsDir directory with the full logs of the failed steps
  * @param outDir directory to write triage.json, triage-report.md, matrix.json and batches/
  * @param budgetOverride escalation budget for this run, empty to keep the configured one
+ * @param headSha current head commit of the migration branch
  */
-function triageFailures(validationDir, fullLogsDir, outDir, budgetOverride) {
+function triageFailures(validationDir, fullLogsDir, outDir, budgetOverride, headSha) {
+    if (!/^[0-9a-f]{40}$/i.test(headSha ?? '')) {
+        throw new Error(`The current migration branch head must be a full commit SHA, got "${headSha}".`);
+    }
     const workspaceRoot = process.env.GITHUB_WORKSPACE ?? process.cwd();
     const config = readConfig(budgetOverride);
-    const result = triage(readSteps(validationDir, fullLogsDir), config, { workspaceRoot });
+    const result = triage(readSteps(validationDir, fullLogsDir, headSha), config, { workspaceRoot });
     const batches = result.status === 'aborted' ? { dispatched: [], deferred: [] } : createBatches(result, config);
 
     attachSource(result, workspaceRoot);
     fs.mkdirSync(outDir, { recursive: true });
-    writeBatches(outDir, result, batches.dispatched);
+    writeBatches(outDir, result, batches.dispatched, headSha);
     fs.writeFileSync(
         path.join(outDir, 'triage.json'),
-        `${JSON.stringify({ ...result, config, batches: batches.dispatched.map(({ records, ...batch }) => ({ ...batch, fingerprints: records.map((record) => record.fingerprint) })), deferredBatches: batches.deferred.map((batch) => batch.id) }, null, 2)}\n`
+        `${JSON.stringify({ ...result, headSha, config, batches: batches.dispatched.map(({ records, ...batch }) => ({ ...batch, headSha, fingerprints: records.map((record) => record.fingerprint) })), deferredBatches: batches.deferred.map((batch) => batch.id) }, null, 2)}\n`
     );
-    fs.writeFileSync(path.join(outDir, 'triage-report.md'), buildTriageReport(result, batches));
+    fs.writeFileSync(path.join(outDir, 'triage-report.md'), `<!-- triage-head-sha: ${headSha} -->\n\n${buildTriageReport(result, batches)}`);
     fs.writeFileSync(
         path.join(outDir, 'matrix.json'),
         JSON.stringify(batches.dispatched.map((batch) => ({ batch: batch.id, kind: batch.kind, timeout: batch.timeoutMinutes })))
