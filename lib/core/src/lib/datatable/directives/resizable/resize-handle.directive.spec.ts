@@ -120,7 +120,7 @@ describe('ResizeHandleDirective', () => {
             expect(renderer.listen).toHaveBeenCalledWith('document', 'mouseup', jasmine.any(Function));
         });
 
-        it('should register mousemove listener outside Angular zone', () => {
+        it('should run mousedown callback outside Angular zone', () => {
             const runOutsideAngularSpy = spyOn(TestBed.inject(NgZone), 'runOutsideAngular').and.callThrough();
 
             mousedownCallback(new MouseEvent('mousedown', { cancelable: true }));
