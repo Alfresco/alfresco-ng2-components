@@ -8,7 +8,7 @@
     @if (leftLabel()) {
         <adf-signal-left-label
             [target]="inputId()"
-            [text]="(definition().name ?? '' | translate) + ' (' + definition().dateDisplayFormat + ')'"
+            [text]="(definition().name ?? '' | translate) + displayFormatSuffix()"
             [required]="fieldRequired()"
         />
     }
@@ -16,7 +16,7 @@
         labelAutomationId="adf-date-widget-label"
         [formField]="field()"
         [inputId]="inputId()"
-        [label]="leftLabel() ? undefined : (definition().name ?? '' | translate) + ' (' + definition().dateDisplayFormat + ')'"
+        [label]="leftLabel() ? undefined : (definition().name ?? '' | translate) + displayFormatSuffix()"
         [placeholder]="definition().placeholder ?? ''"
         [tooltip]="definition().tooltip ?? ''"
         [displayFormat]="definition().dateDisplayFormat"

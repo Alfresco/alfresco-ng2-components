@@ -24,7 +24,8 @@ import { DateFieldValue } from '../../definition/form-definition.interface';
 import { SignalDateInputControlComponent } from './date-input-control.component';
 
 describe('SignalDateInputControlComponent', () => {
-    const dateInput = (fixture: ComponentFixture<SignalDateInputControlComponent>): HTMLInputElement => fixture.nativeElement.querySelector('input');
+    const dateInput = (fixture: ComponentFixture<SignalDateInputControlComponent>): HTMLInputElement =>
+        fixture.nativeElement.querySelector('[data-automation-id="adf-date-widget-input"]');
 
     const createControl = (value: DateFieldValue): ComponentFixture<SignalDateInputControlComponent> => {
         const fixture = TestBed.createComponent(SignalDateInputControlComponent);

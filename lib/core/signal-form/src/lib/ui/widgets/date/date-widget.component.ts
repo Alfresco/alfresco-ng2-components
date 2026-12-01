@@ -32,4 +32,5 @@ import { SignalFormWidget } from '../signal-form-widget';
 })
 export class SignalDateWidgetComponent extends SignalFormWidget<DateFieldValue> {
     protected readonly range = computed(() => dateFieldRange(this.definition()));
+    protected readonly displayFormatSuffix = computed(() => ` (${this.definition().dateDisplayFormat})`);
 }

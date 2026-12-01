@@ -23,7 +23,7 @@ import { createFieldsForm, errorText, renderWidget, typeInto } from '../../testi
 import { SignalDateWidgetComponent } from './date-widget.component';
 
 describe('SignalDateWidgetComponent', () => {
-    const dateInput = (element: HTMLElement): HTMLInputElement => element.querySelector('input');
+    const dateInput = (element: HTMLElement): HTMLInputElement => element.querySelector('[data-automation-id="adf-date-widget-input"]');
     const detectChangesTwice = (fixture: ComponentFixture<SignalDateWidgetComponent>): void => {
         fixture.detectChanges();
         fixture.detectChanges();
@@ -145,6 +145,15 @@ describe('SignalDateWidgetComponent', () => {
 
         expect(requiredBefore).toBeTrue();
         expect(requiredAfter).toBeFalse();
+    });
+
+    it('should show its label above the input, with the date format', () => {
+        const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date' }]);
+
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+        const labelText = fixture.nativeElement.querySelector('[data-automation-id="adf-date-widget-label"]')?.textContent;
+
+        expect(labelText).toBe('Due (D-M-YYYY)');
     });
 
     it('should show its label to the left, with the date format, when the form asks for it', () => {
