@@ -12,7 +12,7 @@
 
     <div>
         <div class="adf-container-full-width" [ngClass]="contentAnimationState?.value" [style.margin-left.px]="contentAnimationState?.params?.['margin-left']" [style.margin-right.px]="contentAnimationState?.params?.['margin-right']">
-            <ng-content select="[app-layout-content]" />
+            <main id="main-content" tabindex="-1"><ng-content select="[app-layout-content]" /></main>
         </div>
     </div>
 </mat-sidenav-container>
