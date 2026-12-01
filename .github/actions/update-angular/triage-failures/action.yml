@@ -5,6 +5,9 @@ inputs:
     description: "Maximum number of escalations for this run, empty to use triage-config.json"
     required: false
     default: ""
+  head-sha:
+    description: "Current head commit of the migration branch"
+    required: true
 outputs:
   status:
     description: "`completed`, or `aborted` when the escalation budget was exceeded"
@@ -12,6 +15,9 @@ outputs:
   matrix:
     description: "JSON list of the batches to analyse, with their kind and timeout"
     value: ${{ steps.triage.outputs.matrix }}
+  head-sha:
+    description: "Head commit that the triage was run against"
+    value: ${{ steps.triage.outputs.head-sha }}
 runs:
   using: "composite"
   steps:
@@ -33,12 +39,14 @@ runs:
       shell: bash
       env:
         ESCALATION_BUDGET: ${{ inputs.escalation-budget }}
+        HEAD_SHA: ${{ inputs.head-sha }}
       run: |
         OUT="$RUNNER_TEMP/triage"
-        STATUS=$(node scripts/update-angular/triage-failures.mjs "$RUNNER_TEMP/validation" "$RUNNER_TEMP/full-logs" "$OUT" "$ESCALATION_BUDGET")
+        STATUS=$(node scripts/update-angular/triage-failures.mjs "$RUNNER_TEMP/validation" "$RUNNER_TEMP/full-logs" "$OUT" "$ESCALATION_BUDGET" "$HEAD_SHA")
         {
           echo "status=$STATUS"
           echo "matrix=$(cat "$OUT/matrix.json")"
+          echo "head-sha=$HEAD_SHA"
         } >> "$GITHUB_OUTPUT"
         cat "$OUT/triage-report.md" >> "$GITHUB_STEP_SUMMARY"
     - name: Upload triage report
@@ -48,7 +56,8 @@ runs:
         path: |
           ${{ runner.temp }}/triage/triage-report.md
           ${{ runner.temp }}/triage/triage.json
-        retention-days: 7
+        retention-days: 30
+        overwrite: true
     - name: Upload agent batches
       if: ${{ steps.triage.outputs.status == 'completed' }}
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -56,4 +65,5 @@ runs:
         name: triage-batches
         path: ${{ runner.temp }}/triage/batches
         if-no-files-found: ignore
-        retention-days: 7
+        retention-days: 30
+        overwrite: true

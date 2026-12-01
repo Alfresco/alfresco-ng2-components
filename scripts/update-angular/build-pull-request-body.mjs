@@ -236,6 +236,8 @@ function buildPullRequestBody(bodyFile, validationDir, reportDir, version, runUr
     const steps = listSteps(rejectOutdated(readRecordedSteps(validationDir), headSha));
     const needsFixes = steps.some((step) => step.outcome !== 'success') || jobResults.some((result) => result !== 'success');
     const readReport = (file) => readIfExists(path.join(reportDir, file)).trim();
+    const triageReport = readReport('triage-report.md');
+    const currentTriageReport = triageReport.startsWith(`<!-- triage-head-sha: ${headSha} -->`) ? triageReport : '';
     const join = (sections) => `${sections.filter(Boolean).join('\n\n')}\n`;
 
     const head = [
@@ -248,7 +250,7 @@ function buildPullRequestBody(bodyFile, validationDir, reportDir, version, runUr
     const available = MAX_BODY_CHARS - join([...head, runLink]).length - SEPARATORS_ROOM_CHARS;
 
     const reports = shareBudget(
-        [readReport('triage-report.md'), readReport('migration-report.md'), readReport('peers.md'), readReport('overrides.md')],
+        [currentTriageReport, readReport('migration-report.md'), readReport('peers.md'), readReport('overrides.md')],
         available - MIN_DETAILS_CHARS
     );
     const reportsLength = reports.reduce((total, report) => total + report.length, 0);

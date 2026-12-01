@@ -36,6 +36,12 @@ const RULES = [
             `The update stopped at \`${record.step}\`, before the validation. The schematics did not run to completion, so this is not a residual migration error: the stage has to succeed first.`
     },
     {
+        id: 'positional/stale-validation',
+        when: (record) => record.errorClass === 'infra-stale-validation',
+        classification: BLOCKED,
+        rationale: () => 'The result belongs to another or unknown commit, so this check must be rerun on the current branch head.'
+    },
+    {
         id: 'positional/schematics-not-clean',
         when: (record, context) => !context.schematicsClean && VALIDATION_STEPS.test(record.step),
         classification: BLOCKED,
@@ -51,7 +57,7 @@ const RULES = [
             'TypeScript gives a direct temporary fix: set `ignoreDeprecations` to `6.0` in the affected compiler options. Removing `baseUrl` can be done separately.'
     },
     {
-        id: 'infrastructure',
+        id: 'infrastructure/other',
         when: (record) => record.category === 'infrastructure',
         classification: BLOCKED,
         rationale: (record) =>
@@ -213,6 +219,16 @@ export function collectRecords(steps, options = {}) {
                         message: `\`${step.name}\` was cancelled or timed out.`,
                         errorClass: 'infra-cancelled',
                         excerpt: tail
+                    })
+                );
+            } else if (step.outcome === 'outdated') {
+                records.push(
+                    createRecord({
+                        step: step.name,
+                        parser: 'step',
+                        code: 'stale-head',
+                        message: `\`${step.name}\` was checked on ${step.sha || 'a commit without a recorded SHA'}; the current branch head is ${step.headSha}.`,
+                        errorClass: 'infra-stale-validation'
                     })
                 );
             } else if (step.isUpdateStage) {

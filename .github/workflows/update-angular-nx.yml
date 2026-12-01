@@ -251,19 +251,23 @@ jobs:
 
   triage:
     name: "🩺 Triage failures"
-    needs: [migrate, clean-overrides, build, lint, unit-tests]
-    if: ${{ always() && needs.migrate.outputs.branch != '' }}
+    needs: [prepare, update-nx, update-angular, align-peers, run-migrations, format-and-check, clean-overrides, build, lint, test-matrix, unit-tests]
+    if: ${{ always() && needs.prepare.outputs.branch != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
       status: ${{ steps.triage.outputs.status }}
       matrix: ${{ steps.triage.outputs.matrix }}
+      head-sha: ${{ steps.triage.outputs.head-sha }}
     steps:
       - name: Checkout migration branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.migrate.outputs.branch }}
+          ref: ${{ needs.prepare.outputs.branch }}
           persist-credentials: false
+      - name: Read current branch head
+        id: head
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -273,6 +277,7 @@ jobs:
         uses: ./.github/actions/update-angular/triage-failures
         with:
           escalation-budget: ${{ inputs.escalation-budget }}
+          head-sha: ${{ steps.head.outputs.sha }}
       - name: Abort when the escalation budget is exceeded
         if: ${{ steps.triage.outputs.status == 'aborted' }}
         run: |
@@ -281,7 +286,7 @@ jobs:
 
   pull-request:
     name: "🔀 Open pull request"
-    needs: [prepare, update-nx, update-angular, align-peers, run-migrations, format-and-check, clean-overrides, migration-report, build, lint, test-matrix, unit-tests]
+    needs: [prepare, update-nx, update-angular, align-peers, run-migrations, format-and-check, clean-overrides, migration-report, build, lint, test-matrix, unit-tests, triage]
     if: ${{ always() && needs.prepare.result == 'success' }}
     runs-on: ubuntu-latest
     outputs:
@@ -317,6 +322,12 @@ jobs:
         with:
           name: peer-report
           path: report
+      - name: Download triage report
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: triage-report
+          path: report
       - name: Download validation results
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -335,13 +346,14 @@ jobs:
 
   triage-agents:
     name: "🤖 Dispatch triage agents"
-    needs: [migrate, triage, pull-request]
+    needs: [prepare, triage, pull-request]
     if: ${{ always() && needs.triage.outputs.status == 'completed' && needs.triage.outputs.matrix != '[]' && needs.pull-request.outputs.number != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       actions: write
       contents: read
+      pull-requests: read
     steps:
       - name: Dispatch one bounded agent invocation per batch
         env:
@@ -349,19 +361,26 @@ jobs:
           GH_REPO: ${{ github.repository }}
           MATRIX: ${{ needs.triage.outputs.matrix }}
           PR_NUMBER: ${{ needs.pull-request.outputs.number }}
-          BRANCH: ${{ needs.migrate.outputs.branch }}
+          BRANCH: ${{ needs.prepare.outputs.branch }}
+          HEAD_SHA: ${{ needs.triage.outputs.head-sha }}
           REF: ${{ github.ref_name }}
           RUN_ID: ${{ github.run_id }}
         run: |
+          COMMENTS=$(gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments" --jq '.[].body')
           jq -c '.[]' <<< "$MATRIX" | while read -r BATCH; do
             ID=$(jq -r '.batch' <<< "$BATCH")
             KIND=$(jq -r '.kind' <<< "$BATCH")
             TIMEOUT=$(jq -r '.timeout' <<< "$BATCH")
+            MARKER="### 🩺 Triage $ID — $HEAD_SHA"
+            if grep -Fq "$MARKER" <<< "$COMMENTS"; then
+              echo "Skipping $ID: triage comment already exists for $HEAD_SHA"
+              continue
+            fi
             WORKFLOW=update-angular-triage.lock.yml
             if [ "$KIND" = "parse-assist" ]; then
               WORKFLOW=update-angular-parse-assist.lock.yml
             fi
             echo "Dispatching $ID ($KIND, $TIMEOUT minutes) to $WORKFLOW"
             gh workflow run "$WORKFLOW" --ref "$REF" \
-              -f pull-request="$PR_NUMBER" -f run-id="$RUN_ID" -f batch="$ID" -f branch="$BRANCH" -f timeout-minutes="$TIMEOUT"
+              -f pull-request="$PR_NUMBER" -f run-id="$RUN_ID" -f batch="$ID" -f branch="$BRANCH" -f head-sha="$HEAD_SHA" -f timeout-minutes="$TIMEOUT"
           done

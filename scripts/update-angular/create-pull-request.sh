@@ -20,6 +20,9 @@ EXISTING=$(gh pr list --head "$BRANCH" --base "$BASE_BRANCH" --state open --json
 if [ -z "$EXISTING" ]; then
   # shellcheck disable=SC2086
   gh pr create --base "$BASE_BRANCH" --head "$BRANCH" --title "$TITLE" --body-file body.md $DRAFT_FLAG
+  NUMBER=$(gh pr list --head "$BRANCH" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number')
+  : "${NUMBER:?Could not find the pull request just created}"
+  echo "number=$NUMBER" >> "${GITHUB_OUTPUT:?}"
   exit 0
 fi
 
@@ -32,3 +35,5 @@ if [ "$STATE" == "draft" ] && [ "$IS_DRAFT" == "false" ]; then
 elif [ "$STATE" != "draft" ] && [ "$IS_DRAFT" == "true" ]; then
   gh pr ready "$NUMBER"
 fi
+
+echo "number=$NUMBER" >> "${GITHUB_OUTPUT:?}"
