@@ -25,6 +25,7 @@ runs:
   using: "composite"
   steps:
     - name: Create or update pull request
+      id: create
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.github-token }}
