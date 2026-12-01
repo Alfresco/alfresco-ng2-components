@@ -153,6 +153,11 @@
         "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "Toggle Menu"
       }
     },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
+      }
+    },
     "FILE_SIZE": {
       "BYTES": "Bytes",
       "KB": "KB",
