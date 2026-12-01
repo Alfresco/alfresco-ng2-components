@@ -16,7 +16,7 @@
  */
 
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { AppConfigService } from '@alfresco/adf-core';
+import { AppConfigService, UnitTestingUtils } from '@alfresco/adf-core';
 import { ShellLayoutComponent } from './shell.component';
 import { provideRouter, RouterModule } from '@angular/router';
 import { of } from 'rxjs';
@@ -29,6 +29,7 @@ describe('AppLayoutComponent', () => {
     let appConfig: AppConfigService;
     let shellAppService: ShellAppService;
     let routerHarness: RouterTestingHarness;
+    let testingUtils: UnitTestingUtils;
 
     const initializeShellComponent = (breakpoint?: number): void => {
         if (breakpoint !== undefined) {
@@ -36,6 +37,7 @@ describe('AppLayoutComponent', () => {
         }
         fixture = TestBed.createComponent(ShellLayoutComponent);
         component = fixture.componentInstance;
+        testingUtils = new UnitTestingUtils(fixture.debugElement);
     };
 
     beforeEach(() => {
@@ -197,6 +199,30 @@ describe('AppLayoutComponent', () => {
             fixture.detectChanges();
 
             expect(component.minimizeSidenav).toBeFalse();
+        });
+    });
+
+    describe('skip to main content', () => {
+        let skipLinkElement: HTMLElement;
+
+        beforeEach(() => {
+            initializeShellComponent();
+            fixture.detectChanges();
+            skipLinkElement = testingUtils.getByCSS('.adf-skip-link').nativeElement;
+        });
+
+        it('should have anchor tag', () => {
+            expect(skipLinkElement.tagName).toBe('A');
+        });
+
+        it('should send focus to main content', () => {
+            const mainContentElement = testingUtils.getByCSS('#main-content').nativeElement;
+            const event = new MouseEvent('click');
+
+            skipLinkElement.dispatchEvent(event);
+
+            expect(mainContentElement).not.toBeNull();
+            expect(document.activeElement).toBe(mainContentElement);
         });
     });
 
