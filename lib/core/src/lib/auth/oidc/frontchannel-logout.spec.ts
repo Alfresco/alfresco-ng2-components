@@ -23,6 +23,7 @@ describe('frontchannel-logout.html', () => {
     const adminPrefix = 'FCL_TEST_ADMIN_';
     const otherSessionPrefix = 'FCL_TEST_OTHER_SESSION_';
     const otherIssuerPrefix = 'FCL_TEST_OTHER_ISSUER_';
+    const issuerWithTrailingSlashPrefix = 'FCL_TEST_ISSUER_WITH_TRAILING_SLASH_';
     const brokenTokenPrefix = 'FCL_TEST_BROKEN_';
     const itemWatchedByAuthGuardWhichReloadsThePageWhenRemoved = 'access_token';
     const authItems = [
@@ -75,7 +76,8 @@ describe('frontchannel-logout.html', () => {
     beforeEach(() => {
         removeTestItems();
         storeApplicationTokens(modelingPrefix, createIdToken({ iss: issuer, sid: endedSessionId, name: 'Zoë' }));
-        storeApplicationTokens(adminPrefix, createIdToken({ iss: `${issuer}/`, sid: endedSessionId }));
+        storeApplicationTokens(adminPrefix, createIdToken({ iss: issuer, sid: endedSessionId }));
+        storeApplicationTokens(issuerWithTrailingSlashPrefix, createIdToken({ iss: `${issuer}/`, sid: endedSessionId }));
         storeApplicationTokens(otherSessionPrefix, createIdToken({ iss: issuer, sid: 'another-session' }));
         storeApplicationTokens(otherIssuerPrefix, createIdToken({ iss: 'https://another-idp.example.com', sid: endedSessionId }));
         storeApplicationTokens(brokenTokenPrefix, 'not-a-jwt');
@@ -104,6 +106,7 @@ describe('frontchannel-logout.html', () => {
 
         expect(storedAuthItems(otherSessionPrefix)).toEqual(authItems);
         expect(storedAuthItems(otherIssuerPrefix)).toEqual(authItems);
+        expect(storedAuthItems(issuerWithTrailingSlashPrefix)).toEqual(authItems);
         expect(storedAuthItems(brokenTokenPrefix)).toEqual(authItems);
     });
 

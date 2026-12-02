@@ -111,6 +111,8 @@ ADF ships the static page `assets/frontchannel-logout.html`, an implementation o
 
     https://my-host/my-app/assets/frontchannel-logout.html
 
+The page is packaged in `@alfresco/adf-core/bundles/assets`. Applications that copy this folder to `/assets` serve it with no extra step; otherwise add the file to the application assets. In the identity provider, set `frontchannel_logout_session_required` to `true` on the client, so that the `iss` and `sid` query parameters are sent.
+
 When a session ends, the identity provider loads the page in a hidden iframe with the `iss` and `sid` query parameters. The page removes the OAuth items stored by every application on the same origin whose `id_token` belongs to that session. It needs no configuration, never redirects and never calls the network. The page must be allowed to be framed by the identity provider, and the identity provider must be on the same site as the application, otherwise the browser gives the iframe a separate storage.
 
 # Examples

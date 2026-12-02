@@ -28,10 +28,6 @@
                 'session_state'
             ];
 
-            function withoutTrailingSlash(value) {
-                return value.charAt(value.length - 1) === '/' ? value.slice(0, -1) : value;
-            }
-
             function decodeClaims(token) {
                 try {
                     var payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
@@ -71,7 +67,7 @@
 
                     var claims = decodeClaims(storage.getItem(key) || '');
 
-                    if (claims && claims.sid === sid && typeof claims.iss === 'string' && withoutTrailingSlash(claims.iss) === withoutTrailingSlash(iss)) {
+                    if (claims && claims.sid === sid && typeof claims.iss === 'string' && claims.iss === iss) {
                         prefixes.push(key.slice(0, key.length - ID_TOKEN_KEY.length));
                     }
                 }
