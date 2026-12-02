@@ -8,6 +8,8 @@ minimumReleaseAgeStrict: true
 minimumReleaseAgeExclude:
   - nx
   - '@nx/*'
+  # Temporary: cross-spawn 7.1.x fixes command injection on Windows; remove after 2026-12-02
+  - cross-spawn
 
 overrides:
   # Security fixes
@@ -31,6 +33,7 @@ overrides:
   compression: 1.8.2
   postcss-selector-parser: 7.1.6
   'follow-redirects@<1.16.1': 1.16.1
+  'cross-spawn@<7.1.0': 7.1.2
 
 allowBuilds:
   '@parcel/watcher': true
