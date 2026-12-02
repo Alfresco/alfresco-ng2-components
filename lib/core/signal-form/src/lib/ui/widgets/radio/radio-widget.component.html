@@ -1,10 +1,10 @@
 <div class="adf-radio-buttons-widget" [class.adf-invalid]="showError()" [class.adf-readonly]="readOnly()">
-    <label class="adf-label" [id]="inputId() + '-label'">
+    <span class="adf-label" [id]="inputId() + '-label'">
         {{ definition().name | translate }}
         @if (fieldRequired()) {
             <span class="adf-asterisk">*</span>
         }
-    </label>
+    </span>
     <mat-radio-group
         class="adf-radio-group"
         [id]="inputId()"

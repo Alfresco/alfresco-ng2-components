@@ -35,7 +35,7 @@ describe('SignalRadioWidgetComponent', () => {
     it('should name the radio group after its label', () => {
         const form = createFieldsForm([{ id: 'size', name: 'Size', type: 'radio-buttons', options: sizes }]);
         const fixture = renderWidget(SignalRadioWidgetComponent, form, 'size');
-        const labelId = fixture.nativeElement.querySelector('label').id;
+        const labelId = fixture.nativeElement.querySelector('.adf-label').id;
         const labelledBy = fixture.nativeElement.querySelector('#size').getAttribute('aria-labelledby');
 
         expect(labelId).toBe('size-label');
