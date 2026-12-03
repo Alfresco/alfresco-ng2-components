@@ -19,7 +19,6 @@ concurrency:
 
 env:
   NODE_OPTIONS: "--max-old-space-size=5120"
-  # The checks run in their own jobs, so the git hooks of the repository must not block the commits of the workflow
   HUSKY: "0"
 
 permissions:
