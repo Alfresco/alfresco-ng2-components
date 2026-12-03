@@ -35,7 +35,7 @@ const UPDATE_STAGES = [
     'available-releases',
     'clean-overrides'
 ];
-const HEAD_BOUND_CHECKS = /^(?:build|lint|test-.+)$/;
+const HEAD_BOUND_CHECKS = /^(?:build|lint|test-.+|format-check|lockfile|peers)$/;
 const CONFIG_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'triage-config.json');
 const SOURCE_CONTEXT_LINES = 2;
 

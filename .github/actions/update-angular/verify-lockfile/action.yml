@@ -3,6 +3,10 @@ description: "Check that pnpm-lock.yaml matches the package manifests"
 runs:
   using: "composite"
   steps:
+    - name: Read checked commit
+      id: head
+      shell: bash
+      run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
     - name: Verify lockfile
       id: stage
       shell: bash
@@ -13,3 +17,4 @@ runs:
       with:
         name: lockfile
         outcome: ${{ steps.stage.outcome }}
+        sha: ${{ steps.head.outputs.sha }}

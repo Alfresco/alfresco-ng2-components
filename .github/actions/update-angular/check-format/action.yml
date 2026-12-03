@@ -7,6 +7,10 @@ outputs:
 runs:
   using: "composite"
   steps:
+    - name: Read checked commit
+      id: head
+      shell: bash
+      run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
     - name: Check format
       id: stage
       shell: bash
@@ -14,10 +18,6 @@ runs:
       run: |
         : "${NX_BASE:?NX_BASE is required}"
         pnpm nx format:check --base="$NX_BASE" 2>&1 | tee "$RUNNER_TEMP/validation.log"
-    - name: Read checked commit
-       id: head
-       shell: bash
-       run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
     - name: Record result
       if: ${{ always() }}
       uses: ./.github/actions/update-angular/record-validation-result
