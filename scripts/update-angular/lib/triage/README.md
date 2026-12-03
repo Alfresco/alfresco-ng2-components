@@ -19,6 +19,8 @@ The `triage` job of `.github/workflows/update-angular-nx.yml` classifies every f
 
 Format check, lint, build and test run only on the files and projects affected since the `base-sha` the update started from (`NX_BASE`). They only report: apart from the Nx migrations, the workflow does not change files. Unit tests run only after the build passes, since the tests of a broken build only repeat its compile errors.
 
+The original base SHA is saved in the branch's start commit and reused on reruns, even when `develop` has moved forward. For older branches without a saved SHA, the parent of the start commit is used.
+
 ## Taxonomy
 
 | Category            | Default      |
