@@ -32,7 +32,6 @@ const UPDATE_STAGES = [
     'run-migrations',
     'format-and-check',
     'lockfile',
-    'peers',
     'available-releases',
     'clean-overrides'
 ];
