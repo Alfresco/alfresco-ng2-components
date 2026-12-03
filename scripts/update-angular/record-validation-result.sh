@@ -10,9 +10,7 @@ TEMP_DIR="${RUNNER_TEMP:?RUNNER_TEMP is required}"
 
 SAFE_NAME="${CHECK_NAME//\//-}"
 RESULTS="$TEMP_DIR/validation-results/$SAFE_NAME"
-# Real error markers only: file lists, command lines and option names such as --no-error-on-unmatched-pattern must not match
 ERROR_PATTERN='\[error\]|\[ERROR\]|\berror( TS[0-9]+| NG[0-9]+)?:|^[[:space:]]+[0-9]+:[0-9]+[[:space:]]+error[[:space:]]|[A-Za-z]*Error:|✖|✘|\bFAIL(ED)?\b|ERR_PNPM_|^[[:space:]]+at .*file://'
-# Stack frames are kept only when they point at a file of the repository
 STACK_FRAME='^[0-9]+:[[:space:]]+at .*(node_modules|node:)'
 
 mkdir -p "$RESULTS"
@@ -35,7 +33,6 @@ if [ -f "$TEMP_DIR/validation.log" ]; then
   {
     if grep -qE "$ERROR_PATTERN" "$CLEAN_LOG"; then
       echo "Errors found in the full log (last 40 distinct lines):"
-      # Repeated errors, such as the same crash in every project, are shown once
       grep -nE "$ERROR_PATTERN" "$CLEAN_LOG" | grep -vE "$STACK_FRAME" | awk '!seen[substr($0, index($0, ":") + 1)]++' | tail -n 40 | cut -c1-300 | head -c 3500
       echo
       echo
