@@ -15,25 +15,9 @@ overrides:
   # Security fixes
   # GHSA-g3hv-75wg-m249
   'minimatch@>=7 <11.0.1': 11.0.8
-  "brace-expansion@1": "1.1.21"
-  "brace-expansion@5": "5.0.12"
-  serialize-javascript: '>=7.0.5'
   picomatch: '>=4.0.4'
-  postcss: '>=8.5.25'
-  webpack-dev-server: '>=6.0.0'
-  uuid: '>=11.1.1'
   undici: 8.12.2
-  smol-toml: 1.9.0
-  piscina: 5.3.2
-  proxy-addr: 2.0.8
   '@storybook/builder-webpack5>webpack-dev-middleware': 7.4.5
-  fast-uri: 3.1.8
-  shell-quote: 1.11.0
-  source-map-js: 1.2.2
-  compression: 1.8.2
-  postcss-selector-parser: 7.1.6
-  'follow-redirects@<1.16.1': 1.16.1
-  'cross-spawn@<7.1.0': 7.1.2
 
 allowBuilds:
   '@parcel/watcher': true
