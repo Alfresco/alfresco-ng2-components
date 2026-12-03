@@ -29,6 +29,13 @@ const ESLINT_FILE = new RegExp(String.raw`^(?<file>(?:/|[\w@.-]+/)\S*\.(?:${FILE
 const ESLINT_PROBLEM = /^\s+(?<line>\d+):(?<col>\d+)\s+error\s+(?<message>.+?)(?:\s{2,}(?<rule>[@\w][\w\-/@]*))?\s*$/;
 const ESLINT_MISSING_RULE = /Definition for rule '(?<rule>[^']+)' was not found|Could not find "(?<name>[^"]+)" in plugin "(?<plugin>[^"]+)"/;
 const ESLINT_CRASH = /Oops! Something went wrong!|ESLint couldn't find|TypeError: Key "rules"|ESLint configuration .* is invalid/;
+const ESLINT_CONFIG_ERROR = /ESLint couldn't find|TypeError: Key "rules"|ESLint configuration .* is invalid/;
+const CRASH_ERROR = /^\s*(?<message>[A-Z]\w*Error: .+)$/;
+const STACK_LINE = /^\s+at\s/;
+const STACK_LOCATION = /(?:file:\/\/)?(?<file>[^\s()?]+\.(?:m?js|cjs|ts|mts|cts|json))(?:\?[^:\s)]*)?:(?<line>\d+):(?<col>\d+)\)?\s*$/;
+const CRASH_SCAN_LINES = 12;
+const PRETTIER_ERROR = /^\[error\]\s+(?<file>[^\s:][^:]*?):\s*(?<message>.+?)(?:\s+\((?<line>\d+):(?<col>\d+)\))?\s*$/;
+const PRETTIER_DETAIL = /^\[error\]\s/;
 const KARMA_FAILED = /^(?:Chrome|Firefox|Edge|Safari)[^)]*\)\s+(?<test>.+?)\s+FAILED\s*$/;
 const KARMA_DETAIL = /^(?:\t|\s{2,})\s*(?<text>\S.*)$/;
 const SPEC_FRAME = /(?<file>(?:[\w@.-]+\/)*[\w.-]+\.spec\.ts):(?<line>\d+):(?<col>\d+)/;
@@ -54,8 +61,15 @@ const NOISE = [
     /\b0 errors?\b/,
     /^\s*Warning:/i,
     /\[WARNING\]/,
-    /▲/
+    /▲/,
+    /^\s*>\s/,
+    /^::(?:end)?group::/,
+    /--no-error-on-unmatched-pattern/,
+    /^\s+at\s/,
+    /^\s*[\w@./-]+\.\w+(?:\s+\d+ms(?:\s+\(unchanged\))?)?\s*$/
 ];
+const FORMAT_CHECK_STEP = 'format-check';
+const UNFORMATTED_FILE = /^\s*(?<file>[\w@./-]+\.\w+)\s*$/;
 const DETAIL_LINES = 4;
 const EXCERPT_LINES = 8;
 const UNPARSED_GAP = 3;
@@ -427,22 +441,139 @@ function parseEslint(context) {
             return;
         }
         if (ESLINT_CRASH.test(line)) {
-            consumed.add(index);
-            records.push(
-                createRecord({
-                    step,
-                    parser: 'eslint',
-                    code: 'eslint-crash',
-                    message: [line, ...lines.slice(index + 1, index + 3)].join(' '),
-                    errorClass: 'lint-crash',
-                    excerpt: excerptFrom(lines, index)
-                })
-            );
+            records.push(eslintCrash(context, index));
+            return;
         }
         if (!/^\s/.test(line) && line.trim()) {
             currentFile = '';
         }
     });
+}
+
+/**
+ * Reads an ESLint crash: the error it threw and the first stack frame in a file of the repository. A crash while loading
+ * the configuration, such as a plugin preset that no longer exists, is a broken configuration rather than an environment failure.
+ * @param context parsing context
+ * @param start index of the crash banner
+ * @returns failure record
+ */
+function eslintCrash(context, start) {
+    const { lines, consumed, step, workspaceRoot } = context;
+    const end = Math.min(lines.length, start + CRASH_SCAN_LINES);
+    let errorIndex = -1;
+    let location = null;
+    let last = start;
+
+    for (let index = start + 1; index < end; index++) {
+        const line = lines[index];
+        if (errorIndex < 0 && CRASH_ERROR.test(line)) {
+            errorIndex = index;
+        } else if (errorIndex >= 0 && !STACK_LINE.test(line)) {
+            break;
+        } else if (errorIndex >= 0 && !location && !/node_modules|node:/.test(line)) {
+            location = STACK_LOCATION.exec(line)?.groups ?? null;
+        }
+        last = index;
+    }
+    for (let index = last + 1; index < lines.length && STACK_LINE.test(lines[index]); index++) {
+        last = index;
+    }
+    for (let index = start; index <= last; index++) {
+        consumed.add(index);
+    }
+
+    const message = errorIndex >= 0 ? CRASH_ERROR.exec(lines[errorIndex]).groups.message : lines[start].trim();
+    const stack = lines.slice(start, last + 1).join('\n');
+    const brokenConfig = ESLINT_CONFIG_ERROR.test(lines[start]) || /config-loader|eslint\.config\.|loadConfigFile/.test(stack);
+    const file = normalizeFile(location?.file, workspaceRoot);
+
+    return createRecord({
+        step,
+        parser: 'eslint',
+        file,
+        line: Number(location?.line ?? 0),
+        column: Number(location?.col ?? 0),
+        code: brokenConfig ? 'eslint-config' : 'eslint-crash',
+        message,
+        errorClass: brokenConfig ? 'lint-config-broken' : 'lint-crash',
+        excerpt: [lines[start], ...(errorIndex >= 0 ? lines.slice(errorIndex, Math.min(errorIndex + 3, last + 1)) : [])]
+    });
+}
+
+/**
+ * Parses the errors of Prettier: `[error] file: SyntaxError: message (line:column)`, followed by the code frame.
+ * @param context parsing context
+ */
+function parsePrettier(context) {
+    const { lines, consumed, records, step, workspaceRoot } = context;
+
+    lines.forEach((line, index) => {
+        if (consumed.has(index) || !isPrettierError(line)) {
+            return;
+        }
+        const match = PRETTIER_ERROR.exec(line);
+        consumed.add(index);
+        const excerpt = [line];
+        for (let next = index + 1; next < lines.length && PRETTIER_DETAIL.test(lines[next]) && !isPrettierError(lines[next]); next++) {
+            consumed.add(next);
+            excerpt.push(lines[next]);
+        }
+        records.push(
+            createRecord({
+                step,
+                parser: 'prettier',
+                file: normalizeFile(match.groups.file, workspaceRoot),
+                line: Number(match.groups.line ?? 0),
+                column: Number(match.groups.col ?? 0),
+                code: 'prettier',
+                message: match.groups.message,
+                errorClass: 'format-syntax-error',
+                excerpt: excerpt.slice(0, EXCERPT_LINES)
+            })
+        );
+    });
+}
+
+/**
+ * Parses the files listed by `nx format:check` as not formatted into a single record, since they share one fix.
+ * @param context parsing context
+ */
+function parseUnformattedFiles(context) {
+    const { lines, consumed, records, step, workspaceRoot } = context;
+    if (step !== FORMAT_CHECK_STEP) {
+        return;
+    }
+    const files = [];
+    lines.forEach((line, index) => {
+        const match = UNFORMATTED_FILE.exec(line);
+        if (match && !consumed.has(index)) {
+            consumed.add(index);
+            files.push(normalizeFile(match.groups.file, workspaceRoot));
+        }
+    });
+    if (files.length) {
+        records.push(
+            createRecord({
+                step,
+                parser: 'nx-format-check',
+                file: files[0],
+                code: 'format-check',
+                message: `${files.length} file(s) are not formatted`,
+                errorClass: 'format-unformatted',
+                excerpt: files.slice(0, EXCERPT_LINES)
+            })
+        );
+    }
+}
+
+/**
+ * Tells whether a Prettier line starts a new error rather than continuing the code frame of the previous one.
+ * @param line log line
+ * @returns true for the first line of an error
+ */
+function isPrettierError(line) {
+    const match = PRETTIER_ERROR.exec(line);
+    return Boolean(match) && !/^[>|\d\s]/.test(match.groups.file);
 }
 
 /**
@@ -526,7 +657,8 @@ function parseToolingErrors(context) {
 }
 
 /**
- * Groups the error lines that no parser understood into chunks of neighbouring lines, one unparsed record per chunk.
+ * Gathers the error lines that no parser understood into one unparsed record for the step, with every chunk of
+ * neighbouring lines in its excerpt. One record per step keeps leftovers from costing one escalation each.
  * @param context parsing context
  */
 function collectUnparsed(context) {
@@ -545,19 +677,23 @@ function collectUnparsed(context) {
         }
     });
 
-    chunks.forEach((chunk) => {
-        const first = chunk[0];
-        records.push(
-            createRecord({
-                step,
-                parser: 'unparsed',
-                code: 'unparsed',
-                message: lines[first].trim(),
-                errorClass: 'unparsed',
-                excerpt: lines.slice(Math.max(0, first - 2), Math.min(lines.length, chunk.at(-1) + 3)).slice(0, EXCERPT_LINES * 2)
-            })
-        );
-    });
+    if (!chunks.length) {
+        return;
+    }
+    const excerpt = chunks
+        .map((chunk) => lines.slice(Math.max(0, chunk[0] - 1), Math.min(lines.length, chunk.at(-1) + 2)))
+        .reduce((all, part) => (all.length ? [...all, '…', ...part] : part), [])
+        .slice(0, EXCERPT_LINES * 2);
+    records.push(
+        createRecord({
+            step,
+            parser: 'unparsed',
+            code: 'unparsed',
+            message: lines[chunks[0][0]].trim(),
+            errorClass: 'unparsed',
+            excerpt
+        })
+    );
 }
 
 /**
@@ -581,6 +717,8 @@ export function parseLog(step, log, options = {}) {
     parseCompilerLines(context);
     parseEsbuildErrors(context);
     parseKarma(context);
+    parsePrettier(context);
+    parseUnformattedFiles(context);
     parseEslint(context);
     parseToolingErrors(context);
     collectUnparsed(context);
