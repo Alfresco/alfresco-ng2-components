@@ -168,6 +168,21 @@ const RULES = [
             `Prettier cannot parse \`${record.file}\`. Fix its syntax, or add it to \`.prettierignore\` when it is not source code, such as a test fixture.`
     },
     {
+        id: 'dependencies/major-required',
+        when: (record) => record.errorClass === 'peer-major-required',
+        classification: ESCALATE,
+        playbook: 'peer-major-required',
+        rationale: (record) => `\`${record.symbol}\` needs a new major, which is a choice about the API the library depends on.`
+    },
+    {
+        id: 'dependencies/unmet-peer',
+        when: (record) => record.errorClass === 'peer-unmet',
+        classification: ESCALATE,
+        playbook: 'peer-unmet',
+        rationale: (record) =>
+            `\`${record.symbol}\` does not support the installed version of its peer, and there is more than one way to resolve it.`
+    },
+    {
         id: 'format/unformatted',
         when: (record) => record.errorClass === 'format-unformatted',
         classification: AUTO_FIXABLE,

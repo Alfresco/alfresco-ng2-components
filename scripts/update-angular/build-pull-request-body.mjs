@@ -39,7 +39,8 @@ const UPDATE_STAGES = [
     { name: 'lockfile', todo: 'Run `pnpm install` and commit `pnpm-lock.yaml`.' },
     {
         name: 'peers',
-        todo: 'Go through the peer dependencies section: check the changelog of every package moved to a new major, upgrade by hand what is listed there, and fix the unmet peers.'
+        todo: 'Go through the peer dependencies section: check the changelog of every package moved to a new major, upgrade by hand what is listed there, and fix the unmet peers.',
+        continuesOnFailure: true
     }
 ];
 const OPTIONAL_STAGES = [
