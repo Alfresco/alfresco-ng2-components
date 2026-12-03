@@ -1,8 +1,8 @@
 name: "Format and check dependencies"
-description: "Apply format and lint fixes, verify the lockfile, and check peer dependencies"
+description: "Check the format, verify the lockfile, and check peer dependencies"
 outputs:
   format-outcome:
-    description: "Outcome of the format and lint fixes"
+    description: "Outcome of the format check"
     value: ${{ steps.format.outputs.outcome }}
   lockfile-outcome:
     description: "Outcome of the lockfile verification"
@@ -10,9 +10,9 @@ outputs:
 runs:
   using: "composite"
   steps:
-    - name: Fix format and lint
+    - name: Check format
       id: format
-      uses: ./.github/actions/update-angular/fix-format-and-lint
+      uses: ./.github/actions/update-angular/check-format
     - name: Verify lockfile
       id: lockfile
       continue-on-error: true
