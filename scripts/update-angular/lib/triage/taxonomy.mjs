@@ -58,6 +58,11 @@ export const CATEGORIES = {
         defaultClassification: ESCALATE,
         why: 'A behaviour change has several valid resolutions: adapt the code, adapt the expectation, or restore the old behaviour.'
     },
+    dependencies: {
+        title: 'Dependency and peer changes',
+        defaultClassification: ESCALATE,
+        why: 'A dependency no longer fits its peers. Moving it to a new major or accepting the mismatch is a choice about what the library supports.'
+    },
     infrastructure: {
         title: 'Pipeline and infrastructure failures',
         defaultClassification: BLOCKED,
@@ -100,6 +105,8 @@ export const ERROR_CLASSES = {
     'lint-config-broken': { category: 'lint', title: 'Lint configuration no longer loads' },
     'format-syntax-error': { category: 'lint', title: 'File Prettier cannot parse' },
     'format-unformatted': { category: 'lint', title: 'Files not formatted' },
+    'peer-major-required': { category: 'dependencies', title: 'Dependency needs a new major' },
+    'peer-unmet': { category: 'dependencies', title: 'Unmet peer dependency' },
     'lint-crash': { category: 'infrastructure', title: 'Linter could not run' },
     'infra-out-of-memory': { category: 'infrastructure', title: 'Out of memory' },
     'infra-network': { category: 'infrastructure', title: 'Network failure' },
@@ -171,6 +178,36 @@ export const PLAYBOOKS = {
             { name: 'Switch to the replacement rule', tradeOffs: 'Keeps the policy; may report new violations to fix.' },
             { name: 'Remove the rule from the configuration', tradeOffs: 'Simplest; loses the check.' },
             { name: 'Keep the previous plugin version for now', tradeOffs: 'No change in policy; blocks the plugin upgrade.' }
+        ],
+        recommendation: 0
+    },
+    'peer-major-required': {
+        why: 'Only a new major of this package supports the upgraded packages. A new major can change its API, so it is not applied automatically.',
+        options: [
+            {
+                name: 'Upgrade to the new major and follow its migration guide',
+                tradeOffs: 'Supported combination; the new major may need code changes where the package is used.'
+            },
+            {
+                name: 'Keep the current version and allow the mismatch with `peerDependencyRules.allowedVersions` in `pnpm-workspace.yaml`',
+                tradeOffs: 'No code change; the combination is unsupported and may break at runtime.'
+            },
+            { name: 'Replace or remove the package', tradeOffs: 'Removes the constraint; costs the most effort.' }
+        ],
+        recommendation: 0
+    },
+    'peer-unmet': {
+        why: 'The installed version is outside the range the package supports. It may work, but nobody tested that combination.',
+        options: [
+            {
+                name: 'Install a version inside the wanted range, or upgrade the package that requires it',
+                tradeOffs: 'Supported combination; may not exist yet for the new packages.'
+            },
+            {
+                name: 'Allow the mismatch with `peerDependencyRules.allowedVersions` in `pnpm-workspace.yaml`',
+                tradeOffs: 'Quick; hides a real risk until a supported release is out.'
+            },
+            { name: 'Leave it and wait for an upstream release', tradeOffs: 'No change; the warning stays until upstream catches up.' }
         ],
         recommendation: 0
     },

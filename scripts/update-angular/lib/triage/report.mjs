@@ -30,8 +30,8 @@ const ICONS = { [AUTO_FIXABLE]: '🔧', [ESCALATE]: '🙋', [BLOCKED]: '⛔' };
  * @returns `file:line (step)` for every occurrence
  */
 function locations(record) {
-    return record.occurrences.map(
-        (occurrence) => `${occurrence.file || '(no file)'}${occurrence.line ? `:${occurrence.line}` : ''} (${occurrence.step})`
+    return record.occurrences.map((occurrence) =>
+        occurrence.file ? `${occurrence.file}${occurrence.line ? `:${occurrence.line}` : ''} (${occurrence.step})` : `\`${occurrence.step}\` step`
     );
 }
 

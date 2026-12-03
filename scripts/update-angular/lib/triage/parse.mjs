@@ -69,6 +69,10 @@ const NOISE = [
     /^\s*[\w@./-]+\.\w+(?:\s+\d+ms(?:\s+\(unchanged\))?)?\s*$/
 ];
 const FORMAT_CHECK_STEP = 'format-check';
+const PEERS_STEP = 'peers';
+const PEER_MAJOR = /^(?<name>\S+) (?<from>\S+) needs the new major (?<to>\S+) to fit its peers/;
+const PEER_UNMET = /^(?<peer>\S+) (?<installed>\S+) does not satisfy (?<wanted>.+) \(required by (?<requiredBy>\S+)\)$/;
+const PEER_INFO = /was moved to a new major .* check its changelog$/;
 const UNFORMATTED_FILE = /^\s*(?<file>[\w@./-]+\.\w+)\s*$/;
 const DETAIL_LINES = 4;
 const EXCERPT_LINES = 8;
@@ -556,14 +560,71 @@ function parseUnformattedFiles(context) {
             createRecord({
                 step,
                 parser: 'nx-format-check',
-                file: files[0],
                 code: 'format-check',
-                message: `${files.length} file(s) are not formatted`,
+                message: `${files.length} file(s) are not formatted, for example \`${files[0]}\``,
                 errorClass: 'format-unformatted',
                 excerpt: files.slice(0, EXCERPT_LINES)
             })
         );
     }
+}
+
+/**
+ * Parses the findings of the peer dependency check. A package that only fits its peers in a new major gets one record,
+ * with the unmet peers it causes; every other unmet peer gets a record named after the package that requires it.
+ * @param context parsing context
+ */
+function parsePeers(context) {
+    const { lines, consumed, records, step } = context;
+    if (step !== PEERS_STEP) {
+        return;
+    }
+    const unmet = [];
+    const majors = new Map();
+    lines.forEach((line, index) => {
+        const trimmed = line.trim();
+        const major = PEER_MAJOR.exec(trimmed);
+        const peer = PEER_UNMET.exec(trimmed);
+        if (major) {
+            majors.set(major.groups.name, { ...major.groups, lines: [trimmed] });
+        } else if (peer) {
+            unmet.push({ ...peer.groups, line: trimmed });
+        } else if (!PEER_INFO.test(trimmed)) {
+            return;
+        }
+        consumed.add(index);
+    });
+    unmet.filter((issue) => majors.has(issue.requiredBy)).forEach((issue) => majors.get(issue.requiredBy).lines.push(issue.line));
+    majors.forEach((major) =>
+        records.push(
+            createRecord({
+                step,
+                parser: 'peers',
+                symbol: major.name,
+                code: 'peer-major',
+                message: `${major.name} ${major.from} only fits the new peers in its next major, ${major.to}.`,
+                errorClass: 'peer-major-required',
+                excerpt: major.lines
+            })
+        )
+    );
+    const byRequirer = new Map();
+    unmet
+        .filter((issue) => !majors.has(issue.requiredBy))
+        .forEach((issue) => byRequirer.set(issue.requiredBy, [...(byRequirer.get(issue.requiredBy) ?? []), issue]));
+    byRequirer.forEach((issues, requiredBy) =>
+        records.push(
+            createRecord({
+                step,
+                parser: 'peers',
+                symbol: requiredBy,
+                code: 'peer-unmet',
+                message: `${requiredBy} does not support the installed ${issues.map((issue) => `${issue.peer} ${issue.installed} (wants ${issue.wanted})`).join(', ')}.`,
+                errorClass: 'peer-unmet',
+                excerpt: issues.map((issue) => issue.line)
+            })
+        )
+    );
 }
 
 /**
@@ -719,6 +780,7 @@ export function parseLog(step, log, options = {}) {
     parseKarma(context);
     parsePrettier(context);
     parseUnformattedFiles(context);
+    parsePeers(context);
     parseEslint(context);
     parseToolingErrors(context);
     collectUnparsed(context);

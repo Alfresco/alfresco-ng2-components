@@ -20,6 +20,7 @@ import { AUTO_FIXABLE, BLOCKED, ESCALATE } from './taxonomy.mjs';
 export const ANALYSIS = 'analysis';
 export const PARSE_ASSIST = 'parse-assist';
 const PARSE_ASSIST_CLASSES = ['unparsed', 'step-failed-without-errors'];
+const NO_ANALYSIS_CLASSES = ['format-unformatted'];
 const UNIT_PRIORITY = [ESCALATE, BLOCKED, AUTO_FIXABLE];
 
 /**
@@ -67,6 +68,7 @@ function buildUnits(result, config) {
         .filter(
             (record) =>
                 !inEscalation.has(record) &&
+                !NO_ANALYSIS_CLASSES.includes(record.errorClass) &&
                 (record.errorClass !== 'update-stage-failed' || !result.records.some((cause) => cause.stageCause && cause.step === record.step))
         )
         .forEach((record) => {
