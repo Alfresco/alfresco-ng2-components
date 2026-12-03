@@ -11,7 +11,7 @@ inputs:
     description: "Angular version the update moves to"
     required: true
   job-results:
-    description: "Space separated results of the validation jobs"
+    description: "JSON object with the results and outputs of the prerequisite jobs"
     required: true
   base-branch:
     description: "Branch the pull request targets"

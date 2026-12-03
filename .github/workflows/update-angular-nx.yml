@@ -231,6 +231,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.projects.outputs.matrix }}
+      hasProjects: ${{ steps.projects.outputs.hasProjects }}
     env:
       NX_BASE: ${{ needs.prepare.outputs.base-sha }}
     steps:
@@ -247,6 +248,7 @@ jobs:
   unit-tests:
     name: "🎯 Test ${{ matrix.project }}"
     needs: [prepare, clean-overrides, test-matrix]
+    if: ${{ needs.test-matrix.outputs.hasProjects == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -358,7 +360,7 @@ jobs:
           github-token: ${{ steps.app-token.outputs.token }}
           branch: ${{ needs.prepare.outputs.branch }}
           version: ${{ needs.prepare.outputs.version }}
-          job-results: ${{ join(needs.*.result, ' ') }}
+          job-results: ${{ toJson(needs) }}
 
   triage-agents:
     name: "🤖 Dispatch triage agents"

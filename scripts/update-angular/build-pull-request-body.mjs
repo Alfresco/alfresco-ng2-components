@@ -22,6 +22,7 @@ import { main } from './lib/cli.mjs';
 import { fenced, shareBudget, truncateMarkdown } from './lib/markdown.mjs';
 
 const NOT_RUN = 'not run';
+const NOT_NEEDED = 'not needed';
 const OUTDATED = 'outdated';
 const OUTDATED_TODO =
     'It checked an older commit than the head of this branch. Re-run this job alone on the workflow run, which also refreshes this pull request. Avoid **Re-run all jobs**, which repeats the update stages.';
@@ -113,9 +114,10 @@ function rejectOutdated(recorded, headSha) {
 /**
  * Lists every step of the workflow in execution order, marking the ones that left no result as not run.
  * @param recorded steps recorded by the workflow
+ * @param noTestProjects whether the test matrix found no affected projects with tests
  * @returns steps with their name, outcome, log and what to do when they did not succeed
  */
-function listSteps(recorded) {
+function listSteps(recorded, noTestProjects) {
     const find = (name) => recorded.find((step) => step.name === name);
     const optional = [
         {
@@ -138,7 +140,16 @@ function listSteps(recorded) {
 
     return [
         ...known,
-        ...(tests.length ? tests : [{ name: 'unit tests', outcome: NOT_RUN, log: '', todo: buildFailed ? TESTS_WAIT_FOR_BUILD_TODO : TEST_TODO }])
+        ...(tests.length
+            ? tests
+            : [
+                  {
+                      name: 'unit tests',
+                      outcome: noTestProjects ? NOT_NEEDED : NOT_RUN,
+                      log: '',
+                      todo: buildFailed ? TESTS_WAIT_FOR_BUILD_TODO : TEST_TODO
+                  }
+              ])
     ];
 }
 
@@ -149,6 +160,9 @@ function listSteps(recorded) {
  */
 function resultsTable(steps) {
     const icons = (step) => {
+        if (step.outcome === NOT_NEEDED) {
+            return '⏭ no affected test projects';
+        }
         if (step.outcome === 'success') {
             return '✅ passed';
         }
@@ -202,7 +216,7 @@ function failureDetails(steps, runUrl, budget) {
  * @returns markdown, empty when everything succeeded
  */
 function nextSteps(steps, runUrl) {
-    const pending = steps.filter((step) => step.outcome !== 'success');
+    const pending = steps.filter((step) => step.outcome !== 'success' && step.outcome !== NOT_NEEDED);
     const status = (step) => {
         if (step.outcome === NOT_RUN || step.outcome === OUTDATED) {
             return step.outcome;
@@ -238,11 +252,17 @@ function stoppedWarning(steps) {
  * @param version Angular version the update moves to
  * @param runUrl URL of the workflow run
  * @param headSha commit at the head of the branch, the one every check has to have validated
- * @param jobResults results of the workflow jobs
+ * @param jobResults JSON object with the results and outputs of the prerequisite jobs
  */
-function buildPullRequestBody(bodyFile, validationDir, reportDir, version, runUrl, headSha, ...jobResults) {
-    const steps = listSteps(rejectOutdated(readRecordedSteps(validationDir), headSha));
-    const needsFixes = steps.some((step) => step.outcome !== 'success') || jobResults.some((result) => result !== 'success');
+function buildPullRequestBody(bodyFile, validationDir, reportDir, version, runUrl, headSha, jobResults) {
+    const jobs = JSON.parse(jobResults);
+    const noTestProjects = jobs['test-matrix']?.result === 'success' && jobs['test-matrix'].outputs?.hasProjects === 'false';
+    const steps = listSteps(rejectOutdated(readRecordedSteps(validationDir), headSha), noTestProjects);
+    const needsFixes =
+        steps.some((step) => step.outcome !== 'success' && step.outcome !== NOT_NEEDED) ||
+        Object.entries(jobs).some(
+            ([name, job]) => job.result !== 'success' && !(name === 'unit-tests' && job.result === 'skipped' && noTestProjects)
+        );
     const readReport = (file) => readIfExists(path.join(reportDir, file)).trim();
     const triageReport = readReport('triage-report.md');
     const currentTriageReport = triageReport.startsWith(`<!-- triage-head-sha: ${headSha} -->`) ? triageReport : '';

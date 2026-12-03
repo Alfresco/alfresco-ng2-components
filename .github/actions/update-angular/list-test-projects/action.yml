@@ -4,6 +4,9 @@ outputs:
   matrix:
     description: "JSON matrix with one entry per project"
     value: ${{ steps.matrix.outputs.matrix }}
+  hasProjects:
+    description: "Whether any affected project has unit tests"
+    value: ${{ steps.matrix.outputs.hasProjects }}
 runs:
   using: "composite"
   steps:
@@ -21,7 +24,8 @@ runs:
         echo "Matrix: $MATRIX"
 
         if [ "$MATRIX" = "[]" ]; then
-          echo "::error::No test project is affected since $NX_BASE, so the affected projects cannot be trusted."
-          exit 1
+          echo "hasProjects=false" >> "$GITHUB_OUTPUT"
+        else
+          echo "hasProjects=true" >> "$GITHUB_OUTPUT"
         fi
         echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"

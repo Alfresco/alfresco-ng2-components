@@ -7,7 +7,7 @@ set -euo pipefail
 : "${GH_REPO:?}" "${BRANCH:?}" "${VERSION:?}" "${BASE_BRANCH:?}" "${RUN_URL:?}"
 
 HEAD_SHA=$(gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" --jq '.object.sha')
-STATE=$(node scripts/update-angular/build-pull-request-body.mjs body.md validation report "$VERSION" "$RUN_URL" "$HEAD_SHA" $JOB_RESULTS)
+STATE=$(node scripts/update-angular/build-pull-request-body.mjs body.md validation report "$VERSION" "$RUN_URL" "$HEAD_SHA" "$JOB_RESULTS")
 
 TITLE="GH auto: Update Angular to $VERSION"
 DRAFT_FLAG=""
