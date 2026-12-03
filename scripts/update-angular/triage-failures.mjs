@@ -73,6 +73,7 @@ function readLog(name, validationDir, fullLogsDir) {
  * Reads every step recorded by the workflow.
  * @param validationDir directory with a <name>.status file per step
  * @param fullLogsDir directory with the full logs of the failed steps
+ * @param headSha commit SHA of the head against which the steps are validated
  * @returns steps with their name, outcome, log and whether they are update stages
  */
 function readSteps(validationDir, fullLogsDir, headSha) {
@@ -124,8 +125,10 @@ function readConfig(budgetOverride) {
 function attachSource(result, workspaceRoot) {
     result.escalations.forEach((group) => {
         const first = group.records[0];
-        const file = first.file && path.resolve(workspaceRoot, first.file);
-        if (!first.line || !file?.startsWith(path.resolve(workspaceRoot)) || !fs.existsSync(file)) {
+        const root = path.resolve(workspaceRoot);
+        const file = first.file && path.resolve(root, first.file);
+        const relative = file ? path.relative(root, file) : '';
+        if (!first.line || !relative || relative.startsWith('..') || path.isAbsolute(relative) || !fs.existsSync(file)) {
             return;
         }
         const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
@@ -141,6 +144,7 @@ function attachSource(result, workspaceRoot) {
  * @param outDir output directory
  * @param result triage result
  * @param batches dispatched batches
+ * @param headSha commit SHA of the head against which the batches are created
  */
 function writeBatches(outDir, result, batches, headSha) {
     const batchDir = path.join(outDir, 'batches');
