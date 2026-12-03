@@ -243,18 +243,10 @@ jobs:
       - name: List affected test projects
         id: projects
         uses: ./.github/actions/update-angular/list-test-projects
-      - name: Record that no tests are affected
-        if: ${{ steps.projects.outputs.matrix == '[]' }}
-        uses: ./.github/actions/update-angular/record-validation-result
-        with:
-          name: test-none-affected
-          outcome: success
-          sha: ${{ steps.projects.outputs.sha }}
 
   unit-tests:
     name: "🎯 Test ${{ matrix.project }}"
     needs: [prepare, clean-overrides, test-matrix]
-    if: ${{ needs.test-matrix.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:

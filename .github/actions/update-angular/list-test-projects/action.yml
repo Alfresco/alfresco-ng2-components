@@ -4,9 +4,6 @@ outputs:
   matrix:
     description: "JSON matrix with one entry per project"
     value: ${{ steps.matrix.outputs.matrix }}
-  sha:
-    description: "Commit the affected projects were computed on"
-    value: ${{ steps.matrix.outputs.sha }}
 runs:
   using: "composite"
   steps:
@@ -22,7 +19,9 @@ runs:
         PROJECTS=$(pnpm -s exec nx show projects --affected --base="$NX_BASE" --withTarget=test --exclude=cli,stories,eslint-angular --json)
         MATRIX=$(echo "$PROJECTS" | jq -c 'map({ project: . })')
         echo "Matrix: $MATRIX"
-        {
-          echo "matrix=$MATRIX"
-          echo "sha=$(git rev-parse HEAD)"
-        } >> "$GITHUB_OUTPUT"
+
+        if [ "$MATRIX" = "[]" ]; then
+          echo "::error::No test project is affected since $NX_BASE, so the affected projects cannot be trusted."
+          exit 1
+        fi
+        echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"

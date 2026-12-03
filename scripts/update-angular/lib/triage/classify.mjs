@@ -20,7 +20,6 @@ import { createRecord, parseLog } from './parse.mjs';
 
 export const SCHEMATICS_STAGE = 'run-migrations';
 export const VALIDATION_STEPS = /^(?:build|lint|test-.+|format-check)$/;
-export const NO_TESTS_AFFECTED = 'test-none-affected';
 const CLASSIFICATION_ORDER = [ESCALATE, BLOCKED, AUTO_FIXABLE];
 const TAIL_LINES = 15;
 
@@ -415,9 +414,7 @@ export function triage(steps, config, options = {}) {
     const escalations = groupEscalations(records);
     const budget = { limit: config.maxEscalationsPerRun, used: escalations.length };
     const autoFixedSteps = context.schematicsClean
-        ? steps
-              .filter((step) => VALIDATION_STEPS.test(step.name) && step.name !== NO_TESTS_AFFECTED && step.outcome === 'success')
-              .map((step) => step.name)
+        ? steps.filter((step) => VALIDATION_STEPS.test(step.name) && step.outcome === 'success').map((step) => step.name)
         : [];
 
     return {
