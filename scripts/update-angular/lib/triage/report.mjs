@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-import { escapeTableCell, fenced } from '../markdown.mjs';
+import { escapeTableCell, fenced, safeInline } from '../markdown.mjs';
 import { AUTO_FIXABLE, BLOCKED, CATEGORIES, ERROR_CLASSES, ESCALATE, PLAYBOOKS } from './taxonomy.mjs';
 import { SCHEMATICS_STAGE } from './classify.mjs';
 
@@ -31,7 +31,9 @@ const ICONS = { [AUTO_FIXABLE]: '🔧', [ESCALATE]: '🙋', [BLOCKED]: '⛔' };
  */
 function locations(record) {
     return record.occurrences.map((occurrence) =>
-        occurrence.file ? `${occurrence.file}${occurrence.line ? `:${occurrence.line}` : ''} (${occurrence.step})` : `\`${occurrence.step}\` step`
+        occurrence.file
+            ? `${safeInline(`${occurrence.file}${occurrence.line ? `:${occurrence.line}` : ''}`)} (${safeInline(occurrence.step)})`
+            : `${code(occurrence.step)} step`
     );
 }
 
@@ -80,7 +82,7 @@ function whatBroke(result) {
         const first = records[0];
         const where = records.flatMap(locations);
         const more = where.length > 1 ? ` and ${where.length - 1} more` : '';
-        return `| ${label} | ${escapeTableCell(ERROR_CLASSES[first.errorClass].title)} | ${escapeTableCell(short(first.message))} | ${escapeTableCell(`${where[0]}${more}`)} |`;
+        return `| ${label} | ${escapeTableCell(ERROR_CLASSES[first.errorClass].title)} | ${escapeTableCell(safeInline(short(first.message)))} | ${escapeTableCell(`${where[0]}${more}`)} |`;
     };
     const escalated = new Set(result.escalations.flatMap((group) => group.records));
     const rows = [
@@ -140,8 +142,8 @@ function escalationSection(group) {
 
     return [
         `### ${group.id} · ${ERROR_CLASSES[group.errorClass].title}${group.symbol ? `: ${code(group.symbol)}` : ''}`,
-        `**What broke** · ${first.message.replaceAll('\n', ' ')}\n\nSeen in ${allLocations.length} place(s):\n\n${[...shown, ...more].join('\n')}${source}\n\n<details><summary>Log excerpt</summary>\n\n${fenced(first.excerpt.join('\n'))}\n\n</details>`,
-        `**${playbook.whyTitle ?? 'Why it is architectural'}** · ${group.rationale} ${playbook.why}`,
+        `**What broke** · ${safeInline(first.message)}\n\nSeen in ${allLocations.length} place(s):\n\n${[...shown, ...more].join('\n')}${source}\n\n<details><summary>Log excerpt</summary>\n\n${fenced(first.excerpt.join('\n'))}\n\n</details>`,
+        `**${playbook.whyTitle ?? 'Why it is architectural'}** · ${safeInline(group.rationale)} ${playbook.why}`,
         `**Options**\n\n| # | Option | Trade-offs |\n| --- | --- | --- |\n${options.join('\n')}`,
         `**Recommendation** · Option ${playbook.recommendation + 1}: ${playbook.options[playbook.recommendation].name}.${uncertainty}`
     ].join('\n\n');
@@ -157,7 +159,7 @@ function recordTable(records) {
         const where = group.flatMap(locations);
         const shown = where.slice(0, 3).join('<br>') + (where.length > 3 ? `<br>…and ${where.length - 3} more` : '');
         const first = group[0];
-        return `| ${escapeTableCell(ERROR_CLASSES[first.errorClass].title)} | ${code(first.code)} | ${escapeTableCell(code(first.symbol))} | ${escapeTableCell(first.message)} | ${escapeTableCell(shown)} | ${escapeTableCell(first.rationale)} \`${first.ruleId}\` |`;
+        return `| ${escapeTableCell(ERROR_CLASSES[first.errorClass].title)} | ${code(first.code)} | ${escapeTableCell(code(first.symbol))} | ${escapeTableCell(safeInline(first.message))} | ${escapeTableCell(shown)} | ${escapeTableCell(safeInline(first.rationale))} \`${first.ruleId}\` |`;
     });
 
     return ['| Error class | Code | Symbol | Error | Where | Rationale (rule) |', '| --- | --- | --- | --- | --- | --- |', ...rows].join('\n');
