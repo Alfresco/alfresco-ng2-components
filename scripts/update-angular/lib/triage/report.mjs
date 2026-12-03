@@ -20,6 +20,8 @@ import { AUTO_FIXABLE, BLOCKED, CATEGORIES, ERROR_CLASSES, ESCALATE, PLAYBOOKS }
 import { SCHEMATICS_STAGE } from './classify.mjs';
 
 const MAX_LOCATIONS = 10;
+const MAX_SUMMARY_ROWS = 20;
+const MAX_SUMMARY_MESSAGE = 160;
 const ICONS = { [AUTO_FIXABLE]: '🔧', [ESCALATE]: '🙋', [BLOCKED]: '⛔' };
 
 /**
@@ -43,14 +45,67 @@ function code(value) {
 }
 
 /**
- * Builds the summary of the run: status, budget and counts per category and classification.
+ * Groups records that report the same problem, so that a failure seen in many places is listed once.
+ * @param records classified records
+ * @returns groups of records, in the order of their first record
+ */
+function groupSameProblem(records) {
+    const groups = new Map();
+    records.forEach((record) => {
+        const key = [record.errorClass, record.symbol, record.message, record.rationale].join('\u0000');
+        if (!groups.has(key)) {
+            groups.set(key, []);
+        }
+        groups.get(key).push(record);
+    });
+    return [...groups.values()];
+}
+
+/**
+ * Shortens a message for the summary table.
+ * @param text message
+ * @returns text of at most MAX_SUMMARY_MESSAGE characters
+ */
+function short(text) {
+    return text.length > MAX_SUMMARY_MESSAGE ? `${text.slice(0, MAX_SUMMARY_MESSAGE)}…` : text;
+}
+
+/**
+ * Builds the table a reviewer reads first: one row per distinct problem, the decisions first.
+ * @param result triage result
+ * @returns markdown, empty when nothing failed
+ */
+function whatBroke(result) {
+    const row = (label, records) => {
+        const first = records[0];
+        const where = records.flatMap(locations);
+        const more = where.length > 1 ? ` and ${where.length - 1} more` : '';
+        return `| ${label} | ${escapeTableCell(ERROR_CLASSES[first.errorClass].title)} | ${escapeTableCell(short(first.message))} | ${escapeTableCell(`${where[0]}${more}`)} |`;
+    };
+    const escalated = new Set(result.escalations.flatMap((group) => group.records));
+    const rows = [
+        ...result.escalations.map((group) => row(`${ICONS[ESCALATE]} ${group.id}`, group.records)),
+        ...[BLOCKED, AUTO_FIXABLE].flatMap((classification) =>
+            groupSameProblem(result.records.filter((record) => record.classification === classification && !escalated.has(record))).map((records) =>
+                row(`${ICONS[classification]} ${classification}`, records)
+            )
+        )
+    ];
+    if (!rows.length) {
+        return '';
+    }
+    const shown = rows.slice(0, MAX_SUMMARY_ROWS);
+    const more = rows.length > MAX_SUMMARY_ROWS ? `\n\n…and ${rows.length - MAX_SUMMARY_ROWS} more, listed below.` : '';
+
+    return `### What broke\n\n| | Problem | Error | Where |\n| --- | --- | --- | --- |\n${shown.join('\n')}${more}`;
+}
+
+/**
+ * Builds the summary of the run: status, budget and where the schematics left the branch.
  * @param result triage result
  * @returns markdown
  */
 function summary(result) {
-    const count = (category, classification) =>
-        result.records.filter((record) => record.category === category && record.classification === classification).length;
-    const usedCategories = Object.keys(CATEGORIES).filter((category) => result.records.some((record) => record.category === category));
     const status =
         result.status === 'aborted'
             ? `> ⛔ **Triage aborted: the escalation budget is exceeded** (${result.budget.used} decisions needed, the budget is ${result.budget.limit}). No agent was asked anything. Every failure found is reported below; decide whether the update is worth continuing before resolving them.`
@@ -58,16 +113,9 @@ function summary(result) {
     const positional = result.schematicsClean
         ? `\`${SCHEMATICS_STAGE}\` ran cleanly. ${result.autoFixedSteps.length ? `Checks passing after the schematics, so auto-fixed: ${result.autoFixedSteps.map(code).join(', ')}.` : 'No check passed after the schematics.'} The failures below persisted after the schematics.`
         : `\`${SCHEMATICS_STAGE}\` did not run cleanly, so later failures are blocked until it does.`;
-    const table = [
-        `| Category | ${ICONS[ESCALATE]} escalate | ${ICONS[BLOCKED]} blocked | ${ICONS[AUTO_FIXABLE]} auto-fixable |`,
-        '| --- | --- | --- | --- |',
-        ...usedCategories.map(
-            (category) =>
-                `| ${CATEGORIES[category].title} | ${count(category, ESCALATE)} | ${count(category, BLOCKED)} | ${count(category, AUTO_FIXABLE)} |`
-        )
-    ].join('\n');
+    const legend = `${ICONS[ESCALATE]} needs a human decision · ${ICONS[BLOCKED]} blocked until an earlier problem is fixed · ${ICONS[AUTO_FIXABLE]} mechanical fix`;
 
-    return [status, positional, result.records.length ? table : 'No failure to classify.'].join('\n\n');
+    return [status, positional, result.records.length ? legend : 'No failure to classify.'].join('\n\n');
 }
 
 /**
@@ -92,8 +140,8 @@ function escalationSection(group) {
 
     return [
         `### ${group.id} · ${ERROR_CLASSES[group.errorClass].title}${group.symbol ? `: ${code(group.symbol)}` : ''}`,
-        `**What broke** · ${code(first.code)} in ${group.records.length} distinct failure(s), ${allLocations.length} location(s)\n\n> ${first.message.replaceAll('\n', ' ')}\n\n${[...shown, ...more].join('\n')}${source}\n\n<details><summary>Log excerpt</summary>\n\n${fenced(first.excerpt.join('\n'))}\n\n</details>`,
-        `**Why it is architectural** · ${group.rationale} ${playbook.why}`,
+        `**What broke** · ${first.message.replaceAll('\n', ' ')}\n\nSeen in ${allLocations.length} place(s):\n\n${[...shown, ...more].join('\n')}${source}\n\n<details><summary>Log excerpt</summary>\n\n${fenced(first.excerpt.join('\n'))}\n\n</details>`,
+        `**${playbook.whyTitle ?? 'Why it is architectural'}** · ${group.rationale} ${playbook.why}`,
         `**Options**\n\n| # | Option | Trade-offs |\n| --- | --- | --- |\n${options.join('\n')}`,
         `**Recommendation** · Option ${playbook.recommendation + 1}: ${playbook.options[playbook.recommendation].name}.${uncertainty}`
     ].join('\n\n');
@@ -105,15 +153,7 @@ function escalationSection(group) {
  * @returns markdown
  */
 function recordTable(records) {
-    const groups = new Map();
-    records.forEach((record) => {
-        const key = [record.errorClass, record.symbol, record.message, record.rationale].join('\u0000');
-        if (!groups.has(key)) {
-            groups.set(key, []);
-        }
-        groups.get(key).push(record);
-    });
-    const rows = [...groups.values()].map((group) => {
+    const rows = groupSameProblem(records).map((group) => {
         const where = group.flatMap(locations);
         const shown = where.slice(0, 3).join('<br>') + (where.length > 3 ? `<br>…and ${where.length - 3} more` : '');
         const first = group[0];
@@ -162,11 +202,6 @@ export function buildTriageReport(result, batches) {
     const autoFixable = of(AUTO_FIXABLE).length
         ? `<details><summary>${ICONS[AUTO_FIXABLE]} Auto-fixable (${of(AUTO_FIXABLE).length})</summary>\n\n${recordTable(of(AUTO_FIXABLE))}\n\n</details>`
         : '';
-    const taxonomy = `<details><summary>Taxonomy and default classifications</summary>\n\n| Category | Default | Why |\n| --- | --- | --- |\n${Object.values(
-        CATEGORIES
-    )
-        .map((category) => `| ${category.title} | ${category.defaultClassification} | ${escapeTableCell(category.why)} |`)
-        .join('\n')}\n\n</details>`;
 
-    return `${['## Failure triage', summary(result), escalations, blocked, autoFixable, agentSection(result, batches), taxonomy].filter(Boolean).join('\n\n')}\n`;
+    return `${['## Failure triage', summary(result), whatBroke(result), escalations, blocked, autoFixable, agentSection(result, batches)].filter(Boolean).join('\n\n')}\n`;
 }

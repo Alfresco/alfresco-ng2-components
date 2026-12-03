@@ -97,6 +97,9 @@ export const ERROR_CLASSES = {
     'ng-runtime': { category: 'behavioural-runtime', title: 'Angular runtime error' },
     'lint-rule-violation': { category: 'lint', title: 'Lint rule violation' },
     'lint-rule-missing': { category: 'lint', title: 'Removed or renamed lint rule' },
+    'lint-config-broken': { category: 'lint', title: 'Lint configuration no longer loads' },
+    'format-syntax-error': { category: 'lint', title: 'File Prettier cannot parse' },
+    'format-unformatted': { category: 'lint', title: 'Files not formatted' },
     'lint-crash': { category: 'infrastructure', title: 'Linter could not run' },
     'infra-out-of-memory': { category: 'infrastructure', title: 'Out of memory' },
     'infra-network': { category: 'infrastructure', title: 'Network failure' },
@@ -171,6 +174,18 @@ export const PLAYBOOKS = {
         ],
         recommendation: 0
     },
+    'lint-config-broken': {
+        why: 'ESLint stops while loading its configuration, so no project is linted until it is fixed. A plugin preset or export used by the configuration was renamed or removed by the upgrade.',
+        options: [
+            {
+                name: 'Update the configuration to what the plugin exports now, following its changelog or migration guide',
+                tradeOffs: 'Keeps the lint policy and the plugin upgrade; the new preset may report new violations.'
+            },
+            { name: 'Remove the preset from the configuration', tradeOffs: 'Unblocks lint at once; loses the checks of the preset.' },
+            { name: 'Keep the previous plugin version for now', tradeOffs: 'No change in policy; blocks the plugin upgrade.' }
+        ],
+        recommendation: 0
+    },
     'external-template': {
         why: 'A library element, binding or pipe is no longer known. It may only need an import, or the library may have removed it.',
         options: [
@@ -182,7 +197,23 @@ export const PLAYBOOKS = {
         ],
         recommendation: 0
     },
+    unparsed: {
+        whyTitle: 'Why it needs a human',
+        why: 'The pipeline could not read this output, so it cannot tell what broke or whether the fix is mechanical.',
+        options: [
+            {
+                name: 'Read the log excerpt and fix the cause in this pull request',
+                tradeOffs: 'Fastest; the next run cannot classify this output either.'
+            },
+            {
+                name: 'Also teach `scripts/update-angular/lib/triage/parse.mjs` this output shape',
+                tradeOffs: 'A little more effort; the next run classifies it automatically. The parse-assist agent comment proposes a pattern.'
+            }
+        ],
+        recommendation: 0
+    },
     uncertain: {
+        whyTitle: 'Why it needs a human',
         why: 'The failure shape does not identify the fix with confidence, and the pipeline escalates when uncertain.',
         options: [
             {

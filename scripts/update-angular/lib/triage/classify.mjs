@@ -19,7 +19,8 @@ import { AUTO_FIXABLE, BLOCKED, CATEGORIES, ESCALATE, ERROR_CLASSES } from './ta
 import { createRecord, parseLog } from './parse.mjs';
 
 export const SCHEMATICS_STAGE = 'run-migrations';
-export const VALIDATION_STEPS = /^(?:build|lint|test-.+|format-and-lint-fix)$/;
+export const VALIDATION_STEPS = /^(?:build|lint|test-.+|format-check)$/;
+export const NO_TESTS_AFFECTED = 'test-none-affected';
 const CLASSIFICATION_ORDER = [ESCALATE, BLOCKED, AUTO_FIXABLE];
 const TAIL_LINES = 15;
 
@@ -151,15 +152,45 @@ const RULES = [
             `The lint configuration references \`${record.symbol}\`, which no longer exists. Replacing or dropping it is a policy decision.`
     },
     {
-        id: 'uncertain/escalate',
-        when: (record) => ['unparsed', 'step-failed-without-errors', 'ts-other', 'ng-template-other'].includes(record.errorClass),
+        id: 'lint/config-broken',
+        when: (record) => record.errorClass === 'lint-config-broken',
+        classification: ESCALATE,
+        playbook: 'lint-config-broken',
+        ambiguous: true,
+        rationale: (record) =>
+            `The fix depends on whether the plugin renamed or removed what ${record.file ? `\`${record.file}\`` : 'the configuration'} uses.`
+    },
+    {
+        id: 'format/syntax-error',
+        when: (record) => record.errorClass === 'format-syntax-error',
+        classification: AUTO_FIXABLE,
+        rationale: (record) =>
+            `Prettier cannot parse \`${record.file}\`. Fix its syntax, or add it to \`.prettierignore\` when it is not source code, such as a test fixture.`
+    },
+    {
+        id: 'format/unformatted',
+        when: (record) => record.errorClass === 'format-unformatted',
+        classification: AUTO_FIXABLE,
+        rationale: () => 'Formatting changes no behaviour. `pnpm nx format:write` fixes it once the change is accepted.'
+    },
+    {
+        id: 'uncertain/unparsed',
+        when: (record) => ['unparsed', 'step-failed-without-errors'].includes(record.errorClass),
+        classification: ESCALATE,
+        playbook: 'unparsed',
+        ambiguous: true,
+        rationale: (record) =>
+            record.errorClass === 'unparsed'
+                ? `\`${record.step}\` printed errors that no parser recognises. A misparsed failure is misclassified, so it is escalated rather than guessed.`
+                : `\`${record.step}\` failed without printing an error the parsers recognise.`
+    },
+    {
+        id: 'uncertain/unknown-code',
+        when: (record) => ['ts-other', 'ng-template-other'].includes(record.errorClass),
         classification: ESCALATE,
         playbook: 'uncertain',
         ambiguous: true,
-        rationale: (record) =>
-            record.errorClass === 'unparsed' || record.errorClass === 'step-failed-without-errors'
-                ? 'The output could not be parsed into a known failure shape. A misparsed failure is misclassified, so it is escalated rather than guessed.'
-                : `${record.code} is not in the rule table, so the pipeline cannot tell whether it is mechanical and escalates.`
+        rationale: (record) => `${record.code} is not in the rule table, so the pipeline cannot tell whether it is mechanical and escalates.`
     }
 ];
 
@@ -369,7 +400,9 @@ export function triage(steps, config, options = {}) {
     const escalations = groupEscalations(records);
     const budget = { limit: config.maxEscalationsPerRun, used: escalations.length };
     const autoFixedSteps = context.schematicsClean
-        ? steps.filter((step) => VALIDATION_STEPS.test(step.name) && step.outcome === 'success').map((step) => step.name)
+        ? steps
+              .filter((step) => VALIDATION_STEPS.test(step.name) && step.name !== NO_TESTS_AFFECTED && step.outcome === 'success')
+              .map((step) => step.name)
         : [];
 
     return {

@@ -1,0 +1,22 @@
+name: "Check format"
+description: "Report the files affected since NX_BASE that are not formatted, without changing them"
+outputs:
+  outcome:
+    description: "Outcome of the format check, failure when files are not formatted"
+    value: ${{ steps.stage.outcome }}
+runs:
+  using: "composite"
+  steps:
+    - name: Check format
+      id: stage
+      shell: bash
+      continue-on-error: true
+      run: |
+        : "${NX_BASE:?NX_BASE is required}"
+        pnpm nx format:check --base="$NX_BASE" 2>&1 | tee "$RUNNER_TEMP/validation.log"
+    - name: Record result
+      if: ${{ always() }}
+      uses: ./.github/actions/update-angular/record-validation-result
+      with:
+        name: format-check
+        outcome: ${{ steps.stage.outcome }}

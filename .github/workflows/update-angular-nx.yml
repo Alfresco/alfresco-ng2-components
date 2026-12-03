@@ -19,6 +19,8 @@ concurrency:
 
 env:
   NODE_OPTIONS: "--max-old-space-size=5120"
+  # The checks run in their own jobs, so the git hooks of the repository must not block the commits of the workflow
+  HUSKY: "0"
 
 permissions:
   contents: read
@@ -92,6 +94,7 @@ jobs:
       angular-major: ${{ inputs.angular-major }}
       version: ${{ needs.prepare.outputs.version }}
       releases-as-of: ${{ needs.prepare.outputs.releases-as-of }}
+      base-sha: ${{ needs.prepare.outputs.base-sha }}
 
   update-angular:
     name: "🅰️ Update Angular packages"
@@ -104,6 +107,7 @@ jobs:
       angular-major: ${{ inputs.angular-major }}
       version: ${{ needs.prepare.outputs.version }}
       releases-as-of: ${{ needs.prepare.outputs.releases-as-of }}
+      base-sha: ${{ needs.prepare.outputs.base-sha }}
 
   align-peers:
     name: "🔗 Align peer dependencies"
@@ -116,6 +120,7 @@ jobs:
       angular-major: ${{ inputs.angular-major }}
       version: ${{ needs.prepare.outputs.version }}
       releases-as-of: ${{ needs.prepare.outputs.releases-as-of }}
+      base-sha: ${{ needs.prepare.outputs.base-sha }}
 
   run-migrations:
     name: "🚚 Run migrations"
@@ -128,6 +133,7 @@ jobs:
       angular-major: ${{ inputs.angular-major }}
       version: ${{ needs.prepare.outputs.version }}
       releases-as-of: ${{ needs.prepare.outputs.releases-as-of }}
+      base-sha: ${{ needs.prepare.outputs.base-sha }}
 
   format-and-check:
     name: "🎨 Format and check dependencies"
@@ -140,6 +146,7 @@ jobs:
       angular-major: ${{ inputs.angular-major }}
       version: ${{ needs.prepare.outputs.version }}
       releases-as-of: ${{ needs.prepare.outputs.releases-as-of }}
+      base-sha: ${{ needs.prepare.outputs.base-sha }}
 
   clean-overrides:
     name: "🧹 Clean overrides"
@@ -153,6 +160,7 @@ jobs:
       angular-major: ${{ inputs.angular-major }}
       version: ${{ needs.prepare.outputs.version }}
       releases-as-of: ${{ needs.prepare.outputs.releases-as-of }}
+      base-sha: ${{ needs.prepare.outputs.base-sha }}
 
   migration-report:
     name: "📝 Migration report"
@@ -183,34 +191,40 @@ jobs:
     needs: [prepare, clean-overrides]
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      NX_BASE: ${{ needs.prepare.outputs.base-sha }}
     steps:
       - name: Checkout migration branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.prepare.outputs.branch }}
+          fetch-depth: 0
           persist-credentials: false
-      - name: Build all libs
+      - name: Build affected libs
         uses: ./.github/actions/update-angular/validate
         with:
           name: build
-          command: pnpm nx run-many -t build --configuration=production --exclude=stories --skip-nx-cache
+          command: pnpm nx affected -t build --configuration=production --exclude=stories --base="$NX_BASE" --skip-nx-cache
 
   lint:
     name: "🔍 Lint"
     needs: [prepare, clean-overrides]
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      NX_BASE: ${{ needs.prepare.outputs.base-sha }}
     steps:
       - name: Checkout migration branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.prepare.outputs.branch }}
+          fetch-depth: 0
           persist-credentials: false
-      - name: Lint all projects
+      - name: Lint affected projects
         uses: ./.github/actions/update-angular/validate
         with:
           name: lint
-          command: pnpm nx run-many -t lint --skip-nx-cache
+          command: pnpm nx affected -t lint --base="$NX_BASE" --skip-nx-cache
 
   test-matrix:
     name: "🧪 Test matrix"
@@ -218,19 +232,30 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.projects.outputs.matrix }}
+    env:
+      NX_BASE: ${{ needs.prepare.outputs.base-sha }}
     steps:
       - name: Checkout migration branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.prepare.outputs.branch }}
+          fetch-depth: 0
           persist-credentials: false
-      - name: List test projects
+      - name: List affected test projects
         id: projects
         uses: ./.github/actions/update-angular/list-test-projects
+      - name: Record that no tests are affected
+        if: ${{ steps.projects.outputs.matrix == '[]' }}
+        uses: ./.github/actions/update-angular/record-validation-result
+        with:
+          name: test-none-affected
+          outcome: success
+          sha: ${{ steps.projects.outputs.sha }}
 
   unit-tests:
     name: "🎯 Test ${{ matrix.project }}"
     needs: [prepare, clean-overrides, test-matrix]
+    if: ${{ needs.test-matrix.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:

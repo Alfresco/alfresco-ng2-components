@@ -19,6 +19,10 @@ on:
       releases-as-of:
         required: true
         type: string
+      base-sha:
+        description: "Commit the update starts from, the base of the affected projects and files"
+        required: true
+        type: string
     outputs:
       lockfile-outcome:
         description: "Outcome of the lockfile verification of the format-and-check stage"
@@ -37,6 +41,8 @@ jobs:
     env:
       NODE_OPTIONS: "--max-old-space-size=5120"
       UPDATE_ANGULAR_RELEASES_AS_OF: ${{ inputs.releases-as-of }}
+      NX_BASE: ${{ inputs.base-sha }}
+      HUSKY: "0"
     steps:
       - name: Checkout workflow source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
