@@ -17,7 +17,7 @@ The `triage` job of `.github/workflows/update-angular-nx.yml` classifies every f
     - `update-angular-parse-assist.md` uses the economy tier and extracts unparsed output.
     - Their output is advisory only.
 
-Format check, lint, build and test run only on the files and projects affected since the `base-sha` the update started from (`NX_BASE`). They only report: apart from the Nx migrations, the workflow does not change files.
+Format check, lint, build and test run only on the files and projects affected since the `base-sha` the update started from (`NX_BASE`). They only report: apart from the Nx migrations, the workflow does not change files. Unit tests run only after the build passes, since the tests of a broken build only repeat its compile errors.
 
 ## Taxonomy
 

@@ -55,6 +55,8 @@ const VALIDATION_STAGES = [
     { name: 'lint', todo: 'Fix the lint errors shown in the log (`pnpm nx affected -t lint --base=origin/develop`).' }
 ];
 const TEST_TODO = 'Fix the failing unit tests shown in the log.';
+const TESTS_WAIT_FOR_BUILD_TODO =
+    'They run once the build passes: fix the build, then use **Re-run failed jobs**, which also re-runs the test jobs that depend on the build.';
 const MAX_BODY_CHARS = 60000;
 const MIN_DETAILS_CHARS = 8000;
 const LOG_OVERHEAD_CHARS = 300;
@@ -132,7 +134,12 @@ function listSteps(recorded) {
     }));
     const tests = recorded.filter((step) => step.name.startsWith('test-')).map((step) => ({ todo: TEST_TODO, ...step }));
 
-    return [...known, ...(tests.length ? tests : [{ name: 'unit tests', outcome: NOT_RUN, log: '', todo: TEST_TODO }])];
+    const buildFailed = find('build') && find('build').outcome !== 'success';
+
+    return [
+        ...known,
+        ...(tests.length ? tests : [{ name: 'unit tests', outcome: NOT_RUN, log: '', todo: buildFailed ? TESTS_WAIT_FOR_BUILD_TODO : TEST_TODO }])
+    ];
 }
 
 /**

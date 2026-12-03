@@ -227,7 +227,7 @@ jobs:
 
   test-matrix:
     name: "🧪 Test matrix"
-    needs: [prepare, clean-overrides]
+    needs: [prepare, clean-overrides, build]
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.projects.outputs.matrix }}
