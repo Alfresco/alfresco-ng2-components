@@ -4,18 +4,20 @@ The `triage` job of `.github/workflows/update-angular-nx.yml` classifies every f
 
 ## Pipeline
 
-1. **Parse** (`parse.mjs`): the full logs of the failed steps are parsed into records with `file`, `line`, `symbol`, `code`, `message`, `errorClass` and `category`. Supported shapes: tsc/ngc/ng-packagr, esbuild, Karma, ESLint (stylish), builder schema errors and infrastructure errors. Anything else becomes an `unparsed` record. Each record has a fingerprint built from its error class, code, file, symbol and normalised message.
+1. **Parse** (`parse.mjs`): the full logs of the failed steps are parsed into records with `file`, `line`, `symbol`, `code`, `message`, `errorClass` and `category`. Supported shapes: tsc/ngc/ng-packagr, esbuild, Karma, Prettier syntax errors, ESLint (stylish, configuration and crash stack traces), builder schema errors and infrastructure errors. Script echoes, file listings and stack frames are ignored. Any remaining error lines of a step become a single `unparsed` record. Each record has a fingerprint built from its error class, code, file, symbol and normalised message.
 2. **Classify** (`classify.mjs`): the ordered `RULES` are applied to each record, and the first match wins. Each record gets the rule id and a rationale.
     - Positional signal first: validation results are trusted only when their recorded SHA matches the current migration branch head. A stale result is **blocked** until that check is rerun. A failed update stage is **blocked**, while errors parsed from its log receive their own cause classification. A check that passed after the migration schematics ran on the current head counts as auto-fixed.
     - Error class second: renamed APIs and moved imports are mechanical. Removed APIs, changed defaults and behavioural changes are architectural.
-    - Ambiguous and unparsed shapes are **escalated**.
+    - Ambiguous and unparsed shapes are **escalated**. A lint configuration that no longer loads is escalated; files that are not formatted or that Prettier cannot parse are auto-fixable.
 3. **Budget**: escalations are grouped into decisions by error class, symbol and file. When there are more decisions than `maxEscalationsPerRun` (or than the `escalation-budget` workflow input, which overrides it), the triage aborts: the run fails with the full report and no agent is dispatched.
 4. **Batch** (`batch.mjs`): records are grouped by escalation, file, category and error class into batches. Each batch is sized to fit `agentTimeoutMinutes`. If a coherent batch needs longer, its timeout is raised up to `maxAgentTimeoutMinutes`; beyond that, the batch is split.
-5. **Report** (`report.mjs`): `triage-report.md` is added to the pull request body and the job summary. Each escalation gives what broke, why it is architectural, the options with their trade-offs, and a recommendation.
+5. **Report** (`report.mjs`): `triage-report.md` is added to the pull request body and the job summary. It starts with a "What broke" table with one row per distinct problem. Each escalation gives what broke, why it is architectural, the options with their trade-offs, and a recommendation.
 6. **Agents**: one gh-aw run is dispatched per batch and posts one comment on the pull request. The comment heading includes the checked head SHA, and retries skip batches that already have a comment for that SHA.
     - `update-angular-triage.md` uses the balanced tier and explains the breaking changes and fixes.
     - `update-angular-parse-assist.md` uses the economy tier and extracts unparsed output.
     - Their output is advisory only.
+
+Format check, lint, build and test run only on the files and projects affected since the `base-sha` the update started from (`NX_BASE`). They only report: apart from the Nx migrations, the workflow does not change files.
 
 ## Taxonomy
 

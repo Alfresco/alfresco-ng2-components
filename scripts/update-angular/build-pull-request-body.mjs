@@ -32,8 +32,8 @@ const UPDATE_STAGES = [
     { name: 'align-peers', todo: 'Run `pnpm peers check`, upgrade the packages with unmet peers, then run `pnpm install`.' },
     { name: 'run-migrations', todo: 'Run `pnpm nx migrate --run-migrations --create-commits`, delete `migrations.json`, then run `pnpm install`.' },
     {
-        name: 'format-and-lint-fix',
-        todo: 'Run `pnpm nx format:write` and `pnpm nx run-many -t lint --fix`, then fix by hand what they report.',
+        name: 'format-check',
+        todo: 'Run `pnpm nx format:write --base=origin/develop` and fix by hand what it cannot format.',
         continuesOnFailure: true
     },
     { name: 'lockfile', todo: 'Run `pnpm install` and commit `pnpm-lock.yaml`.' },
@@ -50,8 +50,8 @@ const OPTIONAL_STAGES = [
 ];
 const VALIDATION_STAGES = [
     { name: 'clean-overrides', todo: 'Compare the overrides in `pnpm-workspace.yaml` with a lockfile resolved without them.' },
-    { name: 'build', todo: 'Fix the build errors shown in the log.' },
-    { name: 'lint', todo: 'Fix the lint errors shown in the log.' }
+    { name: 'build', todo: 'Fix the build errors shown in the log (`pnpm nx affected -t build --base=origin/develop`).' },
+    { name: 'lint', todo: 'Fix the lint errors shown in the log (`pnpm nx affected -t lint --base=origin/develop`).' }
 ];
 const TEST_TODO = 'Fix the failing unit tests shown in the log.';
 const MAX_BODY_CHARS = 60000;
