@@ -243,6 +243,32 @@ describe('TaskAttachmentList', () => {
         expect(component.isLoading).toBeFalsy();
     });
 
+    it('should reload attachments for the current taskId', () => {
+        component.taskId = '123';
+        component.reload();
+        expect(getTaskRelatedContentSpy).toHaveBeenCalledWith('123', { isRelatedContent: 'true' });
+        expect(component.attachments.length).toBe(mockEmittedTaskAttachments.length);
+    });
+
+    it('should stop loading when loading fails', () => {
+        getTaskRelatedContentSpy.and.returnValue(throwError(() => new Error('fail')));
+        component.ngOnChanges({ taskId: new SimpleChange(null, '123', true) });
+        expect(component.isLoading).toBeFalse();
+    });
+
+    it('should remove the attachment after a successful delete', () => {
+        component.ngOnChanges({ taskId: new SimpleChange(null, '123', true) });
+        const id = component.attachments[0].id;
+        component.deleteAttachmentById(id);
+        expect(component.attachments.some((a) => a.id === id)).toBeFalse();
+    });
+
+    it('should clear attachments on reset', () => {
+        component.ngOnChanges({ taskId: new SimpleChange(null, '123', true) });
+        component.reset();
+        expect(component.attachments).toEqual([]);
+    });
+
     describe('change detection', () => {
         let change: SimpleChange;
         let nullChange: SimpleChange;
