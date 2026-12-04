@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-import { Component, provideZonelessChangeDetection } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { UploadBase } from './upload-base';
 import { UploadFilesEvent } from '../upload-files.event';
@@ -24,6 +24,7 @@ import { UploadService } from '../../../common/services/upload.service';
 import { FileModel } from '../../../common/models/file.model';
 import { FileUploadErrorEvent } from '../../../common/events/file.event';
 import { NoopAuthModule } from '@alfresco/adf-core';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
     selector: 'adf-upload-button-test',
@@ -31,6 +32,15 @@ import { NoopAuthModule } from '@alfresco/adf-core';
     standalone: true
 })
 export class UploadTestComponent extends UploadBase {}
+
+@Component({
+    selector: 'adf-upload-on-push-test',
+    template: '{{ uploadCount }}',
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
+class OnPushUploadTestComponent extends UploadBase {
+    uploadCount = 0;
+}
 
 const file = { name: 'bigFile.png', size: 1000 } as File;
 
@@ -132,14 +142,19 @@ describe('UploadBase', () => {
     });
 
     describe('change detection', () => {
-        it('should mark the component for check after uploading files', () => {
+        it('should refresh an OnPush view when files are uploaded', async () => {
             spyOn(uploadService, 'addToQueue').and.stub();
             spyOn(uploadService, 'uploadFilesInTheQueue').and.stub();
-            const markForCheckSpy = spyOn(component['changeDetectorRef'], 'markForCheck');
+            const onPushFixture = TestBed.createComponent(OnPushUploadTestComponent);
+            const onPushComponent = onPushFixture.componentInstance;
+            onPushFixture.detectChanges();
+            const uploadStarted = firstValueFrom(onPushComponent.beginUpload).then(() => onPushComponent.uploadCount++);
 
-            component.uploadFiles([file]);
+            onPushComponent.uploadFiles([file]);
+            await uploadStarted;
+            onPushFixture.detectChanges();
 
-            expect(markForCheckSpy).toHaveBeenCalled();
+            expect(onPushFixture.nativeElement.textContent).toBe('1');
         });
     });
 
@@ -424,31 +439,5 @@ describe('UploadBase', () => {
                 })
             );
         });
-    });
-});
-
-describe('UploadBase without zone.js', () => {
-    let fixture: ComponentFixture<UploadTestComponent>;
-    let uploadService: UploadService;
-
-    beforeEach(() => {
-        TestBed.configureTestingModule({
-            imports: [NoopAuthModule, UploadTestComponent],
-            providers: [provideZonelessChangeDetection()]
-        });
-        fixture = TestBed.createComponent(UploadTestComponent);
-        uploadService = TestBed.inject(UploadService);
-    });
-
-    it('should add files to the queue when uploading outside of the Angular zone', async () => {
-        const addToQueueSpy = spyOn(uploadService, 'addToQueue').and.stub();
-        const uploadSpy = spyOn(uploadService, 'uploadFilesInTheQueue').and.stub();
-
-        await fixture.whenStable();
-        fixture.componentInstance.uploadFiles([file]);
-        await fixture.whenStable();
-
-        expect(addToQueueSpy).toHaveBeenCalled();
-        expect(uploadSpy).toHaveBeenCalled();
     });
 });

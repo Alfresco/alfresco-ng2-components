@@ -17,6 +17,7 @@
 
 import { Component, NgZone, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { firstValueFrom, map } from 'rxjs';
 import { FileDraggableDirective, INPUT_FOCUS_CSS_CLASS } from '../directives/file-draggable.directive';
 
 @Component({
@@ -105,15 +106,14 @@ describe('FileDraggableDirective', () => {
         expect(testContainer.classList.contains(INPUT_FOCUS_CSS_CLASS)).toBeFalsy();
     });
 
-    it('should handle [drop] inside the Angular zone', () => {
-        let insideAngularZone: boolean;
-        directive.filesDropped.subscribe(() => (insideAngularZone = NgZone.isInAngularZone()));
+    it('should handle [drop] inside the Angular zone', async () => {
+        const insideAngularZone = firstValueFrom(directive.filesDropped.pipe(map(() => NgZone.isInAngularZone())));
 
         const dragEvent = createEvent('drop');
         Object.defineProperty(dragEvent, 'dataTransfer', { value: { files: [new File([''], 'a.txt')] } });
         TestBed.inject(NgZone).runOutsideAngular(() => testContainer.dispatchEvent(dragEvent));
 
-        expect(insideAngularZone).toBeTrue();
+        expect(await insideAngularZone).toBeTrue();
     });
 
     it('should add focus style on [dragover] only if not already handled', () => {
