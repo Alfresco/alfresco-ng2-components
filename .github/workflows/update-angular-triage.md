@@ -38,7 +38,7 @@ permissions:
 
 engine:
   id: copilot
-model: router/balanced
+model: gpt-6-sol
 timeout-minutes: ${{ inputs.timeout-minutes }}
 concurrency:
   job-discriminator: ${{ github.run_id }}

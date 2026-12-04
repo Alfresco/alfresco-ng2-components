@@ -38,7 +38,7 @@ permissions:
 
 engine:
   id: copilot
-model: router/economy
+model: gpt-6-luna
 timeout-minutes: ${{ inputs.timeout-minutes }}
 concurrency:
   job-discriminator: ${{ github.run_id }}
