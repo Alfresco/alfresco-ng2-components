@@ -19,7 +19,7 @@ import { FileInfo, TranslationService } from '@alfresco/adf-core';
 import { FileUploadErrorEvent } from '../../../common/events/file.event';
 import { FileModel } from '../../../common/models/file.model';
 import { UploadService } from '../../../common/services/upload.service';
-import { DestroyRef, Directive, EventEmitter, inject, Input, NgZone, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, DestroyRef, Directive, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 import { UploadFilesEvent } from '../upload-files.event';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -27,7 +27,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 export abstract class UploadBase implements OnInit {
     protected uploadService = inject(UploadService);
     protected translationService: TranslationService = inject(TranslationService);
-    protected ngZone = inject(NgZone);
+    private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
     /**
      * Sets a limit on the maximum size (in bytes) of a file to be uploaded.
@@ -113,17 +113,15 @@ export abstract class UploadBase implements OnInit {
     private uploadQueue(files: FileModel[]) {
         const filteredFiles = files.filter(this.isFileAcceptable.bind(this)).filter(this.isFileSizeAcceptable.bind(this));
 
-        this.ngZone.run(() => {
-            const event = new UploadFilesEvent([...filteredFiles], this.uploadService, this.success, this.error);
-            this.beginUpload.emit(event);
+        const event = new UploadFilesEvent([...filteredFiles], this.uploadService, this.success, this.error);
+        this.beginUpload.emit(event);
 
-            if (!event.defaultPrevented) {
-                if (filteredFiles.length > 0) {
-                    this.uploadService.addToQueue(...filteredFiles);
-                    this.uploadService.uploadFilesInTheQueue(this.success, this.error);
-                }
-            }
-        });
+        if (!event.defaultPrevented && filteredFiles.length > 0) {
+            this.uploadService.addToQueue(...filteredFiles);
+            this.uploadService.uploadFilesInTheQueue(this.success, this.error);
+        }
+
+        this.changeDetectorRef.markForCheck();
     }
 
     /**

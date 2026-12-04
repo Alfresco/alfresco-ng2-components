@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-import { Component } from '@angular/core';
+import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { UploadBase } from './upload-base';
 import { UploadFilesEvent } from '../upload-files.event';
@@ -128,6 +128,18 @@ describe('UploadBase', () => {
 
             component.uploadFiles([file]);
             uploadEvent.resumeUpload();
+        });
+    });
+
+    describe('change detection', () => {
+        it('should mark the component for check after uploading files', () => {
+            spyOn(uploadService, 'addToQueue').and.stub();
+            spyOn(uploadService, 'uploadFilesInTheQueue').and.stub();
+            const markForCheckSpy = spyOn(component['changeDetectorRef'], 'markForCheck');
+
+            component.uploadFiles([file]);
+
+            expect(markForCheckSpy).toHaveBeenCalled();
         });
     });
 
@@ -412,5 +424,31 @@ describe('UploadBase', () => {
                 })
             );
         });
+    });
+});
+
+describe('UploadBase without zone.js', () => {
+    let fixture: ComponentFixture<UploadTestComponent>;
+    let uploadService: UploadService;
+
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            imports: [NoopAuthModule, UploadTestComponent],
+            providers: [provideZonelessChangeDetection()]
+        });
+        fixture = TestBed.createComponent(UploadTestComponent);
+        uploadService = TestBed.inject(UploadService);
+    });
+
+    it('should add files to the queue when uploading outside of the Angular zone', async () => {
+        const addToQueueSpy = spyOn(uploadService, 'addToQueue').and.stub();
+        const uploadSpy = spyOn(uploadService, 'uploadFilesInTheQueue').and.stub();
+
+        await fixture.whenStable();
+        fixture.componentInstance.uploadFiles([file]);
+        await fixture.whenStable();
+
+        expect(addToQueueSpy).toHaveBeenCalled();
+        expect(uploadSpy).toHaveBeenCalled();
     });
 });

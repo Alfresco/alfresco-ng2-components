@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-import { Component, ViewChild } from '@angular/core';
+import { Component, NgZone, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FileDraggableDirective, INPUT_FOCUS_CSS_CLASS } from '../directives/file-draggable.directive';
 
@@ -103,6 +103,17 @@ describe('FileDraggableDirective', () => {
 
         raiseEvent('drop');
         expect(testContainer.classList.contains(INPUT_FOCUS_CSS_CLASS)).toBeFalsy();
+    });
+
+    it('should handle [drop] inside the Angular zone', () => {
+        let insideAngularZone: boolean;
+        directive.filesDropped.subscribe(() => (insideAngularZone = NgZone.isInAngularZone()));
+
+        const dragEvent = createEvent('drop');
+        Object.defineProperty(dragEvent, 'dataTransfer', { value: { files: [new File([''], 'a.txt')] } });
+        TestBed.inject(NgZone).runOutsideAngular(() => testContainer.dispatchEvent(dragEvent));
+
+        expect(insideAngularZone).toBeTrue();
     });
 
     it('should add focus style on [dragover] only if not already handled', () => {
