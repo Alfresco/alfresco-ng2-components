@@ -2,7 +2,7 @@ name: "List test projects"
 description: "List the projects affected since NX_BASE that have unit tests, as a matrix for the test jobs"
 outputs:
   matrix:
-    description: "JSON matrix with one entry per project"
+    description: "JSON matrix with one entry per project, flagging the projects that define a test-zoneless target"
     value: ${{ steps.matrix.outputs.matrix }}
   hasProjects:
     description: "Whether any affected project has unit tests"
@@ -20,7 +20,8 @@ runs:
       run: |
         : "${NX_BASE:?NX_BASE is required}"
         PROJECTS=$(pnpm -s exec nx show projects --affected --base="$NX_BASE" --withTarget=test --exclude=cli,stories,eslint-angular --json)
-        MATRIX=$(echo "$PROJECTS" | jq -c 'map({ project: . })')
+        ZONELESS_PROJECTS=$(pnpm nx show projects --withTarget=test-zoneless --json | jq -r '.[]')
+        MATRIX=$(echo "$PROJECTS" | jq -c --arg zoneless "$ZONELESS_PROJECTS" '($zoneless | split("\n")) as $zonelessProjects | map({ project: ., "zoneless": (. as $project | $zonelessProjects | index($project) != null) })')
         echo "Matrix: $MATRIX"
 
         if [ "$MATRIX" = "[]" ]; then

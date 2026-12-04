@@ -55,7 +55,8 @@ jobs:
             echo "hasProjects=false" >> "$GITHUB_OUTPUT"
             echo "unitMatrix=[]" >> "$GITHUB_OUTPUT"
           else
-            UNIT_MATRIX_JSON=$(echo "$AFFECTED_UNIT" | xargs -n1 | jq -R -s -c 'split("\n") | map(select(length > 0)) | map({ "project": . })')
+            ZONELESS_PROJECTS=$(pnpm nx show projects --withTarget=test-zoneless --json | jq -r '.[]')
+            UNIT_MATRIX_JSON=$(echo "$AFFECTED_UNIT" | xargs -n1 | jq -R -s -c --arg zoneless "$ZONELESS_PROJECTS" '($zoneless | split("\n")) as $zonelessProjects | split("\n") | map(select(length > 0)) | map({ "project": ., "zoneless": (. as $project | $zonelessProjects | index($project) != null) })')
             echo "Matrix UNIT: $UNIT_MATRIX_JSON"
             echo "hasProjects=true" >> "$GITHUB_OUTPUT"
             echo "unitMatrix=$UNIT_MATRIX_JSON" >> "$GITHUB_OUTPUT"
@@ -89,6 +90,12 @@ jobs:
           NODE_OPTIONS: "--max-old-space-size=5120"
         run: |
           xvfb-run --auto-servernum pnpm nx run ${{ matrix.project }}:test
+      - name: Run zoneless unit tests for ${{ matrix.project }}
+        if: ${{ matrix.zoneless }}
+        env:
+          NODE_OPTIONS: "--max-old-space-size=5120"
+        run: |
+          xvfb-run --auto-servernum pnpm nx run ${{ matrix.project }}:test-zoneless
       - name: Upload coverage report
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

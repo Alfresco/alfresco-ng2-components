@@ -25,13 +25,11 @@ describe('ResizeHandleDirective', () => {
     let directive: ResizeHandleDirective;
     let renderer: jasmine.SpyObj<Renderer2>;
     let element: ElementRef;
-    let ngZone: NgZone;
     let resizableContainer: jasmine.SpyObj<ResizableDirective>;
 
     beforeEach(() => {
         renderer = jasmine.createSpyObj('Renderer2', ['listen']);
         element = { nativeElement: document.createElement('div') };
-        ngZone = { runOutsideAngular: (fn: () => void) => fn() } as NgZone;
 
         resizableContainer = jasmine.createSpyObj('ResizableDirective', ['resizeByKeyboard'], {
             mousedown: new Subject(),
@@ -42,8 +40,7 @@ describe('ResizeHandleDirective', () => {
         const injector = Injector.create({
             providers: [
                 { provide: Renderer2, useValue: renderer },
-                { provide: ElementRef, useValue: element },
-                { provide: NgZone, useValue: ngZone }
+                { provide: ElementRef, useValue: element }
             ],
             parent: TestBed.inject(Injector)
         });
@@ -59,15 +56,6 @@ describe('ResizeHandleDirective', () => {
             directive.ngOnInit();
 
             expect(renderer.listen).toHaveBeenCalledWith(element.nativeElement, 'mousedown', jasmine.any(Function));
-        });
-
-        it('should run mousedown listener outside Angular zone', () => {
-            const runOutsideAngularSpy = spyOn(ngZone, 'runOutsideAngular').and.callThrough();
-            renderer.listen.and.returnValue(() => {});
-
-            directive.ngOnInit();
-
-            expect(runOutsideAngularSpy).toHaveBeenCalled();
         });
     });
 
@@ -130,6 +118,14 @@ describe('ResizeHandleDirective', () => {
 
             expect(renderer.listen).toHaveBeenCalledWith(element.nativeElement, 'mousemove', jasmine.any(Function));
             expect(renderer.listen).toHaveBeenCalledWith('document', 'mouseup', jasmine.any(Function));
+        });
+
+        it('should run mousedown callback outside Angular zone', () => {
+            const runOutsideAngularSpy = spyOn(TestBed.inject(NgZone), 'runOutsideAngular').and.callThrough();
+
+            mousedownCallback(new MouseEvent('mousedown', { cancelable: true }));
+
+            expect(runOutsideAngularSpy).toHaveBeenCalledTimes(1);
         });
 
         it('should unregister previous mouseup listener before registering a new one on repeated mousedown', () => {

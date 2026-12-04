@@ -266,6 +266,12 @@ jobs:
         with:
           name: test-${{ matrix.project }}
           command: xvfb-run --auto-servernum pnpm nx run ${{ matrix.project }}:test --skip-nx-cache
+      - name: Run zoneless unit tests
+        if: ${{ !cancelled() && matrix.zoneless }}
+        uses: ./.github/actions/update-angular/validate
+        with:
+          name: test-zoneless-${{ matrix.project }}
+          command: xvfb-run --auto-servernum pnpm nx run ${{ matrix.project }}:test-zoneless --skip-nx-cache
 
   triage:
     name: "🩺 Triage failures"

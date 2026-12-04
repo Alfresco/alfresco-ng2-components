@@ -81,8 +81,10 @@ export class ResizeHandleDirective implements OnInit, OnDestroy {
         }
 
         if (!this.unlistenMouseMove) {
-            this.unlistenMouseMove = this.renderer.listen(this.element.nativeElement, 'mousemove', (mouseMoveEvent: MouseEvent) => {
-                this.onMousemove(mouseMoveEvent);
+            this.zone.runOutsideAngular(() => {
+                this.unlistenMouseMove = this.renderer.listen(this.element.nativeElement, 'mousemove', (mouseMoveEvent: MouseEvent) => {
+                    this.onMousemove(mouseMoveEvent);
+                });
             });
         }
 

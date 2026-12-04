@@ -16,11 +16,10 @@
  */
 
 import { TestBed } from '@angular/core/testing';
-import { ElementRef, Injector, NgZone, Renderer2, runInInjectionContext } from '@angular/core';
+import { ChangeDetectorRef, ElementRef, Injector, NgZone, Renderer2, runInInjectionContext } from '@angular/core';
 import { ResizableDirective } from './resizable.directive';
 
 describe('ResizableDirective', () => {
-    let ngZone: NgZone;
     let renderer: Renderer2;
     let element: ElementRef;
     let directive: ResizableDirective;
@@ -44,6 +43,8 @@ describe('ResizableDirective', () => {
         setStyle: jasmine.createSpy('setStyle')
     };
 
+    const changeDetectorRefMock = jasmine.createSpyObj<ChangeDetectorRef>('ChangeDetectorRef', ['markForCheck']);
+
     const elementRefMock = {
         nativeElement: {
             scrollTop,
@@ -53,6 +54,8 @@ describe('ResizableDirective', () => {
     };
 
     beforeEach(() => {
+        rendererMock.listen.calls.reset();
+        changeDetectorRefMock.markForCheck.calls.reset();
         TestBed.configureTestingModule({
             imports: [ResizableDirective],
             providers: [
@@ -63,16 +66,13 @@ describe('ResizableDirective', () => {
 
         element = TestBed.inject(ElementRef);
         renderer = TestBed.inject(Renderer2);
-        ngZone = TestBed.inject(NgZone);
         const injector = TestBed.inject(Injector);
-        spyOn(ngZone, 'runOutsideAngular').and.callFake((fn) => fn());
-        spyOn(ngZone, 'run').and.callFake((fn) => fn());
 
         const testInjector = Injector.create({
             providers: [
                 { provide: Renderer2, useValue: renderer },
                 { provide: ElementRef, useValue: element },
-                { provide: NgZone, useValue: ngZone }
+                { provide: ChangeDetectorRef, useValue: changeDetectorRefMock }
             ],
             parent: injector
         });
@@ -173,5 +173,62 @@ describe('ResizableDirective', () => {
         directive.resizeByKeyboard(step);
 
         expect(directive.keyboardResizing.emit).toHaveBeenCalledWith({ rectangle: { top: 0, left: 0, bottom: 0, right: step, width: step } });
+    });
+
+    it('should mark for check after emitting resizeStart, resizing, resizeEnd', () => {
+        directive.resizeStart.subscribe();
+        directive.resizing.subscribe();
+        directive.resizeEnd.subscribe();
+
+        directive.mousedown.next({ ...new MouseEvent('mousedown'), resize: true });
+        expect(changeDetectorRefMock.markForCheck).toHaveBeenCalledTimes(1);
+
+        directive.mousemove.next(new MouseEvent('mousemove', { clientX: 120 }));
+        expect(changeDetectorRefMock.markForCheck).toHaveBeenCalledTimes(2);
+
+        directive.mouseup.next(new MouseEvent('mouseup'));
+        expect(changeDetectorRefMock.markForCheck).toHaveBeenCalledTimes(3);
+    });
+
+    it('should mark for check after keyboard resizing', () => {
+        directive.resizeByKeyboard(20);
+
+        expect(changeDetectorRefMock.markForCheck).toHaveBeenCalledTimes(1);
+    });
+
+    it('should register document mouse listeners outside Angular zone', () => {
+        rendererMock.listen.calls.reset();
+        const zone = TestBed.inject(NgZone);
+        const listenedInsideAngularZone: string[] = [];
+        rendererMock.listen.and.callFake((_target: string, eventName: string) => {
+            if (NgZone.isInAngularZone()) {
+                listenedInsideAngularZone.push(eventName);
+            }
+            return () => {};
+        });
+
+        zone.run(() => {
+            const newDirective = runInInjectionContext(
+                Injector.create({
+                    providers: [
+                        { provide: Renderer2, useValue: renderer },
+                        { provide: ElementRef, useValue: element },
+                        { provide: ChangeDetectorRef, useValue: changeDetectorRefMock }
+                    ],
+                    parent: TestBed.inject(Injector)
+                }),
+                () => new ResizableDirective()
+            );
+            newDirective.ngOnInit();
+            newDirective.mousedown.next({ ...new MouseEvent('mousedown'), resize: true });
+        });
+
+        expect(
+            rendererMock.listen.calls
+                .allArgs()
+                .map(([, eventName]) => eventName)
+                .sort()
+        ).toEqual(['mousedown', 'mousemove', 'mouseup']);
+        expect(listenedInsideAngularZone).toEqual([]);
     });
 });
