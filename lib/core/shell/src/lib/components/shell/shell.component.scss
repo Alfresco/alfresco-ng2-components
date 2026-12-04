@@ -24,21 +24,22 @@
 
     .adf-skip-link {
         position: absolute;
-        top: 0;
-        left: 0;
+        top: 8px;
+        left: 8px;
         z-index: 1001;
         width: fit-content;
-        padding: 8px 16px;
-        background-color: white;
-        color: black;
+        padding: 16px;
+        font-size: 14px;
+        color: #212121;
         text-decoration: underline;
-        transform: translateY(-100%);
+        outline: 1px solid #212121;
+        border-radius: 8px;
+        background: #f8f8f8;
+        transform: translateY(-100px);
 
         &:focus,
         &:focus-visible {
             transform: translateY(0);
-            outline: 2px solid currentcolor;
-            outline-offset: -2px;
         }
     }
 }
