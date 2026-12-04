@@ -3,6 +3,10 @@ description: "Compare the unmet peer dependencies with the ones present before t
 runs:
   using: "composite"
   steps:
+    - name: Read checked commit
+      id: head
+      shell: bash
+      run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
     - name: Check peer dependencies
       id: peers
       shell: bash
@@ -14,3 +18,4 @@ runs:
       with:
         name: peers
         outcome: ${{ steps.peers.outputs.outcome }}
+        sha: ${{ steps.head.outputs.sha }}
