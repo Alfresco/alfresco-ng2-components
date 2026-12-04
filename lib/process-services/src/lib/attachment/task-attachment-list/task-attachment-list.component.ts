@@ -28,11 +28,12 @@ import {
 } from '@alfresco/adf-core';
 import {
     AfterContentInit,
+    ChangeDetectionStrategy,
+    ChangeDetectorRef,
     Component,
     ContentChild,
     EventEmitter,
     Input,
-    NgZone,
     OnChanges,
     Output,
     SimpleChanges,
@@ -60,13 +61,14 @@ import { TranslatePipe } from '@ngx-translate/core';
     ],
     styleUrls: ['./task-attachment-list.component.scss'],
     templateUrl: './task-attachment-list.component.html',
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TaskAttachmentListComponent implements OnChanges, AfterContentInit {
     private readonly activitiContentService = inject(ProcessContentService);
     private readonly downloadService = inject(DownloadService);
     private readonly thumbnailService = inject(ThumbnailService);
-    private readonly ngZone = inject(NgZone);
+    private readonly cdr = inject(ChangeDetectorRef);
 
     @ContentChild(EmptyListComponent)
     emptyTemplate: EmptyListComponent;
@@ -112,32 +114,31 @@ export class TaskAttachmentListComponent implements OnChanges, AfterContentInit 
     ngAfterContentInit() {
         if (this.emptyTemplate) {
             this.hasCustomTemplate = true;
+            this.cdr.markForCheck();
         }
     }
 
     reset(): void {
         this.attachments = [];
+        this.cdr.markForCheck();
     }
 
     reload(): void {
-        this.ngZone.run(() => {
-            this.loadAttachmentsByTaskId(this.taskId);
-        });
+        this.loadAttachmentsByTaskId(this.taskId);
     }
 
     add(content: any): void {
-        this.ngZone.run(() => {
-            this.attachments = [
-                ...this.attachments,
-                {
-                    id: content.id,
-                    name: content.name,
-                    created: content.created,
-                    createdBy: content.createdBy.firstName + ' ' + content.createdBy.lastName,
-                    icon: this.thumbnailService.getMimeTypeIcon(content.mimeType)
-                }
-            ];
-        });
+        this.attachments = [
+            ...this.attachments,
+            {
+                id: content.id,
+                name: content.name,
+                created: content.created,
+                createdBy: content.createdBy.firstName + ' ' + content.createdBy.lastName,
+                icon: this.thumbnailService.getMimeTypeIcon(content.mimeType)
+            }
+        ];
+        this.cdr.markForCheck();
     }
 
     deleteAttachmentById(contentId: number) {
@@ -145,6 +146,7 @@ export class TaskAttachmentListComponent implements OnChanges, AfterContentInit 
             this.activitiContentService.deleteRelatedContent(contentId).subscribe(
                 () => {
                     this.attachments = this.attachments.filter((content) => content.id !== contentId);
+                    this.cdr.markForCheck();
                 },
                 (err) => {
                     this.error.emit(err);
@@ -217,6 +219,7 @@ export class TaskAttachmentListComponent implements OnChanges, AfterContentInit 
     private loadAttachmentsByTaskId(taskId: string) {
         if (taskId) {
             this.isLoading = true;
+            this.cdr.markForCheck();
             this.reset();
             const isRelatedContent = 'true';
             this.activitiContentService.getTaskRelatedContent(taskId, { isRelatedContent }).subscribe(
@@ -234,10 +237,12 @@ export class TaskAttachmentListComponent implements OnChanges, AfterContentInit 
                     this.attachments = attachList;
                     this.success.emit(this.attachments);
                     this.isLoading = false;
+                    this.cdr.markForCheck();
                 },
                 (err) => {
                     this.error.emit(err);
                     this.isLoading = false;
+                    this.cdr.markForCheck();
                 }
             );
         }
