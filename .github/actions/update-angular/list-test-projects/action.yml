@@ -1,9 +1,12 @@
 name: "List test projects"
-description: "List the projects that have unit tests, as a matrix for the test jobs"
+description: "List the projects affected since NX_BASE that have unit tests, as a matrix for the test jobs"
 outputs:
   matrix:
     description: "JSON matrix with one entry per project"
     value: ${{ steps.matrix.outputs.matrix }}
+  hasProjects:
+    description: "Whether any affected project has unit tests"
+    value: ${{ steps.matrix.outputs.hasProjects }}
 runs:
   using: "composite"
   steps:
@@ -15,7 +18,14 @@ runs:
       id: matrix
       shell: bash
       run: |
-        PROJECTS=$(pnpm nx show projects --target=test --select=projects --plain --exclude=cli,stories,eslint-angular)
-        MATRIX=$(echo "$PROJECTS" | xargs -n1 | jq -R -s -c 'split("\n") | map(select(length > 0)) | map({ "project": . })')
+        : "${NX_BASE:?NX_BASE is required}"
+        PROJECTS=$(pnpm -s exec nx show projects --affected --base="$NX_BASE" --withTarget=test --exclude=cli,stories,eslint-angular --json)
+        MATRIX=$(echo "$PROJECTS" | jq -c 'map({ project: . })')
         echo "Matrix: $MATRIX"
+
+        if [ "$MATRIX" = "[]" ]; then
+          echo "hasProjects=false" >> "$GITHUB_OUTPUT"
+        else
+          echo "hasProjects=true" >> "$GITHUB_OUTPUT"
+        fi
         echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"

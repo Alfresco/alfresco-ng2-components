@@ -10,7 +10,8 @@ TEMP_DIR="${RUNNER_TEMP:?RUNNER_TEMP is required}"
 
 SAFE_NAME="${CHECK_NAME//\//-}"
 RESULTS="$TEMP_DIR/validation-results/$SAFE_NAME"
-ERROR_PATTERN='error|Error|ERROR|✖|FAIL'
+ERROR_PATTERN='\[error\]|\[ERROR\]|\berror( TS[0-9]+| NG[0-9]+)?:|^[[:space:]]+[0-9]+:[0-9]+[[:space:]]+error[[:space:]]|[A-Za-z]*Error:|✖|✘|\bFAIL(ED)?\b|ERR_PNPM_|^[[:space:]]+at .*file://'
+STACK_FRAME='^[0-9]+:[[:space:]]+at .*(node_modules|node:)'
 
 mkdir -p "$RESULTS"
 echo "$OUTCOME" > "$RESULTS/$SAFE_NAME.status"
@@ -31,8 +32,8 @@ if [ -f "$TEMP_DIR/validation.log" ]; then
 
   {
     if grep -qE "$ERROR_PATTERN" "$CLEAN_LOG"; then
-      echo "Errors found in the full log (last 40 matching lines):"
-      grep -nE "$ERROR_PATTERN" "$CLEAN_LOG" | tail -n 40 | cut -c1-300 | head -c 3500
+      echo "Errors found in the full log (last 40 distinct lines):"
+      grep -nE "$ERROR_PATTERN" "$CLEAN_LOG" | awk -v stack="$STACK_FRAME" '$0 !~ stack { message = substr($0, index($0, ":") + 1); if (!seen[message]++) print }' | tail -n 40 | cut -c1-300 | head -c 3500
       echo
       echo
     fi

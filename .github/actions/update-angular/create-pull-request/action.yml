@@ -10,23 +10,32 @@ inputs:
   version:
     description: "Angular version the update moves to"
     required: true
+  base-sha:
+    description: "Commit the update started from, the base of the affected commands"
+    required: true
   job-results:
-    description: "Space separated results of the validation jobs"
+    description: "JSON object with the results and outputs of the prerequisite jobs"
     required: true
   base-branch:
     description: "Branch the pull request targets"
     required: false
     default: develop
+outputs:
+  number:
+    description: "Number of the pull request"
+    value: ${{ steps.create.outputs.number }}
 runs:
   using: "composite"
   steps:
     - name: Create or update pull request
+      id: create
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.github-token }}
         GH_REPO: ${{ github.repository }}
         BRANCH: ${{ inputs.branch }}
         VERSION: ${{ inputs.version }}
+        BASE_SHA: ${{ inputs.base-sha }}
         JOB_RESULTS: ${{ inputs.job-results }}
         BASE_BRANCH: ${{ inputs.base-branch }}
         RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

@@ -1,7 +1,7 @@
 {
   "name": "alfresco-ng2-components",
   "description": "Alfresco Angular components",
-  "version": "9.1.0",
+  "version": "10.1.0",
   "author": "Hyland Software, Inc. and its affiliates",
   "scripts": {
     "preinstall": "npx only-allow pnpm",
@@ -65,7 +65,7 @@
     "eventemitter3": "5.0.4",
     "graphql-ws": "6.4.1",
     "material-icons": "1.13.14",
-    "minimatch": "11.0.5",
+    "minimatch": "11.0.8",
     "ng2-charts": "9.0.0",
     "pdfjs-dist": "5.1.91",
     "raphael": "2.3.0",

@@ -12,7 +12,7 @@ outputs:
     description: "Name of the created or resumed branch"
     value: ${{ steps.branch.outputs.branch }}
   base-sha:
-    description: "Commit the update starts from"
+    description: "Original commit the update started from, unchanged when the branch is resumed"
     value: ${{ steps.branch.outputs.base-sha }}
 runs:
   using: "composite"
