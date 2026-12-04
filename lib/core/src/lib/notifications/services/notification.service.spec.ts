@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
+import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { Component, inject as inject_1 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatSnackBarConfig, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MAT_SNACK_BAR_DEFAULT_OPTIONS, MatSnackBarConfig, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSnackBarHarness } from '@angular/material/snack-bar/testing';
 import { NotificationService } from './notification.service';
 import { TranslationService } from '../../translation/translation.service';
 import { HarnessLoader } from '@angular/cdk/testing';
@@ -82,6 +84,7 @@ describe('NotificationService', () => {
     let loader: HarnessLoader;
     let fixture: ComponentFixture<ProvidesNotificationServiceComponent>;
     let translationService: TranslationService;
+    let liveAnnouncer: LiveAnnouncer;
     let testingUtils: UnitTestingUtils;
 
     beforeEach(() => {
@@ -89,6 +92,7 @@ describe('NotificationService', () => {
             imports: [MatSnackBarModule, ProvidesNotificationServiceComponent]
         });
         translationService = TestBed.inject(TranslationService);
+        liveAnnouncer = TestBed.inject(LiveAnnouncer);
         fixture = TestBed.createComponent(ProvidesNotificationServiceComponent);
         fixture.detectChanges();
         loader = TestbedHarnessEnvironment.documentRootLoader(fixture);
@@ -119,6 +123,73 @@ describe('NotificationService', () => {
         fixture.componentInstance.sendMessageAction();
         fixture.detectChanges();
         expect(translationService.instant).toHaveBeenCalledTimes(2);
+    });
+
+    describe('screen reader announcement', () => {
+        beforeEach(() => {
+            spyOn(liveAnnouncer, 'announce').and.resolveTo();
+        });
+
+        it('should not turn the snackbar content, with its close button, into a live region', async () => {
+            fixture.componentInstance.sendMessageAction();
+            fixture.detectChanges();
+
+            const snackBar = await loader.getHarness(MatSnackBarHarness);
+
+            expect(await snackBar.getAriaLive()).toBe('off');
+        });
+
+        it('should announce only the message, politely by default', () => {
+            fixture.componentInstance.sendMessage();
+
+            expect(liveAnnouncer.announce).toHaveBeenCalledOnceWith('Test notification', 'polite');
+        });
+
+        it('should announce the action label together with the message', () => {
+            fixture.componentInstance.sendMessageAction();
+
+            expect(liveAnnouncer.announce).toHaveBeenCalledOnceWith('Test notification. TestWarn', 'polite');
+        });
+
+        it('should announce with the politeness requested by the caller', () => {
+            fixture.componentInstance.notificationService.openSnackMessage('Test notification', { politeness: 'assertive' });
+
+            expect(liveAnnouncer.announce).toHaveBeenCalledOnceWith('Test notification', 'assertive');
+        });
+
+        it('should not announce when the caller asks for no announcement', () => {
+            fixture.componentInstance.notificationService.openSnackMessage('Test notification', { politeness: 'off' });
+
+            expect(liveAnnouncer.announce).not.toHaveBeenCalled();
+        });
+
+        it('should announce with the default politeness of the app when the caller does not give one', () => {
+            TestBed.inject(MAT_SNACK_BAR_DEFAULT_OPTIONS).politeness = 'assertive';
+
+            fixture.componentInstance.notificationService.openSnackMessage('Test notification');
+
+            expect(liveAnnouncer.announce).toHaveBeenCalledOnceWith('Test notification', 'assertive');
+        });
+
+        it('should not announce when the default politeness of the app is off', () => {
+            TestBed.inject(MAT_SNACK_BAR_DEFAULT_OPTIONS).politeness = 'off';
+
+            fixture.componentInstance.notificationService.openSnackMessage('Test notification');
+
+            expect(liveAnnouncer.announce).not.toHaveBeenCalled();
+        });
+
+        it('should announce the custom announcement message of the caller', () => {
+            fixture.componentInstance.notificationService.openSnackMessage('Test notification', { announcementMessage: 'Custom announcement' });
+
+            expect(liveAnnouncer.announce).toHaveBeenCalledOnceWith('Custom announcement', 'polite');
+        });
+
+        it('should not announce the action label when the action is not visible', () => {
+            fixture.componentInstance.notificationService.showError('Test notification', 'TestWarn', null, false);
+
+            expect(liveAnnouncer.announce).toHaveBeenCalledOnceWith('Test notification', 'polite');
+        });
     });
 
     it('should open a message notification bar', async () => {

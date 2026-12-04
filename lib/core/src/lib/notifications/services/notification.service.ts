@@ -15,8 +15,9 @@
  * limitations under the License.
  */
 
+import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { Injectable, inject } from '@angular/core';
-import { MatSnackBar, MatSnackBarRef, MatSnackBarConfig } from '@angular/material/snack-bar';
+import { MAT_SNACK_BAR_DEFAULT_OPTIONS, MatSnackBar, MatSnackBarRef, MatSnackBarConfig } from '@angular/material/snack-bar';
 import { TranslationService } from '../../translation/translation.service';
 import { Subject } from 'rxjs';
 import { NotificationModel } from '../models/notification.model';
@@ -34,6 +35,8 @@ const ERROR_SNACK_CLASS = 'adf-error-snackbar';
 export class NotificationService {
     private readonly snackBar = inject(MatSnackBar);
     private readonly translationService = inject(TranslationService);
+    private readonly liveAnnouncer = inject(LiveAnnouncer);
+    private readonly snackBarDefaults = inject(MAT_SNACK_BAR_DEFAULT_OPTIONS);
 
     notifications$: Subject<NotificationModel> = new Subject();
 
@@ -166,20 +169,48 @@ export class NotificationService {
         const translatedAction: string = this.translationService.instant(action, interpolateArgs);
         const createNotification = this.getNotificationCreator(config);
         this.notifications$.next(createNotification(translatedMessage));
-        return this.snackBar.openFromComponent<SnackbarContentComponent, SnackBarData>(SnackbarContentComponent, {
+        const requestedPoliteness = (typeof config === 'object' ? config.politeness : undefined) ?? this.snackBarDefaults.politeness;
+        const customAnnouncement = typeof config === 'object' ? config.announcementMessage : undefined;
+        const data = {
+            actionLabel: translatedAction,
+            actionIcon: 'close',
+            actionIconAriaLabel: 'CLOSE',
+            message: translatedMessage,
+            showAction: true,
+            callActionOnIconClick: false,
+            ...(typeof config === 'object' ? config.data : {})
+        };
+        const snackBarRef = this.snackBar.openFromComponent<SnackbarContentComponent, SnackBarData>(SnackbarContentComponent, {
             ...(typeof config === 'number' && { duration: config }),
             panelClass: INFO_SNACK_CLASS,
             ...(typeof config === 'object' ? config : {}),
-            data: {
-                actionLabel: translatedAction,
-                actionIcon: 'close',
-                actionIconAriaLabel: 'CLOSE',
-                message: translatedMessage,
-                showAction: true,
-                callActionOnIconClick: false,
-                ...(typeof config === 'object' ? config.data : {})
-            }
+            // The snackbar content is not a live region: the message is announced below, without the close button.
+            // Material would also announce announcementMessage with politeness 'off', replacing our announcement.
+            politeness: 'off',
+            announcementMessage: undefined,
+            data
         });
+
+        // The action label is only announced when the action button is shown
+        this.announce(customAnnouncement || translatedMessage, data.showAction ? translatedAction : undefined, requestedPoliteness);
+
+        return snackBarRef;
+    }
+
+    /**
+     * Material moves the whole snackbar content into its live region, so a screen reader reads the close button
+     * with the message ("close close"). The snackbar is opened with politeness 'off' and only the message is announced.
+     *
+     * @param message The translated message
+     * @param action The translated action label, announced with the message when there is one
+     * @param politeness The politeness requested by the caller. 'off' means no announcement.
+     */
+    private announce(message: string, action: string | undefined, politeness: MatSnackBarConfig['politeness'] = 'polite'): void {
+        if (politeness === 'off') {
+            return;
+        }
+
+        void this.liveAnnouncer.announce(action ? `${message}. ${action}` : message, politeness);
     }
 
     private getNotificationCreator(config?: number | MatSnackBarConfig<Omit<SnackBarData, 'actionLabel' | 'message'>>) {
