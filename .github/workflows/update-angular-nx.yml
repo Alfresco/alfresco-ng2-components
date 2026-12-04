@@ -360,6 +360,7 @@ jobs:
           github-token: ${{ steps.app-token.outputs.token }}
           branch: ${{ needs.prepare.outputs.branch }}
           version: ${{ needs.prepare.outputs.version }}
+          base-sha: ${{ needs.prepare.outputs.base-sha }}
           job-results: ${{ toJson(needs) }}
 
   triage-agents:

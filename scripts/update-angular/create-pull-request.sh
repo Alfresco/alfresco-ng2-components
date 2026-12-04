@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Opens the update pull request, or updates it when a re-run of the workflow resumed the branch.
 # The pull request is a draft when validation did not fully pass.
-# Required environment: GH_TOKEN, GH_REPO, BRANCH, VERSION, JOB_RESULTS, BASE_BRANCH, RUN_URL
+# Required environment: GH_TOKEN, GH_REPO, BRANCH, VERSION, BASE_SHA, JOB_RESULTS, BASE_BRANCH, RUN_URL
 set -euo pipefail
 
-: "${GH_REPO:?}" "${BRANCH:?}" "${VERSION:?}" "${BASE_BRANCH:?}" "${RUN_URL:?}"
+: "${GH_REPO:?}" "${BRANCH:?}" "${VERSION:?}" "${BASE_BRANCH:?}" "${RUN_URL:?}" "${BASE_SHA:?}"
 
 HEAD_SHA=$(gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" --jq '.object.sha')
-STATE=$(node scripts/update-angular/build-pull-request-body.mjs body.md validation report "$VERSION" "$RUN_URL" "$HEAD_SHA" "$JOB_RESULTS")
+STATE=$(node scripts/update-angular/build-pull-request-body.mjs body.md validation report "$VERSION" "$RUN_URL" "$HEAD_SHA" "$BASE_SHA" "$JOB_RESULTS")
 
 TITLE="GH auto: Update Angular to $VERSION"
 DRAFT_FLAG=""

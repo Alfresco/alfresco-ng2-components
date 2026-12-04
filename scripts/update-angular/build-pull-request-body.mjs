@@ -24,6 +24,7 @@ import { fenced, shareBudget, truncateMarkdown } from './lib/markdown.mjs';
 const NOT_RUN = 'not run';
 const NOT_NEEDED = 'not needed';
 const OUTDATED = 'outdated';
+const BASE_PLACEHOLDER = '<base-sha>';
 const OUTDATED_TODO =
     'It checked an older commit than the head of this branch. Re-run this job alone on the workflow run, which also refreshes this pull request. Avoid **Re-run all jobs**, which repeats the update stages.';
 
@@ -34,7 +35,7 @@ const UPDATE_STAGES = [
     { name: 'run-migrations', todo: 'Run `pnpm nx migrate --run-migrations --create-commits`, delete `migrations.json`, then run `pnpm install`.' },
     {
         name: 'format-check',
-        todo: 'Run `pnpm nx format:write --base=origin/develop` and fix by hand what it cannot format.',
+        todo: 'Run `pnpm nx format:write --base=<base-sha>` and fix by hand what it cannot format.',
         continuesOnFailure: true
     },
     { name: 'lockfile', todo: 'Run `pnpm install` and commit `pnpm-lock.yaml`.' },
@@ -52,8 +53,8 @@ const OPTIONAL_STAGES = [
 ];
 const VALIDATION_STAGES = [
     { name: 'clean-overrides', todo: 'Compare the overrides in `pnpm-workspace.yaml` with a lockfile resolved without them.' },
-    { name: 'build', todo: 'Fix the build errors shown in the log (`pnpm nx affected -t build --base=origin/develop`).' },
-    { name: 'lint', todo: 'Fix the lint errors shown in the log (`pnpm nx affected -t lint --base=origin/develop`).' }
+    { name: 'build', todo: 'Fix the build errors shown in the log (`pnpm nx affected -t build --base=<base-sha>`).' },
+    { name: 'lint', todo: 'Fix the lint errors shown in the log (`pnpm nx affected -t lint --base=<base-sha>`).' }
 ];
 const TEST_TODO = 'Fix the failing unit tests shown in the log.';
 const TESTS_WAIT_FOR_BUILD_TODO =
@@ -115,9 +116,10 @@ function rejectOutdated(recorded, headSha) {
  * Lists every step of the workflow in execution order, marking the ones that left no result as not run.
  * @param recorded steps recorded by the workflow
  * @param noTestProjects whether the test matrix found no affected projects with tests
+ * @param baseSha commit the update started from, used as the base of the affected commands
  * @returns steps with their name, outcome, log and what to do when they did not succeed
  */
-function listSteps(recorded, noTestProjects) {
+function listSteps(recorded, noTestProjects, baseSha) {
     const find = (name) => recorded.find((step) => step.name === name);
     const optional = [
         {
@@ -132,7 +134,7 @@ function listSteps(recorded, noTestProjects) {
         outcome: NOT_RUN,
         ...stage,
         ...find(stage.name),
-        todo: find(stage.name)?.todo ?? stage.todo
+        todo: find(stage.name)?.todo ?? stage.todo.replaceAll(BASE_PLACEHOLDER, baseSha)
     }));
     const tests = recorded.filter((step) => step.name.startsWith('test-')).map((step) => ({ todo: TEST_TODO, ...step }));
 
@@ -252,12 +254,16 @@ function stoppedWarning(steps) {
  * @param version Angular version the update moves to
  * @param runUrl URL of the workflow run
  * @param headSha commit at the head of the branch, the one every check has to have validated
+ * @param baseSha commit the update started from, the base of the affected files and projects
  * @param jobResults JSON object with the results and outputs of the prerequisite jobs
  */
-function buildPullRequestBody(bodyFile, validationDir, reportDir, version, runUrl, headSha, jobResults) {
+function buildPullRequestBody(bodyFile, validationDir, reportDir, version, runUrl, headSha, baseSha, jobResults) {
+    if (!/^[0-9a-f]{40}$/i.test(baseSha ?? '')) {
+        throw new Error(`The base of the update must be a full commit SHA, got "${baseSha}".`);
+    }
     const jobs = JSON.parse(jobResults);
     const noTestProjects = jobs['test-matrix']?.result === 'success' && jobs['test-matrix'].outputs?.hasProjects === 'false';
-    const steps = listSteps(rejectOutdated(readRecordedSteps(validationDir), headSha), noTestProjects);
+    const steps = listSteps(rejectOutdated(readRecordedSteps(validationDir), headSha), noTestProjects, baseSha);
     const needsFixes =
         steps.some((step) => step.outcome !== 'success' && step.outcome !== NOT_NEEDED) ||
         Object.entries(jobs).some(
