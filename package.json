@@ -1,7 +1,7 @@
 {
   "name": "alfresco-ng2-components",
   "description": "Alfresco Angular components",
-  "version": "10.0.0",
+  "version": "10.1.0",
   "author": "Hyland Software, Inc. and its affiliates",
   "scripts": {
     "preinstall": "npx only-allow pnpm",
