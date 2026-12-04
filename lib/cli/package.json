@@ -22,7 +22,7 @@
     "unlink": "cd ../../dist/libs/cli && npm unlink"
   },
   "dependencies": {
-    "@alfresco/js-api": ">=11.0.0",
+    "@alfresco/js-api": ">=10.0.0",
     "spdx-license-list": "^5.0.0"
   },
   "keywords": [
