@@ -19,7 +19,7 @@ import { FileInfo, TranslationService } from '@alfresco/adf-core';
 import { FileUploadErrorEvent } from '../../../common/events/file.event';
 import { FileModel } from '../../../common/models/file.model';
 import { UploadService } from '../../../common/services/upload.service';
-import { ChangeDetectorRef, DestroyRef, Directive, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, DestroyRef, Directive, EventEmitter, inject, Input, NgZone, OnInit, Output } from '@angular/core';
 import { UploadFilesEvent } from '../upload-files.event';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -27,6 +27,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 export abstract class UploadBase implements OnInit {
     protected uploadService = inject(UploadService);
     protected translationService: TranslationService = inject(TranslationService);
+    protected ngZone = inject(NgZone);
     private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
     /**
