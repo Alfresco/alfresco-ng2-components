@@ -31,6 +31,7 @@ overrides:
   compression: 1.8.2
   postcss-selector-parser: 7.1.6
   'follow-redirects@<1.16.1': 1.16.1
+  'vite@<=7.3.6': 7.3.7
 
 allowBuilds:
   '@parcel/watcher': true
