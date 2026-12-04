@@ -6,6 +6,7 @@ Title: Upgrade guides
 
 Below are links to the upgrade guides notes for all released versions of ADF back to v2.6.0
 
+- [Upgrading from ADF v9.0 to v10.0](upgrade900-1000.md)
 - [Upgrading from ADF v8.5 to v9.0](upgrade850-900.md)
 - [Upgrading from ADF v8.4 to v8.5](upgrade841-850.md)
 - [Upgrading from ADF v8.3.1 to v8.4.1](upgrade831-841.md)
