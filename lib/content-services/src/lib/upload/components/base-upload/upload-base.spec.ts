@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { UploadBase } from './upload-base';
 import { UploadFilesEvent } from '../upload-files.event';
@@ -24,6 +24,7 @@ import { UploadService } from '../../../common/services/upload.service';
 import { FileModel } from '../../../common/models/file.model';
 import { FileUploadErrorEvent } from '../../../common/events/file.event';
 import { NoopAuthModule } from '@alfresco/adf-core';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
     selector: 'adf-upload-button-test',
@@ -31,6 +32,15 @@ import { NoopAuthModule } from '@alfresco/adf-core';
     standalone: true
 })
 export class UploadTestComponent extends UploadBase {}
+
+@Component({
+    selector: 'adf-upload-on-push-test',
+    template: '{{ uploadCount }}',
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
+class OnPushUploadTestComponent extends UploadBase {
+    uploadCount = 0;
+}
 
 const file = { name: 'bigFile.png', size: 1000 } as File;
 
@@ -128,6 +138,23 @@ describe('UploadBase', () => {
 
             component.uploadFiles([file]);
             uploadEvent.resumeUpload();
+        });
+    });
+
+    describe('change detection', () => {
+        it('should refresh an OnPush view when files are uploaded', async () => {
+            spyOn(uploadService, 'addToQueue').and.stub();
+            spyOn(uploadService, 'uploadFilesInTheQueue').and.stub();
+            const onPushFixture = TestBed.createComponent(OnPushUploadTestComponent);
+            const onPushComponent = onPushFixture.componentInstance;
+            onPushFixture.detectChanges();
+            const uploadStarted = firstValueFrom(onPushComponent.beginUpload).then(() => onPushComponent.uploadCount++);
+
+            onPushComponent.uploadFiles([file]);
+            await uploadStarted;
+            onPushFixture.detectChanges();
+
+            expect(onPushFixture.nativeElement.textContent).toBe('1');
         });
     });
 
