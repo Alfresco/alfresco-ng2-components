@@ -67,10 +67,15 @@ const renderDateCell = (dateConfig: DateConfig, value: number | string | Date, t
 };
 
 const checkDisplayedDate = (expectedDate: string) => {
-    const displayedDate = testingUtils.getByCSS('time').nativeElement.textContent.trim();
+    const time = testingUtils.getByCSS('time').nativeElement;
+    const dateAnnouncedBySR = time.querySelector('.cdk-visually-hidden').textContent.trim();
+    const displayedDateElement = testingUtils.getByDataAutomationId('formatted-date-label').nativeElement;
+    const displayedDate = displayedDateElement.textContent.trim();
 
-    expect(displayedDate).toBeTruthy();
+    expect(displayedDateElement.getAttribute('aria-hidden')).toBe('true');
+    expect(time.hasAttribute('aria-label')).toBeFalse();
     expect(displayedDate).toBe(expectedDate);
+    expect(dateAnnouncedBySR).toBe(time.title);
 };
 
 const checkDisplayedTooltip = (expectedTooltip: string) => {
