@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "files": ["./test-zoneless.ts"],
+  "include": ["**/*.zoneless.spec.ts", "**/*.d.ts"]
+}

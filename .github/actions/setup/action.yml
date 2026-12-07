@@ -9,6 +9,10 @@ inputs:
     description: 'Run git-latest-tag, npm-tag, and before-install (requires fetch-depth: 0). Set to false for matrix jobs that only need node/cache.'
     required: false
     default: 'true'
+  install-dependencies:
+    description: 'Install and audit the dependencies of the checkout. Set to false to set up only pnpm and Node, for jobs that install another checkout themselves.'
+    required: false
+    default: 'true'
   act:
     description: 'enable act debug'
     required: false
@@ -33,15 +37,17 @@ runs:
       - name: get latest tag sha
         if: ${{ inputs.full-setup == 'true' }}
         id: tag-sha
-        uses: Alfresco/alfresco-build-tools/.github/actions/git-latest-tag@16298278308f674c76542d61658da190e975e31c # v19.16.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/git-latest-tag@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
       - name: load "NPM TAG"
         if: ${{ inputs.full-setup == 'true' }}
         id: set-npm-tag
         uses: ./.github/actions/set-npm-tag
       - name: Install dependencies
+        if: ${{ inputs.install-dependencies == 'true' }}
         shell: bash
         run: pnpm install --frozen-lockfile
       - name: Security audit
+        if: ${{ inputs.install-dependencies == 'true' }}
         shell: bash
         run: pnpm audit --audit-level=critical
       - name: Restore nx cache

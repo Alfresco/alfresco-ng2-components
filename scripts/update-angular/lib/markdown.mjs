@@ -31,6 +31,34 @@ export function fenced(text) {
 }
 
 /**
+ * Makes untrusted text, such as a log line, safe to show inline: it cannot add HTML, links, images, headings or mentions,
+ * nor close the block it is in. Code spans are kept, since markdown shows their content literally.
+ * @param text untrusted text, which may contain code spans
+ * @returns markdown on a single line
+ */
+export function safeInline(text) {
+    const parts = String(text ?? '')
+        .replace(/\s*\r?\n\s*/g, ' ')
+        .split('`');
+    const lastCode = parts.length % 2 === 0 ? parts.length - 2 : parts.length - 1;
+
+    return parts
+        .map((part, index) => {
+            if (index % 2 === 1 && index <= lastCode) {
+                return part ? `\`${part}\`` : '';
+            }
+            const escaped = part
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replace(/[\\*_[\]()#!~]/g, '\\$&')
+                .replace(/@(?=\w)/g, '@\u200b');
+            return index % 2 === 1 ? `'${escaped}` : escaped;
+        })
+        .join('');
+}
+
+/**
  * Escapes the pipes of a text so that it stays in one cell of a markdown table, such as a range with `||`.
  * @param text cell value
  * @returns escaped text

@@ -56,7 +56,18 @@ import type { FieldTypeDefinition, FieldTypeResolver } from './field-type-defini
 
 const TEXT_VALIDATORS = [requiredValidator, minLengthValidator, maxLengthValidator, patternValidator];
 
-const TEXT_FIELD_TYPE: FieldTypeDefinition = { type: FormFieldType.Text, validators: TEXT_VALIDATORS };
+const textWidget = () => import('../ui/widgets/text/text-widget.component').then((widgets) => widgets.SignalTextWidgetComponent);
+const integerWidget = () => import('../ui/widgets/integer/integer-widget.component').then((widgets) => widgets.SignalIntegerWidgetComponent);
+const decimalWidget = () => import('../ui/widgets/decimal/decimal-widget.component').then((widgets) => widgets.SignalDecimalWidgetComponent);
+const multilineTextWidget = () =>
+    import('../ui/widgets/multiline-text/multiline-text-widget.component').then((widgets) => widgets.SignalMultilineTextWidgetComponent);
+const amountWidget = () => import('../ui/widgets/amount/amount-widget.component').then((widgets) => widgets.SignalAmountWidgetComponent);
+const checkboxWidget = () => import('../ui/widgets/checkbox/checkbox-widget.component').then((widgets) => widgets.SignalCheckboxWidgetComponent);
+const dropdownWidget = () => import('../ui/widgets/dropdown/dropdown-widget.component').then((widgets) => widgets.SignalDropdownWidgetComponent);
+const radioWidget = () => import('../ui/widgets/radio/radio-widget.component').then((widgets) => widgets.SignalRadioWidgetComponent);
+const dateWidget = () => import('../ui/widgets/date/date-widget.component').then((widgets) => widgets.SignalDateWidgetComponent);
+
+const TEXT_FIELD_TYPE: FieldTypeDefinition = { type: FormFieldType.Text, component: textWidget, validators: TEXT_VALIDATORS };
 
 /**
  * The field types of today's form, with the same value handling and validation. Each type gets its component when its
@@ -65,31 +76,36 @@ const TEXT_FIELD_TYPE: FieldTypeDefinition = { type: FormFieldType.Text, validat
 export const BUILT_IN_FIELD_TYPES: readonly FieldTypeDefinition[] = [
     TEXT_FIELD_TYPE,
     fieldTypeAlias(TEXT_FIELD_TYPE, FormFieldType.String),
-    { type: FormFieldType.MultilineText, validators: TEXT_VALIDATORS },
+    { type: FormFieldType.MultilineText, component: multilineTextWidget, validators: TEXT_VALIDATORS },
     {
         type: FormFieldType.Integer,
+        component: integerWidget,
         submittedValue: numberSubmittedValue,
         validators: [requiredValidator, numberValidator, maxLengthValidator, minValueValidator, maxValueValidator]
     },
     {
         type: FormFieldType.Amount,
+        component: amountWidget,
         submittedValue: numberSubmittedValue,
         validators: [requiredValidator, numberValidator, minValueValidator, maxValueValidator]
     },
     {
         type: FormFieldType.Decimal,
+        component: decimalWidget,
         initialValue: decimalInitialValue,
         submittedValue: decimalSubmittedValue,
         validators: [requiredValidator, minValueValidator, maxValueValidator, decimalValidator]
     },
     {
         type: FormFieldType.Boolean,
+        component: checkboxWidget,
         initialValue: booleanInitialValue,
         submittedValue: booleanSubmittedValue,
         validators: [requiredValidator]
     },
     {
         type: FormFieldType.Dropdown,
+        component: dropdownWidget,
         options: completeDropdownOptions,
         initialValue: dropdownInitialValue,
         submittedValue: dropdownSubmittedValue,
@@ -98,6 +114,7 @@ export const BUILT_IN_FIELD_TYPES: readonly FieldTypeDefinition[] = [
     },
     {
         type: FormFieldType.RadioButtons,
+        component: radioWidget,
         options: completeRadioOptions,
         initialValue: radioInitialValue,
         submittedValue: radioSubmittedValue,
@@ -106,6 +123,7 @@ export const BUILT_IN_FIELD_TYPES: readonly FieldTypeDefinition[] = [
     },
     {
         type: FormFieldType.Date,
+        component: dateWidget,
         initialValue: dateInitialValue,
         submittedValue: dateSubmittedValue,
         validators: [dateValidator]
@@ -128,7 +146,7 @@ export const BUILT_IN_FIELD_TYPES: readonly FieldTypeDefinition[] = [
     { type: FormFieldType.FileViewer, validators: [requiredValidator] },
     { type: FormFieldType.PropertiesViewer, validators: [requiredValidator] },
     { type: FormFieldType.Hyperlink, submittedValue: noSubmittedValue },
-    { type: FormFieldType.DisplayValue, submittedValue: noSubmittedValue },
+    { type: FormFieldType.DisplayValue, component: textWidget, submittedValue: noSubmittedValue },
     { type: FormFieldType.ReadonlyText, submittedValue: noSubmittedValue },
     { type: FormFieldType.DisplayRichText },
     { type: FormFieldType.DataTable },

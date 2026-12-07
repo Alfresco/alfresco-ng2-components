@@ -224,6 +224,34 @@ describe('ProcessAttachmentListComponent', () => {
         expect(getProcessRelatedContentSpy).toHaveBeenCalledWith('123', { isRelatedContent });
     });
 
+    it('should reload attachments for the current processInstanceId', () => {
+        component.processInstanceId = '123';
+        component.reload();
+        expect(getProcessRelatedContentSpy).toHaveBeenCalledWith('123', { isRelatedContent: 'true' });
+        expect(component.attachments.length).toBe(mockEmittedProcessAttachments.length);
+    });
+
+    it('should stop loading and emit error when loading fails', () => {
+        const emitSpy = spyOn(component.error, 'emit');
+        getProcessRelatedContentSpy.and.returnValue(throwError(() => new Error('fail')));
+        component.ngOnChanges({ processInstanceId: new SimpleChange(null, '123', true) });
+        expect(emitSpy).toHaveBeenCalled();
+        expect(component.isLoading).toBeFalse();
+    });
+
+    it('should remove the attachment after a successful delete', () => {
+        component.ngOnChanges({ processInstanceId: new SimpleChange(null, '123', true) });
+        const id = component.attachments[0].id;
+        component.onExecuteRowAction({ value: { row: { obj: { id } }, action: { name: 'remove' } } } as any);
+        expect(component.attachments.some((a) => a.id === id)).toBeFalse();
+    });
+
+    it('should clear attachments on reset', () => {
+        component.ngOnChanges({ processInstanceId: new SimpleChange(null, '123', true) });
+        component.reset();
+        expect(component.attachments).toEqual([]);
+    });
+
     describe('change detection', () => {
         const change = new SimpleChange('123', '456', true);
         const nullChange = new SimpleChange('123', null, true);
@@ -279,10 +307,7 @@ describe('Custom CustomEmptyTemplateComponent', () => {
         fixture.destroy();
     });
 
-    it('should render the custom template', async () => {
-        fixture.detectChanges();
-        await fixture.whenStable();
-
+    it('should render the custom template after only the initial render', () => {
         const title: any = fixture.debugElement.queryAll(By.css('[adf-empty-list-header]'));
         expect(title.length).toBe(1);
         expect(title[0].nativeElement.innerText).toBe('Custom header');
