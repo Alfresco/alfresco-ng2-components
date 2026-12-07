@@ -230,6 +230,7 @@ safe-outputs:
 - Never touch lock files, workflow files (`.github/`), `package.json` versions, or anything unrelated to a listed failure. Do not weaken tests, lint rules, `tsconfig` strictness or add `@ts-ignore`/`eslint-disable` to hide a failure.
 - If a recommendation is ambiguous, cannot be applied to the current files, or would need a decision the triage did not make, skip it and list it in the pull request description. Do not guess.
 - Keep each change minimal and within the approved scope. A green build is not required: the migration branch can have other unresolved failures. Never fix unapproved failures just to make validation pass.
+- You may update related source files and tests when necessary to implement the approved recommendation. Explain why each changed file is needed in the fix PR; do not include unrelated fixes. Recommendation scope is an instruction for the agent and a human review responsibility, not a deterministically enforced file boundary.
 - Open exactly one pull request against `${{ github.event.inputs.branch }}`, never against the default branch.
 
 ## Validation
