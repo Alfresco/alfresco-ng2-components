@@ -27,14 +27,12 @@
         top: 8px;
         left: 8px;
         z-index: 1001;
-        width: fit-content;
         padding: 16px;
-        font-size: 14px;
-        color: #212121;
-        text-decoration: underline;
-        outline: 1px solid #212121;
+        color: var(--mat-sys-on-surface, #212121);
+        outline: 1px solid var(--mat-sys-outline, #5e6063);
         border-radius: 8px;
-        background: #f8f8f8;
+        background-color: var(--mat-sys-surface-container, #ededed);
+        opacity: 1;
         transform: translateY(-100px);
 
         &:focus,
