@@ -53,7 +53,7 @@ jobs:
 
       - name: Send Teams notification
         if: steps.check_label_timing.outputs.should_notify == 'true'
-        uses: Alfresco/alfresco-build-tools/.github/actions/send-teams-notification@89f740b969c2bbea6e99ecb57a6a68b5eb3a4342 # v19.17.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/send-teams-notification@4830389c264afb68f5a973a080492f9670abda96 # v19.20.0
         with:
           webhook-url: ${{ secrets.TEAMS_NOTIFICATION_ADF_BDU_WEBHOOK }}
           skip_checkout: true
