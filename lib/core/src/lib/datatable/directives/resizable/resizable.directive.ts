@@ -18,7 +18,20 @@
 import { merge, Observable, Observer, Subject } from 'rxjs';
 import { BoundingRectangle, ICoordinateX, IResizeMouseEvent, ResizeEvent } from './types';
 import { filter, map, mergeMap, pairwise, share, take, takeUntil } from 'rxjs/operators';
-import { DestroyRef, Directive, ElementRef, EventEmitter, inject, Input, NgZone, OnDestroy, OnInit, Output, Renderer2 } from '@angular/core';
+import {
+    ChangeDetectorRef,
+    DestroyRef,
+    Directive,
+    ElementRef,
+    EventEmitter,
+    inject,
+    Input,
+    NgZone,
+    OnDestroy,
+    OnInit,
+    Output,
+    Renderer2
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Directive({
@@ -28,6 +41,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 export class ResizableDirective implements OnInit, OnDestroy {
     private readonly renderer = inject(Renderer2);
     private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
+    private readonly changeDetectorRef = inject(ChangeDetectorRef);
     private readonly zone = inject(NgZone);
 
     /**
@@ -76,30 +90,21 @@ export class ResizableDirective implements OnInit, OnDestroy {
     private readonly destroyRef = inject(DestroyRef);
 
     constructor() {
-        const renderer = this.renderer;
-        const zone = this.zone;
-
         this.pointerDown = new Observable((observer: Observer<IResizeMouseEvent>) => {
-            zone.runOutsideAngular(() => {
-                this.unsubscribeMouseDown = renderer.listen('document', 'mousedown', (event: MouseEvent) => {
-                    observer.next(event);
-                });
+            this.zone.runOutsideAngular(() => {
+                this.unsubscribeMouseDown = this.renderer.listen('document', 'mousedown', (event: MouseEvent) => observer.next(event));
             });
         }).pipe(share());
 
         this.pointerMove = new Observable((observer: Observer<IResizeMouseEvent>) => {
-            zone.runOutsideAngular(() => {
-                this.unsubscribeMouseMove = renderer.listen('document', 'mousemove', (event: MouseEvent) => {
-                    observer.next(event);
-                });
+            this.zone.runOutsideAngular(() => {
+                this.unsubscribeMouseMove = this.renderer.listen('document', 'mousemove', (event: MouseEvent) => observer.next(event));
             });
         }).pipe(share());
 
         this.pointerUp = new Observable((observer: Observer<IResizeMouseEvent>) => {
-            zone.runOutsideAngular(() => {
-                this.unsubscribeMouseUp = renderer.listen('document', 'mouseup', (event: MouseEvent) => {
-                    observer.next(event);
-                });
+            this.zone.runOutsideAngular(() => {
+                this.unsubscribeMouseUp = this.renderer.listen('document', 'mouseup', (event: MouseEvent) => observer.next(event));
             });
         }).pipe(share());
     }
@@ -137,9 +142,8 @@ export class ResizableDirective implements OnInit, OnDestroy {
             )
             .subscribe((rectangle: BoundingRectangle) => {
                 if (this.resizing.observers.length > 0) {
-                    this.zone.run(() => {
-                        this.resizing.emit({ rectangle });
-                    });
+                    this.resizing.emit({ rectangle });
+                    this.changeDetectorRef.markForCheck();
                 }
                 this.currentRect = rectangle;
             });
@@ -158,11 +162,10 @@ export class ResizableDirective implements OnInit, OnDestroy {
 
                 this.renderer.setStyle(document.body, 'cursor', 'col-resize');
                 if (this.resizeStart.observers.length > 0) {
-                    this.zone.run(() => {
-                        this.resizeStart.emit({
-                            rectangle: this.getNewBoundingRectangle(this.startingRect, 0)
-                        });
+                    this.resizeStart.emit({
+                        rectangle: this.getNewBoundingRectangle(this.startingRect, 0)
                     });
+                    this.changeDetectorRef.markForCheck();
                 }
             });
 
@@ -170,9 +173,8 @@ export class ResizableDirective implements OnInit, OnDestroy {
             if (this.currentRect) {
                 this.renderer.setStyle(document.body, 'cursor', '');
                 if (this.resizeEnd.observers.length > 0) {
-                    this.zone.run(() => {
-                        this.resizeEnd.emit({ rectangle: this.currentRect });
-                    });
+                    this.resizeEnd.emit({ rectangle: this.currentRect });
+                    this.changeDetectorRef.markForCheck();
                 }
                 this.startingRect = null;
                 this.currentRect = null;
@@ -192,9 +194,8 @@ export class ResizableDirective implements OnInit, OnDestroy {
     resizeByKeyboard(delta: number): void {
         const currentRect = this.getElementRect(this.element);
         const rectangle = this.getNewBoundingRectangle(currentRect, delta);
-        this.zone.run(() => {
-            this.keyboardResizing.emit({ rectangle });
-        });
+        this.keyboardResizing.emit({ rectangle });
+        this.changeDetectorRef.markForCheck();
     }
 
     private getNewBoundingRectangle({ top, bottom, left, right }: BoundingRectangle, clientX: number): BoundingRectangle {
