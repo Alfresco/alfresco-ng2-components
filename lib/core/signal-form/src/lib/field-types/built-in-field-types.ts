@@ -54,6 +54,7 @@ import { groupDisplayValue, optionDisplayValue, peopleDisplayValue } from '../di
 import { fieldTypeAlias } from './field-type-resolution';
 import type { FieldTypeDefinition, FieldTypeResolver } from './field-type-definition.interface';
 
+export const PICKER_TYPING_DELAY_MS = 1000;
 const TEXT_VALIDATORS = [requiredValidator, minLengthValidator, maxLengthValidator, patternValidator];
 
 const textWidget = () => import('../ui/widgets/text/text-widget.component').then((widgets) => widgets.SignalTextWidgetComponent);
@@ -130,14 +131,16 @@ export const BUILT_IN_FIELD_TYPES: readonly FieldTypeDefinition[] = [
         component: dateWidget,
         initialValue: dateInitialValue,
         submittedValue: dateSubmittedValue,
-        validators: [dateValidator]
+        validators: [dateValidator],
+        typingDelayMs: PICKER_TYPING_DELAY_MS
     },
     {
         type: FormFieldType.DateTime,
         component: dateTimeWidget,
         initialValue: dateTimeInitialValue,
         submittedValue: dateTimeSubmittedValue,
-        validators: [dateValidator]
+        validators: [dateValidator],
+        typingDelayMs: PICKER_TYPING_DELAY_MS
     },
     { type: FormFieldType.Upload, submittedValue: uploadSubmittedValue, validators: [requiredValidator] },
     { type: FormFieldType.People, submittedValue: peopleSubmittedValue, validators: [requiredValidator], displayValue: peopleDisplayValue },

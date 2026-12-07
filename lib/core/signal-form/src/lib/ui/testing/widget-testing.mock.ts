@@ -16,9 +16,10 @@
  */
 
 import { Injector, Type } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, tick } from '@angular/core/testing';
 import type { FieldJson, FormDefinitionContentJson } from '../../definition/form-definition-json.interface';
 import { parseFormJson } from '../../definition/form-json-parser';
+import { PICKER_TYPING_DELAY_MS } from '../../field-types/built-in-field-types';
 import { SignalForm, SignalFormOptions } from '../../state/signal-form';
 
 /**
@@ -93,3 +94,14 @@ export const pasteInto = (input: HTMLInputElement, text: string): ClipboardEvent
  * @returns the error text, or undefined when no error is shown
  */
 export const errorText = (element: HTMLElement): string | undefined => element.querySelector('.adf-error-text')?.textContent?.trim();
+
+/**
+ * Lets a picker field's typing pause pass, so what was typed reaches the form. Call it inside `fakeAsync`.
+ *
+ * @param fixture the fixture holding the field
+ */
+export const letPickerTypingPause = (fixture: ComponentFixture<unknown>): void => {
+    fixture.detectChanges();
+    tick(PICKER_TYPING_DELAY_MS);
+    fixture.detectChanges();
+};

@@ -16,26 +16,15 @@
  */
 
 import { CurrencyPipe } from '@angular/common';
-import {
-    afterRenderEffect,
-    booleanAttribute,
-    ChangeDetectionStrategy,
-    Component,
-    computed,
-    inject,
-    input,
-    model,
-    signal,
-    viewChild
-} from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, model, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { ErrorStateMatcher } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInput, MatInputModule } from '@angular/material/input';
+import { MatInputModule } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TranslationService } from '@alfresco/adf-core';
 import { FieldErrorMessage } from '../widgets/field-error-message';
 import { SignalFieldErrorComponent } from '../widgets/field-error/field-error.component';
+import { SignalFieldErrorStateDirective } from './field-error-state.directive';
 
 const DEFAULT_CURRENCY = '$';
 const WITH_FRACTIONS = '1.2-2';
@@ -46,7 +35,7 @@ const WITHOUT_FRACTIONS = '1.0-0';
     templateUrl: './amount-input-control.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [CurrencyPipe],
-    imports: [MatFormFieldModule, MatInputModule, TranslatePipe, SignalFieldErrorComponent]
+    imports: [MatFormFieldModule, MatInputModule, TranslatePipe, SignalFieldErrorComponent, SignalFieldErrorStateDirective]
 })
 export class SignalAmountInputControlComponent implements FormValueControl<string | number | null> {
     readonly value = model.required<string | number | null>();
@@ -69,10 +58,8 @@ export class SignalAmountInputControlComponent implements FormValueControl<strin
     private readonly translation = inject(TranslationService);
     private readonly editing = signal(false);
     private readonly typedText = signal('');
-    private readonly matInput = viewChild(MatInput);
 
     protected readonly locked = computed(() => this.disabled() || this.readonly());
-    protected readonly errorStateMatcher: ErrorStateMatcher = { isErrorState: () => this.error() !== null };
     protected readonly shownCurrency = computed(() => this.currency() || DEFAULT_CURRENCY);
 
     private readonly valueText = computed(() => `${this.value() ?? ''}`);
@@ -90,15 +77,6 @@ export class SignalAmountInputControlComponent implements FormValueControl<strin
         }
         return this.placeholder();
     });
-
-    constructor() {
-        afterRenderEffect({
-            write: () => {
-                this.error();
-                this.matInput()?.updateErrorState();
-            }
-        });
-    }
 
     protected updateTypedText(text: string): void {
         this.typedText.set(text);

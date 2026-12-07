@@ -16,10 +16,10 @@
  */
 
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed } from '@angular/core/testing';
 import { MatDatepickerInputHarness } from '@angular/material/datepicker/testing';
 import { NoopTranslateModule } from '../../../../../../src/lib/testing/noop-translate.module';
-import { createFieldsForm, errorText, renderWidget, typeInto } from '../../testing/widget-testing.mock';
+import { createFieldsForm, errorText, letPickerTypingPause, renderWidget, typeInto } from '../../testing/widget-testing.mock';
 import { SignalDateWidgetComponent } from './date-widget.component';
 
 describe('SignalDateWidgetComponent', () => {
@@ -30,6 +30,7 @@ describe('SignalDateWidgetComponent', () => {
     };
     const typeAndLeave = (fixture: ComponentFixture<SignalDateWidgetComponent>, text: string): void => {
         typeInto(dateInput(fixture.nativeElement), text);
+        fixture.detectChanges();
         dateInput(fixture.nativeElement).dispatchEvent(new Event('blur'));
         detectChangesTwice(fixture);
     };
@@ -78,6 +79,20 @@ describe('SignalDateWidgetComponent', () => {
         expect(initialText).toBe('15/03/2024');
         expect(changedText).toBe('02/01/2025');
     });
+
+    it('should hold a typed date back until the user stops typing', fakeAsync(() => {
+        const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date' }]);
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+
+        typeInto(dateInput(fixture.nativeElement), '15-3-2024');
+        fixture.detectChanges();
+        const submittedWhileTyping = form.submittedValues()['due'];
+        letPickerTypingPause(fixture);
+        const submittedAfterPause = form.submittedValues()['due'];
+
+        expect(submittedWhileTyping).toBeNull();
+        expect(submittedAfterPause).toBe('2024-03-15T00:00:00.000Z');
+    }));
 
     it('should submit a day picked from the calendar', async () => {
         const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date', value: '2024-03-15' }]);

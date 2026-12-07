@@ -16,11 +16,11 @@
  */
 
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed } from '@angular/core/testing';
 import { MatDatepickerInputHarness } from '@angular/material/datepicker/testing';
 import { MatTimepickerInputHarness } from '@angular/material/timepicker/testing';
 import { NoopTranslateModule } from '../../../../../../src/lib/testing/noop-translate.module';
-import { createFieldsForm, errorText, renderWidget, typeInto } from '../../testing/widget-testing.mock';
+import { createFieldsForm, errorText, letPickerTypingPause, renderWidget, typeInto } from '../../testing/widget-testing.mock';
 import { SignalDateTimeWidgetComponent } from './date-time-widget.component';
 
 describe('SignalDateTimeWidgetComponent', () => {
@@ -35,16 +35,31 @@ describe('SignalDateTimeWidgetComponent', () => {
         TestBed.configureTestingModule({ imports: [NoopTranslateModule] });
     });
 
-    it('should submit the typed day and time as one datetime', () => {
+    it('should submit the typed day and time as one datetime', fakeAsync(() => {
         const form = createFieldsForm([{ id: 'meeting', name: 'Meeting', type: 'datetime' }]);
         const fixture = renderWidget(SignalDateTimeWidgetComponent, form, 'meeting');
 
         typeInto(dayInput(fixture.nativeElement), '15-03-2024');
         typeInto(timeInput(fixture.nativeElement), '10:30');
+        letPickerTypingPause(fixture);
         const submittedDatetime = form.submittedValues()['meeting'];
 
         expect(submittedDatetime).toBe(new Date(2024, 2, 15, 10, 30).toISOString());
-    });
+    }));
+
+    it('should hold a typed datetime back until the user stops typing', fakeAsync(() => {
+        const form = createFieldsForm([{ id: 'meeting', name: 'Meeting', type: 'datetime' }]);
+        const fixture = renderWidget(SignalDateTimeWidgetComponent, form, 'meeting');
+
+        typeInto(dayInput(fixture.nativeElement), '15-03-2024');
+        fixture.detectChanges();
+        const submittedWhileTyping = form.submittedValues()['meeting'];
+        letPickerTypingPause(fixture);
+        const submittedAfterPause = form.submittedValues()['meeting'];
+
+        expect(submittedWhileTyping).toBeNull();
+        expect(submittedAfterPause).toBe(new Date(2024, 2, 15).toISOString());
+    }));
 
     it('should keep the day when a time is picked from the timepicker', async () => {
         const form = createFieldsForm([{ id: 'meeting', name: 'Meeting', type: 'datetime', value: '2024-03-15 10:30 AM' }]);
@@ -60,27 +75,29 @@ describe('SignalDateTimeWidgetComponent', () => {
         expect(submittedDatetime).toBe(new Date(2024, 2, 15, 14, 0).toISOString());
     });
 
-    it('should take a day without a time as its midnight', () => {
+    it('should take a day without a time as its midnight', fakeAsync(() => {
         const form = createFieldsForm([{ id: 'meeting', name: 'Meeting', type: 'datetime' }]);
         const fixture = renderWidget(SignalDateTimeWidgetComponent, form, 'meeting');
 
         typeInto(dayInput(fixture.nativeElement), '15-03-2024');
+        letPickerTypingPause(fixture);
         const submittedDatetime = form.submittedValues()['meeting'];
 
         expect(submittedDatetime).toBe(new Date(2024, 2, 15).toISOString());
-    });
+    }));
 
-    it('should reject a time without a day', () => {
+    it('should reject a time without a day', fakeAsync(() => {
         const form = createFieldsForm([{ id: 'meeting', name: 'Meeting', type: 'datetime' }]);
         const fixture = renderWidget(SignalDateTimeWidgetComponent, form, 'meeting');
 
         typeInto(timeInput(fixture.nativeElement), '10:30');
+        letPickerTypingPause(fixture);
         const valid = form.valid();
         const submittedDatetime = form.submittedValues()['meeting'];
 
         expect(valid).toBeFalse();
         expect(submittedDatetime).toBeNull();
-    });
+    }));
 
     it('should show the initial datetime in both inputs', () => {
         const form = createFieldsForm([{ id: 'meeting', type: 'datetime', value: '2024-03-15 10:30 AM' }]);

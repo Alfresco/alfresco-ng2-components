@@ -15,7 +15,7 @@
             [required]="required()"
             [placeholder]="placeholder()"
             [title]="tooltip()"
-            [errorStateMatcher]="errorStateMatcher"
+            [adf-signal-field-error-state]="error()"
             (input)="updateTypedDay(dayText.value)"
             (dateChange)="updatePickedDay($event.value, dayText.value)"
             (blur)="markTouched()"
@@ -40,7 +40,7 @@
             [id]="timeInputId()"
             [value]="time()"
             [disabled]="locked()"
-            [errorStateMatcher]="errorStateMatcher"
+            [adf-signal-field-error-state]="error()"
             (valueChange)="updateTime($event)"
             (blur)="markTouched()"
         />

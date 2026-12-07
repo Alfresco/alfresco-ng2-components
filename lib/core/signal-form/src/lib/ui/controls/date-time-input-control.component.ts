@@ -25,20 +25,20 @@ import {
     input,
     model,
     signal,
-    viewChild,
-    viewChildren
+    viewChild
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { DateAdapter, ErrorStateMatcher, MAT_DATE_FORMATS, MatDateFormats } from '@angular/material/core';
+import { DateAdapter, MAT_DATE_FORMATS, MatDateFormats } from '@angular/material/core';
 import { MatDatepickerInput, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInput, MatInputModule } from '@angular/material/input';
+import { MatInputModule } from '@angular/material/input';
 import { MatTimepickerModule } from '@angular/material/timepicker';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ADF_DATE_FORMATS, AdfDateFnsAdapter } from '@alfresco/adf-core';
 import { DateFieldValue } from '../../definition/form-definition.interface';
 import { FieldErrorMessage } from '../widgets/field-error-message';
 import { SignalFieldErrorComponent } from '../widgets/field-error/field-error.component';
+import { SignalFieldErrorStateDirective } from './field-error-state.directive';
 import { combinedDateTime, pickerDate, typedPickerValue } from './picker-values';
 
 const TIME_FORMAT = 'HH:mm';
@@ -57,7 +57,15 @@ const DATE_TIME_PICKER_FORMATS: MatDateFormats = {
         AdfDateFnsAdapter,
         { provide: DateAdapter, useExisting: AdfDateFnsAdapter }
     ],
-    imports: [MatDatepickerModule, MatTimepickerModule, MatFormFieldModule, MatInputModule, TranslatePipe, SignalFieldErrorComponent]
+    imports: [
+        MatDatepickerModule,
+        MatTimepickerModule,
+        MatFormFieldModule,
+        MatInputModule,
+        TranslatePipe,
+        SignalFieldErrorComponent,
+        SignalFieldErrorStateDirective
+    ]
 })
 export class SignalDateTimeInputControlComponent implements FormValueControl<DateFieldValue> {
     readonly value = model.required<DateFieldValue>();
@@ -77,7 +85,6 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
 
     private readonly dateAdapter = inject(AdfDateFnsAdapter);
     private readonly dayInput = viewChild.required<MatDatepickerInput<Date>>(MatDatepickerInput);
-    private readonly matInputs = viewChildren(MatInput);
     private readonly day = signal<Date | null>(null);
     private lastWrittenValue: DateFieldValue | undefined;
 
@@ -86,7 +93,6 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
     protected readonly timeInputLabel = computed(() => [this.label(), TIME_FORMAT].filter(Boolean).join(' '));
     protected readonly timeFormat = TIME_FORMAT;
     protected readonly locked = computed(() => this.disabled() || this.readonly());
-    protected readonly errorStateMatcher: ErrorStateMatcher = { isErrorState: () => this.error() !== null };
 
     constructor() {
         afterRenderEffect({
@@ -99,12 +105,6 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
                     this.time.set(shownDate);
                     this.dayInput().value = shownDate;
                 }
-            }
-        });
-        afterRenderEffect({
-            write: () => {
-                this.error();
-                this.matInputs().forEach((matInput) => matInput.updateErrorState());
             }
         });
     }
