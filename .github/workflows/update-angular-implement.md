@@ -30,10 +30,15 @@ on:
         description: "Login of the reviewer who approved"
         required: true
         type: string
+      approval-comment-id:
+        description: "Original human approval comment acknowledged by the feedback workflow"
+        required: true
+        type: string
 
 permissions:
   contents: read
   pull-requests: read
+  issues: read
 
 engine:
   id: copilot
@@ -51,25 +56,63 @@ steps:
       APPROVER: ${{ inputs.approver }}
       BATCH: ${{ inputs.batch }}
       TARGETS: ${{ inputs.targets }}
+      COMMENT_ID: ${{ inputs.approval-comment-id }}
     run: |
       for TARGET in $TARGETS; do
         [[ "$TARGET" =~ ^[A-Za-z0-9_@./:-]+$ && "$TARGET" != *..* ]] || { echo "::error::Invalid target"; exit 1; }
       done
       [[ "$BATCH" =~ ^batch-[0-9]{3}$ ]] || { echo "::error::Invalid batch"; exit 1; }
       [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || { echo "::error::Invalid pull-request"; exit 1; }
+      [[ "$COMMENT_ID" =~ ^[0-9]+$ ]] || { echo "::error::Invalid approval-comment-id"; exit 1; }
       [[ "$BRANCH" =~ ^chore/update-angular-[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Invalid branch"; exit 1; }
       [[ "$HEAD_SHA" =~ ^[0-9a-fA-F]{40}$ ]] || { echo "::error::Invalid head-sha"; exit 1; }
       [[ "$APPROVER" =~ ^[A-Za-z0-9-]+(\[bot\])?$ ]] || { echo "::error::Invalid approver"; exit 1; }
-  - name: Verify the approval still applies to the pull request
+  - name: Checkout trusted approval verifier
+    uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    with:
+      ref: ${{ github.event.repository.default_branch }}
+      sparse-checkout: scripts/update-angular
+      path: approval-verifier
+      persist-credentials: false
+  - name: Verify the approval comment, scope and acknowledged head
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      REPOSITORY: ${{ github.repository }}
       PR_NUMBER: ${{ inputs.pull-request }}
       BRANCH: ${{ inputs.branch }}
       HEAD_SHA: ${{ inputs.head-sha }}
+      COMMENTER: ${{ inputs.approver }}
+      COMMENT_ID: ${{ inputs.approval-comment-id }}
+      BATCH: ${{ inputs.batch }}
+      TARGETS: ${{ inputs.targets }}
     run: |
-      PR=$(gh pr view "$PR_NUMBER" --json state,headRefName,headRefOid,isCrossRepository --jq '[.state, .headRefName, .headRefOid, .isCrossRepository] | join(" ")')
-      [ "$PR" = "OPEN $BRANCH $HEAD_SHA false" ] || { echo "::error::Pull request $PR_NUMBER is not open on $BRANCH at $HEAD_SHA (found: $PR). The approval is stale."; exit 1; }
+      COMMENT=$(gh api "repos/$GH_REPO/issues/comments/$COMMENT_ID")
+      jq -e --arg login "$COMMENTER" --arg issue "$GITHUB_API_URL/repos/$GH_REPO/issues/$PR_NUMBER" '
+        .user.login == $login and .user.type == "User" and .issue_url == $issue
+        and .created_at == .updated_at
+        and (.author_association | IN("OWNER", "MEMBER", "COLLABORATOR"))
+      ' <<< "$COMMENT" > /dev/null || { echo "::error::Approval comment has the wrong author or PR, or was edited"; exit 1; }
+      PR=$(gh api "repos/$GH_REPO/pulls/$PR_NUMBER")
+      jq -e --arg branch "$BRANCH" --arg sha "$HEAD_SHA" --arg repo "$GH_REPO" '
+        .state == "open" and .head.ref == $branch and .head.sha == $sha and .head.repo.full_name == $repo
+      ' <<< "$PR" > /dev/null || { echo "::error::Approval is stale or the PR does not match"; exit 1; }
+      export COMMENT_BODY=$(jq -r '.body' <<< "$COMMENT")
+      export COMMENTER_ROLE=$(gh api "repos/$GH_REPO/collaborators/$COMMENTER/permission" --jq '.permission')
+      export PR_STATE=$(jq -r '.state' <<< "$PR")
+      export PR_HEAD_REF="$BRANCH" PR_HEAD_SHA="$HEAD_SHA" PR_HEAD_REPOSITORY="$GH_REPO"
+      VERIFIED_OUTPUT="$RUNNER_TEMP/verified-approval-outputs"
+      EXPECTED_REPLY="$RUNNER_TEMP/verified-approval-reply.md"
+      : > "$VERIFIED_OUTPUT"
+      VERDICT=$(GITHUB_OUTPUT="$VERIFIED_OUTPUT" node approval-verifier/scripts/update-angular/handle-feedback-comment.mjs "$EXPECTED_REPLY")
+      [ "$VERDICT" = accepted ] || { echo "::error::Comment is not an authorized approval"; exit 1; }
+      [ "$(cat "$VERIFIED_OUTPUT")" = "$(printf 'batch=%s\ntargets=%s' "$BATCH" "$TARGETS")" ] \
+        || { echo "::error::Dispatched scope does not match the approval comment"; exit 1; }
+      gh api --paginate --slurp "repos/$GH_REPO/issues/$PR_NUMBER/comments" \
+        | jq -e --rawfile expected "$EXPECTED_REPLY" --argjson id "$COMMENT_ID" '
+            any(.[][]; .user.login == "github-actions[bot]" and .user.type == "Bot"
+              and .id > $id and .body == $expected)
+          ' > /dev/null || { echo "::error::No feedback acknowledgment binds this comment, scope and SHA"; exit 1; }
   - name: Checkout migration branch
     uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     with:
@@ -150,4 +193,4 @@ safe-outputs:
 1. Read the triage comments and list the recommendations you will implement.
 2. Capture the focused validation baseline, then apply the approved changes to the workspace with the edit tool.
 3. Rerun the same checks and assess the results according to the validation rules above.
-4. Open the pull request unless a confirmed regression remains. Its description must contain: the approver, the head commit, a table with one row per recommendation (batch, location, what was changed), the skipped recommendations with the reason, and the exact validation commands with their baseline and post-change results. Clearly separate targeted-fix evidence, remaining pre-existing failures, and any unverified outcomes or attribution uncertainty.
+4. Open the pull request unless a confirmed regression remains. Its description must contain: the approver, a link to approval comment `${{ github.event.inputs.approval-comment-id }}` on the original pull request, the head commit, a table with one row per recommendation (batch, location, what was changed), the skipped recommendations with the reason, and the exact validation commands with their baseline and post-change results. Clearly separate targeted-fix evidence, remaining pre-existing failures, and any unverified outcomes or attribution uncertainty.

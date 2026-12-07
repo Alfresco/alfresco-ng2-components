@@ -76,7 +76,7 @@ jobs:
           REF: ${{ github.event.repository.default_branch }}
         run: |
           gh workflow run update-angular-implement.lock.yml --ref "$REF" \
-            -f pull-request="$PR_NUMBER" -f branch="$BRANCH" -f head-sha="$HEAD_SHA" -f batch="$BATCH" -f targets="$TARGETS" -f approver="$COMMENTER"
+            -f pull-request="$PR_NUMBER" -f branch="$BRANCH" -f head-sha="$HEAD_SHA" -f batch="$BATCH" -f targets="$TARGETS" -f approver="$COMMENTER" -f approval-comment-id="$COMMENT_ID"
       - name: React to the comment with the verdict
         if: ${{ steps.handle.outputs.verdict != 'ignored' }}
         env:

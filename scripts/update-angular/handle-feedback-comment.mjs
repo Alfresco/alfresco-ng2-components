@@ -116,7 +116,7 @@ function decide(situation) {
  * @returns markdown
  */
 function buildReply(decision, situation) {
-    const { command, argument, targets, commenter, headSha } = situation;
+    const { command, argument, targets, commenter, headSha, commentId } = situation;
     const scope = targets.length ? `${targets.map((target) => `\`${target}\``).join(', ')} of \`${argument}\`` : `\`${argument}\``;
 
     if (decision.verdict === 'rejected') {
@@ -131,7 +131,7 @@ function buildReply(decision, situation) {
         '### 👍 Approval received',
         `@${commenter} approved the recommendation of ${scope} for \`${headSha.slice(0, 10)}\`.`,
         'Only what was approved is being implemented. A pull request against this branch will be opened if it produces changes. The approval only applies to this batch and this commit.',
-        `<!-- update-angular-approval sha=${headSha} batch=${argument} targets=${targets.join(',')} by=${commenter} -->`,
+        `<!-- update-angular-approval sha=${headSha} batch=${argument} targets=${targets.join(',')} by=${commenter} comment=${commentId} -->`,
         ''
     ].join('\n\n');
 }
@@ -148,6 +148,7 @@ function handleFeedbackComment(replyFile) {
     const command = parsed?.command;
     const situation = {
         command: command ?? '',
+        commentId: env('COMMENT_ID'),
         argument: parsed?.argument ?? '',
         targets: parsed?.targets ?? [],
         commenter: env('COMMENTER'),
