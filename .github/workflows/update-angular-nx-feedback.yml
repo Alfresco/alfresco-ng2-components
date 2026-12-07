@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      actions: write
       contents: read
       issues: write
       pull-requests: write
@@ -65,13 +66,24 @@ jobs:
       - name: Post the reply
         if: ${{ steps.handle.outputs.verdict != 'ignored' }}
         run: gh api -X POST "repos/$REPOSITORY/issues/$PR_NUMBER/comments" -F body=@"$RUNNER_TEMP/feedback-reply.md" > /dev/null
+      - name: Dispatch the implementation of the approved fixes
+        if: ${{ steps.handle.outputs.verdict == 'accepted' }}
+        env:
+          BRANCH: ${{ steps.load.outputs.head-ref }}
+          HEAD_SHA: ${{ steps.load.outputs.head-sha }}
+          BATCH: ${{ steps.handle.outputs.batch }}
+          TARGETS: ${{ steps.handle.outputs.targets }}
+          REF: ${{ github.event.repository.default_branch }}
+        run: |
+          gh workflow run update-angular-implement.lock.yml --ref "$REF" \
+            -f pull-request="$PR_NUMBER" -f branch="$BRANCH" -f head-sha="$HEAD_SHA" -f batch="$BATCH" -f targets="$TARGETS" -f approver="$COMMENTER"
       - name: React to the comment with the verdict
         if: ${{ steps.handle.outputs.verdict != 'ignored' }}
         env:
           VERDICT: ${{ steps.handle.outputs.verdict }}
         run: |
           REACTION=confused
-          if [ "$VERDICT" = "accepted" ]; then
+          if [ "$VERDICT" != "rejected" ]; then
             REACTION='+1'
           fi
           gh api -X POST "repos/$REPOSITORY/issues/comments/$COMMENT_ID/reactions" -f content="$REACTION" > /dev/null
