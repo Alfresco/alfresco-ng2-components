@@ -1,0 +1,79 @@
+/*!
+ * @license
+ * Copyright © 2005-2026 Hyland Software, Inc. and its affiliates. All rights reserved.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import { TestBed } from '@angular/core/testing';
+import { NoopTranslateModule } from '../../../../../../src/lib/testing/noop-translate.module';
+import { createFieldsForm, renderWidget } from '../../testing/widget-testing.mock';
+import { SignalHyperlinkWidgetComponent } from './hyperlink-widget.component';
+
+describe('SignalHyperlinkWidgetComponent', () => {
+    const link = (element: HTMLElement, fieldId: string): HTMLAnchorElement => element.querySelector(`#${fieldId}`);
+
+    beforeEach(() => {
+        TestBed.configureTestingModule({ imports: [NoopTranslateModule] });
+    });
+
+    it('should link to the configured address, adding the scheme it misses, and show the display text', () => {
+        const form = createFieldsForm([{ id: 'site', name: 'Site', type: 'hyperlink', hyperlinkUrl: 'hyland.com', displayText: 'Hyland' }]);
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'site');
+        const anchor = link(fixture.nativeElement, 'site');
+        const address = anchor.getAttribute('href');
+        const shownText = anchor.textContent.trim();
+
+        expect(address).toBe('http://hyland.com');
+        expect(shownText).toBe('Hyland');
+    });
+
+    it('should open the link in a new tab without handing over the opener', () => {
+        const form = createFieldsForm([{ id: 'site', type: 'hyperlink', hyperlinkUrl: 'hyland.com' }]);
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'site');
+        const anchor = link(fixture.nativeElement, 'site');
+
+        expect(anchor.target).toBe('_blank');
+        expect(anchor.rel).toBe('nofollow noopener');
+    });
+
+    it('should link to the value of the field, as it is when it already has a scheme, and show it as the text', () => {
+        const form = createFieldsForm([{ id: 'secure', type: 'hyperlink', value: 'https://example.org' }]);
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'secure');
+        const anchor = link(fixture.nativeElement, 'secure');
+        const address = anchor.getAttribute('href');
+        const shownText = anchor.textContent.trim();
+
+        expect(address).toBe('https://example.org');
+        expect(shownText).toBe('https://example.org');
+    });
+
+    it('should link nowhere when there is no address', () => {
+        const form = createFieldsForm([{ id: 'nowhere', type: 'hyperlink' }]);
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'nowhere');
+        const anchor = link(fixture.nativeElement, 'nowhere');
+        const address = anchor.getAttribute('href');
+
+        expect(address).toBe('#');
+    });
+
+    it('should show the name of the field and the configured tooltip', () => {
+        const form = createFieldsForm([{ id: 'site', name: 'Site', type: 'hyperlink', hyperlinkUrl: 'hyland.com', tooltip: 'Open the site' }]);
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'site');
+        const name = fixture.nativeElement.querySelector('.adf-label').textContent.trim();
+        const tooltip = fixture.nativeElement.querySelector('[title]').title;
+
+        expect(name).toBe('Site');
+        expect(tooltip).toBe('Open the site');
+    });
+});

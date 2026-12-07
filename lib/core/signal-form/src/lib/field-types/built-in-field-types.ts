@@ -66,6 +66,10 @@ const checkboxWidget = () => import('../ui/widgets/checkbox/checkbox-widget.comp
 const dropdownWidget = () => import('../ui/widgets/dropdown/dropdown-widget.component').then((widgets) => widgets.SignalDropdownWidgetComponent);
 const radioWidget = () => import('../ui/widgets/radio/radio-widget.component').then((widgets) => widgets.SignalRadioWidgetComponent);
 const dateWidget = () => import('../ui/widgets/date/date-widget.component').then((widgets) => widgets.SignalDateWidgetComponent);
+const dateTimeWidget = () => import('../ui/widgets/date-time/date-time-widget.component').then((widgets) => widgets.SignalDateTimeWidgetComponent);
+const hyperlinkWidget = () => import('../ui/widgets/hyperlink/hyperlink-widget.component').then((widgets) => widgets.SignalHyperlinkWidgetComponent);
+const displayTextWidget = () =>
+    import('../ui/widgets/display-text/display-text-widget.component').then((widgets) => widgets.SignalDisplayTextWidgetComponent);
 
 const TEXT_FIELD_TYPE: FieldTypeDefinition = { type: FormFieldType.Text, component: textWidget, validators: TEXT_VALIDATORS };
 
@@ -130,6 +134,7 @@ export const BUILT_IN_FIELD_TYPES: readonly FieldTypeDefinition[] = [
     },
     {
         type: FormFieldType.DateTime,
+        component: dateTimeWidget,
         initialValue: dateTimeInitialValue,
         submittedValue: dateTimeSubmittedValue,
         validators: [dateValidator]
@@ -145,9 +150,17 @@ export const BUILT_IN_FIELD_TYPES: readonly FieldTypeDefinition[] = [
     { type: FormFieldType.DisplayExternalProperty, validators: [requiredValidator] },
     { type: FormFieldType.FileViewer, validators: [requiredValidator] },
     { type: FormFieldType.PropertiesViewer, validators: [requiredValidator] },
-    { type: FormFieldType.Hyperlink, submittedValue: noSubmittedValue },
+    {
+        type: FormFieldType.Hyperlink,
+        component: hyperlinkWidget,
+        submittedValue: noSubmittedValue
+    },
     { type: FormFieldType.DisplayValue, component: textWidget, submittedValue: noSubmittedValue },
-    { type: FormFieldType.ReadonlyText, submittedValue: noSubmittedValue },
+    {
+        type: FormFieldType.ReadonlyText,
+        component: displayTextWidget,
+        submittedValue: noSubmittedValue
+    },
     { type: FormFieldType.DisplayRichText },
     { type: FormFieldType.DataTable },
     { type: FormFieldType.Json },

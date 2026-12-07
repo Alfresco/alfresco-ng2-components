@@ -1,0 +1,50 @@
+<div class="adf-date-time-widget-inputs">
+    <mat-form-field class="adf-date-time-widget adf-form-field-input" subscriptSizing="dynamic" [floatLabel]="placeholder() ? 'always' : 'auto'">
+        @if (label()) {
+            <mat-label class="adf-label" [attr.data-automation-id]="labelAutomationId()">{{ label() }}</mat-label>
+        }
+        <input
+            #dayText
+            matInput
+            data-automation-id="adf-date-time-widget-day-input"
+            [matDatepicker]="datePicker"
+            [id]="inputId()"
+            [min]="minDate()"
+            [max]="maxDate()"
+            [disabled]="locked()"
+            [required]="required()"
+            [placeholder]="placeholder()"
+            [title]="tooltip()"
+            [errorStateMatcher]="errorStateMatcher"
+            (input)="updateTypedDay(dayText.value)"
+            (dateChange)="updatePickedDay($event.value, dayText.value)"
+            (blur)="markTouched()"
+            (keydown.enter)="datePicker.open()"
+        />
+        <mat-datepicker-toggle matIconSuffix data-automation-id="adf-date-time-widget-picker" [for]="datePicker" />
+        <mat-datepicker #datePicker (closed)="markTouched()" />
+        @if (error(); as message) {
+            <mat-error class="adf-form-field-status-slot">
+                <adf-signal-field-error [message]="message" />
+            </mat-error>
+        }
+    </mat-form-field>
+    <mat-form-field class="adf-date-time-widget-time adf-form-field-input" subscriptSizing="dynamic">
+        <input
+            matInput
+            data-automation-id="adf-date-time-widget-time-input"
+            [placeholder]="timeFormat"
+            [attr.aria-label]="timeInputLabel()"
+            [title]="tooltip()"
+            [matTimepicker]="timePicker"
+            [id]="timeInputId()"
+            [value]="time()"
+            [disabled]="locked()"
+            [errorStateMatcher]="errorStateMatcher"
+            (valueChange)="updateTime($event)"
+            (blur)="markTouched()"
+        />
+        <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
+        <mat-timepicker #timePicker />
+    </mat-form-field>
+</div>

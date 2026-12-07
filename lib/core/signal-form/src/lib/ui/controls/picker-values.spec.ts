@@ -16,7 +16,7 @@
  */
 
 import { DateAdapter } from '@angular/material/core';
-import { pickerDate, typedPickerValue } from './picker-values';
+import { combinedDateTime, pickerDate, typedPickerValue } from './picker-values';
 
 describe('picker values', () => {
     const createAdapter = (parsed: Date | null, valid: boolean): jasmine.SpyObj<DateAdapter<Date>> => {
@@ -91,6 +91,44 @@ describe('picker values', () => {
             const shown = pickerDate(null);
 
             expect(shown).toBeNull();
+        });
+    });
+
+    describe('combinedDateTime', () => {
+        it('should combine a day and a time of day, without seconds', () => {
+            const combined = combinedDateTime(new Date(2024, 2, 15, 8, 45, 30), new Date(2000, 0, 1, 10, 30, 59));
+
+            expect(combined).toEqual(new Date(2024, 2, 15, 10, 30));
+        });
+
+        it('should take a day without a time as its midnight', () => {
+            const combined = combinedDateTime(new Date(2024, 2, 15, 8, 45), null);
+
+            expect(combined).toEqual(new Date(2024, 2, 15));
+        });
+
+        it('should give no value when both the day and the time are empty', () => {
+            const combined = combinedDateTime(null, null);
+
+            expect(combined).toBeNull();
+        });
+
+        it('should give an invalid date for a time without a day', () => {
+            const combinedTime = combinedDateTime(null, new Date(2000, 0, 1, 10, 30))?.getTime();
+
+            expect(combinedTime).toBeNaN();
+        });
+
+        it('should give an invalid date for a day that is not a date', () => {
+            const combinedTime = combinedDateTime(new Date(NaN), new Date(2000, 0, 1, 10, 30))?.getTime();
+
+            expect(combinedTime).toBeNaN();
+        });
+
+        it('should give an invalid date for a time that is not a time', () => {
+            const combinedTime = combinedDateTime(new Date(2024, 2, 15), new Date(NaN))?.getTime();
+
+            expect(combinedTime).toBeNaN();
         });
     });
 });
