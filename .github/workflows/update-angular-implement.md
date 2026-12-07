@@ -116,6 +116,7 @@ network:
 safe-outputs:
   create-pull-request:
     title-prefix: "GH auto: Update Angular fixes - "
+    protected-files: blocked
     base-branch: ${{ inputs.branch }}
     draft: false
     max: 1
