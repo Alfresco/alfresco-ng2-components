@@ -50,4 +50,10 @@ The original base SHA is saved in the branch's start commit and reused on reruns
 node scripts/update-angular/triage-failures.mjs <validationDir> <fullLogsDir> <outDir> <budget-or-empty> <headSha>
 ```
 
-The gh-aw sources must be compiled after each change: `gh aw compile update-angular-triage update-angular-parse-assist`.
+The gh-aw sources must be compiled after each change: `gh aw compile update-angular-triage update-angular-parse-assist update-angular-implement`.
+
+## Approval
+
+A reviewer with write access comments `/update-angular approve batch-NNN` (handled by `update-angular-nx-feedback.yml`). Optional parts narrow it: `E01` (escalation, recommended option), `E01:2` (escalation, option 2), `auto` (auto-fixable fixes) or a file path, for example `/update-angular approve batch-001 E01:2 auto`. The feedback workflow dispatches `update-angular-implement`, which re-checks that the pull request is still open at the approved head SHA, reads only the triage comment of that batch and SHA, implements its auto-fixable fixes and recommended escalation options, and opens a pull request against the migration branch (never the default branch). Lock files, `package.json` and workflow files are protected, so they are never changed by the agent.
+
+The agent installs dependencies and runs focused checks on explicit project targets before and after the approved changes. A green build is not required: pre-existing unrelated failures do not block the fix PR and must not broaden its scope. The PR reports the exact commands and baseline/post-change results, distinguishing evidence for the targeted fix, remaining pre-existing failures, and validation or attribution uncertainty. Confirmed regressions caused by the edits must be resolved within scope or block the fix PR; newly visible diagnostics alone are not proof of a regression.
