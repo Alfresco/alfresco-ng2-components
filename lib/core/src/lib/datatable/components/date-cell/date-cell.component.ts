@@ -27,7 +27,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
     template: `
         @if (formattedDate()) {
             <time [attr.datetime]="isoDate()" [title]="title()" class="adf-datatable-cell-value">
-                <span class="cdk-visually-hidden">{{ title() }}</span>
+                <span class="cdk-visually-hidden">{{ rawComputedTitle() }}</span>
                 <span aria-hidden="true" data-automation-id="formatted-date-label">{{ formattedDate() }}</span>
             </time>
         }
