@@ -22,7 +22,8 @@ export const INPUT_FOCUS_CSS_CLASS = 'adf-file-draggable-input-focus';
 export const DROP_EFFECT = 'copy';
 
 @Directive({
-    selector: '[adf-file-draggable]'
+    selector: '[adf-file-draggable]',
+    host: { '(drop)': 'onDropFiles($event)' }
 })
 export class FileDraggableDirective implements OnInit, OnDestroy {
     private readonly ngZone = inject(NgZone);
@@ -54,7 +55,6 @@ export class FileDraggableDirective implements OnInit, OnDestroy {
             this.element.addEventListener('dragenter', this.onDragEnter.bind(this));
             this.element.addEventListener('dragover', this.onDragOver.bind(this));
             this.element.addEventListener('dragleave', this.onDragLeave.bind(this));
-            this.element.addEventListener('drop', this.onDropFiles.bind(this));
         });
     }
 
@@ -62,7 +62,6 @@ export class FileDraggableDirective implements OnInit, OnDestroy {
         this.element.removeEventListener('dragenter', this.onDragEnter);
         this.element.removeEventListener('dragover', this.onDragOver);
         this.element.removeEventListener('dragleave', this.onDragLeave);
-        this.element.removeEventListener('drop', this.onDropFiles);
     }
 
     /**
