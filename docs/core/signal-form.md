@@ -74,6 +74,7 @@ Each field type is described by a `FormWidgetDefinition`:
 | `submittedValue` | Writes the value the form submits for the field.                                             |
 | `validators`     | The type's validators, run in order; the first error is the one shown.                       |
 | `displayValue`   | Gives the field's value as text, for example an option by its name.                          |
+| `typingDelayMs`  | How long the form waits after the user stops typing before it takes the value in.            |
 
 `BUILT_IN_FORM_WIDGETS` lists the field types of the current form with the same value handling. In this step they
 carry no component yet.
