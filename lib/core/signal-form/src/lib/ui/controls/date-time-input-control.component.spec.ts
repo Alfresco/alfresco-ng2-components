@@ -15,13 +15,15 @@
  * limitations under the License.
  */
 
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { MatInput } from '@angular/material/input';
+import { MatTimepicker } from '@angular/material/timepicker';
 import { By } from '@angular/platform-browser';
 import { NoopTranslateModule } from '../../../../../src/lib/testing/noop-translate.module';
 import { DateFieldValue } from '../../definition/form-definition.interface';
 import { typeInto } from '../testing/widget-testing.mock';
 import { SignalDateTimeInputControlComponent } from './date-time-input-control.component';
+import { TYPING_PAUSE_MS } from './typing-pause';
 
 describe('SignalDateTimeInputControlComponent', () => {
     const dayInput = (fixture: ComponentFixture<SignalDateTimeInputControlComponent>): HTMLInputElement =>
@@ -87,46 +89,50 @@ describe('SignalDateTimeInputControlComponent', () => {
         expect(shownTime).toBe('16:05');
     });
 
-    it('should write a typed day as its midnight', () => {
+    it('should write a typed day as its midnight', fakeAsync(() => {
         const fixture = createControl(null);
         fixture.detectChanges();
 
         typeInto(dayInput(fixture), '15-03-2024');
+        tick(TYPING_PAUSE_MS);
         const value = fixture.componentInstance.value();
 
         expect(value).toEqual(new Date(2024, 2, 15));
-    });
+    }));
 
-    it('should write the typed day and time as one value', () => {
+    it('should write the typed day and time as one value', fakeAsync(() => {
         const fixture = createControl(null);
         fixture.detectChanges();
 
         typeInto(dayInput(fixture), '15-03-2024');
         typeInto(timeInput(fixture), '10:30');
+        tick(TYPING_PAUSE_MS);
         const value = fixture.componentInstance.value();
 
         expect(value).toEqual(new Date(2024, 2, 15, 10, 30));
-    });
+    }));
 
-    it('should write a time without a day as an invalid date', () => {
+    it('should write a time without a day as an invalid date', fakeAsync(() => {
         const fixture = createControl(null);
         fixture.detectChanges();
 
         typeInto(timeInput(fixture), '10:30');
+        tick(TYPING_PAUSE_MS);
         const time = valueTime(fixture);
 
         expect(time).toBeNaN();
-    });
+    }));
 
-    it('should write text that is not a day as an invalid date', () => {
+    it('should write text that is not a day as an invalid date', fakeAsync(() => {
         const fixture = createControl(null);
         fixture.detectChanges();
 
         typeInto(dayInput(fixture), 'Ada');
+        tick(TYPING_PAUSE_MS);
         const time = valueTime(fixture);
 
         expect(time).toBeNaN();
-    });
+    }));
 
     it('should write text that is not a day as an invalid date once the input changes', () => {
         const fixture = createControl(null);
@@ -249,4 +255,55 @@ describe('SignalDateTimeInputControlComponent', () => {
 
         expect(errorText).toBe('FORM.FIELD.REQUIRED');
     });
+
+    it('should hold the typed day and time back until the user stops typing', fakeAsync(() => {
+        const fixture = createControl(null);
+        fixture.detectChanges();
+
+        typeInto(dayInput(fixture), '15-03-2024');
+        typeInto(timeInput(fixture), '10:30');
+        tick(TYPING_PAUSE_MS - 1);
+        const valueWhileTyping = fixture.componentInstance.value();
+        tick(1);
+        const valueAfterPause = fixture.componentInstance.value();
+
+        expect(valueWhileTyping).toBeNull();
+        expect(valueAfterPause).toEqual(new Date(2024, 2, 15, 10, 30));
+    }));
+
+    it('should write the typed day at once when the user leaves the input', fakeAsync(() => {
+        const fixture = createControl(null);
+        fixture.detectChanges();
+
+        typeInto(dayInput(fixture), '15-03-2024');
+        dayInput(fixture).dispatchEvent(new Event('blur'));
+        const value = fixture.componentInstance.value();
+
+        expect(value).toEqual(new Date(2024, 2, 15));
+    }));
+
+    it('should write the typed time at once when the time panel closes', fakeAsync(() => {
+        const fixture = createControl(new Date(2024, 2, 15, 9, 0));
+        fixture.detectChanges();
+        fixture.detectChanges();
+
+        typeInto(timeInput(fixture), '10:30');
+        fixture.debugElement.query(By.directive(MatTimepicker)).injector.get(MatTimepicker).closed.emit();
+        const value = fixture.componentInstance.value();
+
+        expect(value).toEqual(new Date(2024, 2, 15, 10, 30));
+    }));
+
+    it('should keep the value it has when the typed day and time are the same', fakeAsync(() => {
+        const value = new Date(2024, 2, 15, 10, 30);
+        const fixture = createControl(value);
+        fixture.detectChanges();
+        fixture.detectChanges();
+
+        typeInto(dayInput(fixture), '15-03-2024');
+        dayInput(fixture).dispatchEvent(new Event('blur'));
+        const valueAfterTyping = fixture.componentInstance.value();
+
+        expect(valueAfterTyping).toBe(value);
+    }));
 });

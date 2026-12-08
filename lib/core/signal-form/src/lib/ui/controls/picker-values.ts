@@ -66,3 +66,14 @@ export const combinedDateTime = (day: Date | null, time: Date | null): Date | nu
     combined.setHours(time?.getHours() ?? 0, time?.getMinutes() ?? 0, 0, 0);
     return combined;
 };
+
+/**
+ * Tells whether two field values are the same moment, so a value written twice is not a change. Two invalid dates are
+ * the same value.
+ *
+ * @param first the first value
+ * @param second the second value
+ * @returns `true` when both are the same value
+ */
+export const isSameDateValue = (first: DateFieldValue, second: DateFieldValue): boolean =>
+    first === second || (first instanceof Date && second instanceof Date && Object.is(first.getTime(), second.getTime()));

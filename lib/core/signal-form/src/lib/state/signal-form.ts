@@ -19,7 +19,6 @@ import { computed, DestroyRef, Injector, Signal, signal, WritableSignal } from '
 import { Observable, Subject } from 'rxjs';
 import {
     applyEach,
-    debounce,
     disabled,
     FieldTree,
     form,
@@ -59,7 +58,6 @@ import { isBlank, isRecord } from '../form-value-guards';
 import { CurrentFormValues, FieldValues, SubmittedValues, toSubmittedValues } from '../submission/submission-values';
 import { firstValidationError } from '../validation/field-validators';
 import { LOCALE_AMOUNTS, TYPED_VALUE_FORMATTING } from './field-metadata';
-import { waitForTypingPause } from './typing-pause';
 import { SignalFormEvent, SignalFormEventType } from './signal-form-event';
 
 export interface SignalFormFeatures {
@@ -504,7 +502,6 @@ export class SignalForm {
         hidden(field, (context) => !this.isOnScreen(definitionOf(context.key()), rowOf(context.pathKeys())));
         readonly(field, (context) => this.isReadOnly(definitionOf(context.key()), rowOf(context.pathKeys())));
         disabled(field, (context) => this.isReadOnly(definitionOf(context.key()), rowOf(context.pathKeys())));
-        debounce(field, (context, abortSignal) => waitForTypingPause(this.typingDelayOf(definitionOf(context.key())), abortSignal));
         metadata(field, REQUIRED, (context) => this.withRequiredOverride(definitionOf(context.key())).required);
         metadata(field, TYPED_VALUE_FORMATTING, () => this.isFeatureOn('typedValueFormatting'));
         metadata(field, LOCALE_AMOUNTS, () => this.isFeatureOn('localeAmounts'));
@@ -514,10 +511,6 @@ export class SignalForm {
             const kind = firstValidationError(definition, context.value(), [...typeValidators, ...(this.options.validators ?? [])]);
             return kind ? validationError(kind, definition) : null;
         });
-    }
-
-    private typingDelayOf(field: FieldDefinition): number {
-        return resolveFieldType(this.fieldTypes, field)?.definition.typingDelayMs ?? 0;
     }
 
     private withRequiredOverride(field: FieldDefinition): FieldDefinition {

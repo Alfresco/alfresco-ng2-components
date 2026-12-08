@@ -45,6 +45,6 @@
             (blur)="markTouched()"
         />
         <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
-        <mat-timepicker #timePicker />
+        <mat-timepicker #timePicker (closed)="markTouched()" />
     </mat-form-field>
 </div>

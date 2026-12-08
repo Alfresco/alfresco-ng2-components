@@ -25,7 +25,7 @@ import { SignalDropdownWidgetComponent } from '../ui/widgets/dropdown/dropdown-w
 import { SignalHyperlinkWidgetComponent } from '../ui/widgets/hyperlink/hyperlink-widget.component';
 import { SignalMultilineTextWidgetComponent } from '../ui/widgets/multiline-text/multiline-text-widget.component';
 import { SignalRadioWidgetComponent } from '../ui/widgets/radio/radio-widget.component';
-import { BUILT_IN_FIELD_TYPE_RESOLVER, PICKER_TYPING_DELAY_MS } from './built-in-field-types';
+import { BUILT_IN_FIELD_TYPE_RESOLVER } from './built-in-field-types';
 
 describe('BUILT_IN_FIELD_TYPES', () => {
     it('should show a multi-line text field with the multi-line text widget', async () => {
@@ -80,19 +80,5 @@ describe('BUILT_IN_FIELD_TYPES', () => {
         const widget = await BUILT_IN_FIELD_TYPE_RESOLVER.definitionFor(FormFieldType.ReadonlyText)?.component?.();
 
         expect(widget).toBe(SignalDisplayTextWidgetComponent);
-    });
-
-    it('should hold back what is typed into a date and a datetime until the user pauses', () => {
-        const dateDelay = BUILT_IN_FIELD_TYPE_RESOLVER.definitionFor(FormFieldType.Date)?.typingDelayMs;
-        const dateTimeDelay = BUILT_IN_FIELD_TYPE_RESOLVER.definitionFor(FormFieldType.DateTime)?.typingDelayMs;
-
-        expect(dateDelay).toBe(PICKER_TYPING_DELAY_MS);
-        expect(dateTimeDelay).toBe(PICKER_TYPING_DELAY_MS);
-    });
-
-    it('should not hold back what is typed into a text field', () => {
-        const textDelay = BUILT_IN_FIELD_TYPE_RESOLVER.definitionFor(FormFieldType.Text)?.typingDelayMs;
-
-        expect(textDelay).toBeUndefined();
     });
 });

@@ -64,7 +64,6 @@ export interface FieldTypeDefinition<TValue extends FieldValue = FieldValue> {
     initialValue?: InitialValueReader<TValue>;
     submittedValue?: SubmittedValueWriter<TValue>;
     validators?: FieldValidator<TValue>[];
-    typingDelayMs?: number;
     displayValue?: DisplayValueFormatter<TValue>;
 }
 

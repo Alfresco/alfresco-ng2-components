@@ -27,6 +27,7 @@ import {
     signal,
     viewChild
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormValueControl } from '@angular/forms/signals';
 import { DateAdapter, MAT_DATE_FORMATS, MatDateFormats } from '@angular/material/core';
 import { MatDatepickerInput, MatDatepickerModule } from '@angular/material/datepicker';
@@ -34,12 +35,14 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatTimepickerModule } from '@angular/material/timepicker';
 import { TranslatePipe } from '@ngx-translate/core';
+import { debounce, merge, Subject, timer } from 'rxjs';
 import { ADF_DATE_FORMATS, AdfDateFnsAdapter } from '@alfresco/adf-core';
 import { DateFieldValue } from '../../definition/form-definition.interface';
 import { FieldErrorMessage } from '../widgets/field-error-message';
 import { SignalFieldErrorComponent } from '../widgets/field-error/field-error.component';
 import { SignalFieldErrorStateDirective } from './field-error-state.directive';
-import { combinedDateTime, pickerDate, typedPickerValue } from './picker-values';
+import { combinedDateTime, isSameDateValue, pickerDate, typedPickerValue } from './picker-values';
+import { TYPING_PAUSE_MS } from './typing-pause';
 
 const TIME_FORMAT = 'HH:mm';
 const DATE_TIME_PICKER_FORMATS: MatDateFormats = {
@@ -86,6 +89,8 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
     private readonly dateAdapter = inject(AdfDateFnsAdapter);
     private readonly dayInput = viewChild.required<MatDatepickerInput<Date>>(MatDatepickerInput);
     private readonly day = signal<Date | null>(null);
+    private readonly edited = new Subject<void>();
+    private readonly userLeftInput = new Subject<void>();
     private lastWrittenValue: DateFieldValue | undefined;
 
     protected readonly time = signal<Date | null>(null);
@@ -95,6 +100,12 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
     protected readonly locked = computed(() => this.disabled() || this.readonly());
 
     constructor() {
+        this.edited
+            .pipe(
+                debounce(() => merge(timer(TYPING_PAUSE_MS), this.userLeftInput)),
+                takeUntilDestroyed()
+            )
+            .subscribe(() => this.writeCombinedValue());
         afterRenderEffect({
             write: () => {
                 const value = this.value();
@@ -111,7 +122,7 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
 
     protected updateTypedDay(text: string): void {
         this.day.set(this.parseTypedDay(text));
-        this.writeCombinedValue();
+        this.edited.next();
     }
 
     protected updatePickedDay(pickedDay: Date | null, text: string): void {
@@ -121,10 +132,11 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
 
     protected updateTime(time: Date | null): void {
         this.time.set(time);
-        this.writeCombinedValue();
+        this.edited.next();
     }
 
     protected markTouched(): void {
+        this.userLeftInput.next();
         this.touched.set(true);
     }
 
@@ -134,6 +146,9 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
 
     private writeCombinedValue(): void {
         const value = combinedDateTime(this.day(), this.time());
+        if (isSameDateValue(value, this.value())) {
+            return;
+        }
         this.lastWrittenValue = value;
         this.value.set(value);
     }

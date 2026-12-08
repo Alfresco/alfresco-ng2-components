@@ -16,7 +16,7 @@
  */
 
 import { DateAdapter } from '@angular/material/core';
-import { combinedDateTime, pickerDate, typedPickerValue } from './picker-values';
+import { combinedDateTime, isSameDateValue, pickerDate, typedPickerValue } from './picker-values';
 
 describe('picker values', () => {
     const createAdapter = (parsed: Date | null, valid: boolean): jasmine.SpyObj<DateAdapter<Date>> => {
@@ -129,6 +129,38 @@ describe('picker values', () => {
             const combinedTime = combinedDateTime(new Date(2024, 2, 15), new Date(NaN))?.getTime();
 
             expect(combinedTime).toBeNaN();
+        });
+    });
+
+    describe('isSameDateValue', () => {
+        it('should treat two dates of the same moment as the same value', () => {
+            const same = isSameDateValue(new Date(2024, 2, 15, 10, 30), new Date(2024, 2, 15, 10, 30));
+
+            expect(same).toBeTrue();
+        });
+
+        it('should treat dates of different moments as different values', () => {
+            const same = isSameDateValue(new Date(2024, 2, 15, 10, 30), new Date(2024, 2, 15, 10, 31));
+
+            expect(same).toBeFalse();
+        });
+
+        it('should treat two invalid dates as the same value', () => {
+            const same = isSameDateValue(new Date(NaN), new Date(NaN));
+
+            expect(same).toBeTrue();
+        });
+
+        it('should treat an empty value and a date as different values', () => {
+            const same = isSameDateValue(null, new Date(2024, 2, 15));
+
+            expect(same).toBeFalse();
+        });
+
+        it('should treat two empty values as the same value', () => {
+            const same = isSameDateValue(null, null);
+
+            expect(same).toBeTrue();
         });
     });
 });
