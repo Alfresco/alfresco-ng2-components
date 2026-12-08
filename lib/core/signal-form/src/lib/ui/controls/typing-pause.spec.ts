@@ -18,7 +18,7 @@
 import { TYPING_PAUSE_MS } from './typing-pause';
 
 describe('TYPING_PAUSE_MS', () => {
-    it('should be one second', () => {
-        expect(TYPING_PAUSE_MS).toBe(1000);
+    it('should be 700 milliseconds', () => {
+        expect(TYPING_PAUSE_MS).toBe(700);
     });
 });

@@ -17,7 +17,6 @@
 
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { MatInput } from '@angular/material/input';
-import { MatTimepicker } from '@angular/material/timepicker';
 import { By } from '@angular/platform-browser';
 import { NoopTranslateModule } from '../../../../../src/lib/testing/noop-translate.module';
 import { DateFieldValue } from '../../definition/form-definition.interface';
@@ -271,29 +270,6 @@ describe('SignalDateTimeInputControlComponent', () => {
         expect(valueAfterPause).toEqual(new Date(2024, 2, 15, 10, 30));
     }));
 
-    it('should write the typed day at once when the user leaves the input', fakeAsync(() => {
-        const fixture = createControl(null);
-        fixture.detectChanges();
-
-        typeInto(dayInput(fixture), '15-03-2024');
-        dayInput(fixture).dispatchEvent(new Event('blur'));
-        const value = fixture.componentInstance.value();
-
-        expect(value).toEqual(new Date(2024, 2, 15));
-    }));
-
-    it('should write the typed time at once when the time panel closes', fakeAsync(() => {
-        const fixture = createControl(new Date(2024, 2, 15, 9, 0));
-        fixture.detectChanges();
-        fixture.detectChanges();
-
-        typeInto(timeInput(fixture), '10:30');
-        fixture.debugElement.query(By.directive(MatTimepicker)).injector.get(MatTimepicker).closed.emit();
-        const value = fixture.componentInstance.value();
-
-        expect(value).toEqual(new Date(2024, 2, 15, 10, 30));
-    }));
-
     it('should keep the value it has when the typed day and time are the same', fakeAsync(() => {
         const value = new Date(2024, 2, 15, 10, 30);
         const fixture = createControl(value);
@@ -301,7 +277,7 @@ describe('SignalDateTimeInputControlComponent', () => {
         fixture.detectChanges();
 
         typeInto(dayInput(fixture), '15-03-2024');
-        dayInput(fixture).dispatchEvent(new Event('blur'));
+        tick(TYPING_PAUSE_MS);
         const valueAfterTyping = fixture.componentInstance.value();
 
         expect(valueAfterTyping).toBe(value);

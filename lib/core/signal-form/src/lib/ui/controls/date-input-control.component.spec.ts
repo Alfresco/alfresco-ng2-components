@@ -211,24 +211,13 @@ describe('SignalDateInputControlComponent', () => {
         expect(valueAfterPause).toEqual(new Date(2024, 2, 15));
     }));
 
-    it('should write the typed date at once when the user leaves the input', fakeAsync(() => {
-        const fixture = createControl(null);
-        fixture.detectChanges();
-
-        typeInto(dateInput(fixture), '15-3-2024');
-        dateInput(fixture).dispatchEvent(new Event('blur'));
-        const value = fixture.componentInstance.value();
-
-        expect(value).toEqual(new Date(2024, 2, 15));
-    }));
-
     it('should keep the value it has when the typed date is the same', fakeAsync(() => {
         const value = new Date(2024, 2, 15);
         const fixture = createControl(value);
         fixture.detectChanges();
 
         typeInto(dateInput(fixture), '15-3-2024');
-        dateInput(fixture).dispatchEvent(new Event('blur'));
+        tick(TYPING_PAUSE_MS);
         const valueAfterTyping = fixture.componentInstance.value();
 
         expect(valueAfterTyping).toBe(value);

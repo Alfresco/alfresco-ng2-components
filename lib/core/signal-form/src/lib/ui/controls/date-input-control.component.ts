@@ -23,7 +23,7 @@ import { MatDatepickerInput, MatDatepickerModule } from '@angular/material/datep
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
-import { debounce, merge, Subject, timer } from 'rxjs';
+import { debounceTime, Subject } from 'rxjs';
 import { ADF_DATE_FORMATS, AdfDateFnsAdapter } from '@alfresco/adf-core';
 import { DateFieldValue } from '../../definition/form-definition.interface';
 import { FieldErrorMessage } from '../widgets/field-error-message';
@@ -63,18 +63,12 @@ export class SignalDateInputControlComponent implements FormValueControl<DateFie
     private readonly dateAdapter = inject(AdfDateFnsAdapter);
     private readonly dateInput = viewChild.required<MatDatepickerInput<Date>>(MatDatepickerInput);
     private readonly typedText = new Subject<string>();
-    private readonly userLeftInput = new Subject<void>();
     private lastWrittenValue: DateFieldValue | undefined;
 
     protected readonly locked = computed(() => this.disabled() || this.readonly());
 
     constructor() {
-        this.typedText
-            .pipe(
-                debounce(() => merge(timer(TYPING_PAUSE_MS), this.userLeftInput)),
-                takeUntilDestroyed()
-            )
-            .subscribe((text) => this.writeValue(this.parseTypedDate(text)));
+        this.typedText.pipe(debounceTime(TYPING_PAUSE_MS), takeUntilDestroyed()).subscribe((text) => this.writeValue(this.parseTypedDate(text)));
         afterRenderEffect({
             write: () => {
                 this.dateAdapter.displayFormat = this.displayFormat();
@@ -96,7 +90,6 @@ export class SignalDateInputControlComponent implements FormValueControl<DateFie
     }
 
     protected markTouched(): void {
-        this.userLeftInput.next();
         this.touched.set(true);
     }
 
@@ -105,10 +98,9 @@ export class SignalDateInputControlComponent implements FormValueControl<DateFie
     }
 
     private writeValue(value: DateFieldValue): void {
-        if (isSameDateValue(value, this.value())) {
-            return;
+        if (!isSameDateValue(value, this.value())) {
+            this.lastWrittenValue = value;
+            this.value.set(value);
         }
-        this.lastWrittenValue = value;
-        this.value.set(value);
     }
 }

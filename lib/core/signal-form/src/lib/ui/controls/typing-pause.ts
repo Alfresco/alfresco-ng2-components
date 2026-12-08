@@ -15,4 +15,4 @@
  * limitations under the License.
  */
 
-export const TYPING_PAUSE_MS = 1000;
+export const TYPING_PAUSE_MS = 700;
