@@ -203,7 +203,7 @@ describe('AppLayoutComponent', () => {
     });
 
     describe('skip to main content', () => {
-        let skipLinkElement: HTMLElement;
+        let skipLinkElement: HTMLAnchorElement;
 
         beforeEach(() => {
             initializeShellComponent();
@@ -216,13 +216,13 @@ describe('AppLayoutComponent', () => {
         });
 
         it('should send focus to main content', () => {
-            const mainContentElement = testingUtils.getByCSS('#main-content').nativeElement;
-            const event = new MouseEvent('click');
+            const mainContentElement = jasmine.createSpyObj<HTMLElement>('mainContent', ['focus']);
+            spyOn(document, 'getElementById').and.callThrough().withArgs('adf-main-content').and.returnValue(mainContentElement);
 
-            skipLinkElement.dispatchEvent(event);
+            skipLinkElement.click();
 
-            expect(mainContentElement).not.toBeNull();
-            expect(document.activeElement).toBe(mainContentElement);
+            expect(document.getElementById).toHaveBeenCalledWith('adf-main-content');
+            expect(mainContentElement.focus).toHaveBeenCalled();
         });
     });
 

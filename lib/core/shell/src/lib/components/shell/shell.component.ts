@@ -163,8 +163,8 @@ export class ShellLayoutComponent implements OnInit {
         return expand;
     }
 
-    skipToMainContent(event: Event): void {
+    skipToMainContent(event: MouseEvent): void {
         event.preventDefault();
-        document.getElementById('main-content')?.focus();
+        document.getElementById('adf-main-content')?.focus();
     }
 }
