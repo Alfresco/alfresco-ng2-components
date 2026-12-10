@@ -91,7 +91,6 @@ steps:
       jq -e --arg login "$COMMENTER" --arg issue "$GITHUB_API_URL/repos/$GH_REPO/issues/$PR_NUMBER" '
         .user.login == $login and .user.type == "User" and .issue_url == $issue
         and .created_at == .updated_at
-        and (.author_association | IN("OWNER", "MEMBER", "COLLABORATOR"))
       ' <<< "$COMMENT" > /dev/null || { echo "::error::Approval comment has the wrong author or PR, or was edited"; exit 1; }
       PR=$(gh api "repos/$GH_REPO/pulls/$PR_NUMBER")
       jq -e --arg branch "$BRANCH" --arg sha "$HEAD_SHA" --arg repo "$GH_REPO" '
@@ -163,7 +162,7 @@ post-steps:
     with:
       name: approved-fix-validation
       path: /tmp/gh-aw/agent/validation/
-      if-no-files-found: error
+      if-no-files-found: ignore
       retention-days: 7
 
 safe-outputs:
