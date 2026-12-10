@@ -104,7 +104,7 @@ export class ContentNodeSelectorPanelComponent implements OnInit {
         skipCount: 0
     });
 
-    readonly disableActionFolderList = ['-mysites-'];
+    readonly disableActionFolderList = ['-mysites-', '-favorites-'];
 
     private showSiteList = true;
     private showSearchField = true;
