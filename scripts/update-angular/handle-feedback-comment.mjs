@@ -19,7 +19,12 @@ import fs from 'node:fs';
 import process from 'node:process';
 import { main } from './lib/cli.mjs';
 
-const COMMAND_PATTERN = /^\/update-angular(?=\s|$)\s*(\S*)/i;
+const COMMAND_PATTERN = /^\/update-angular(?=\s|$)\s*(\S*)[^\S\n]*(.*)$/i;
+const BATCH_PATTERN = /^batch-\d{3}$/i;
+const ESCALATION_TARGET_PATTERN = /^E\d{2}(:[1-9]\d?)?$/i;
+const FILE_TARGET_PATTERN = /^(?!.*\.\.)[\w@.\-]+(\/[\w@.\-]+)*$/;
+const AUTO_TARGET = 'auto';
+const MAX_TARGETS = 10;
 const BRANCH_PATTERN = /^chore\/update-angular-\d+\.\d+\.\d+$/;
 const COMMANDS = ['approve', 'help'];
 const ROLES_WITH_WRITE_ACCESS = ['admin', 'maintain', 'write'];
@@ -27,14 +32,15 @@ const FEEDBACK_MARKER = '<!-- update-angular-feedback -->';
 const USAGE = [
     '| Command | What it does |',
     '| --- | --- |',
-    '| `/update-angular approve` | Approves the changes proposed for this pull request. |',
+    '| `/update-angular approve batch-NNN` | Approves the recommendation of one triage comment (`### 🩺 Triage batch-NNN`) and implements only that one. |',
+    '| `/update-angular approve batch-NNN E01 E02:2 auto path/to/file.ts` | Narrows the approval to the listed parts of that comment: an escalation (`E01` for its recommended option, `E02:2` for option 2), `auto` for its auto-fixable fixes, or the file of a section. |',
     '| `/update-angular help` | Shows this message. |'
 ].join('\n');
 
 /**
- * Reads the command of a comment: the word after `/update-angular` on its first non-empty line.
+ * Reads the command of a comment: the words after `/update-angular` on its first non-empty line.
  * @param body comment text
- * @returns the command in lower case, an empty text when only `/update-angular` was written, or undefined when the comment holds no command
+ * @returns the command in lower case, its argument (the batch) and the targets that narrow it, or undefined when the comment holds no command
  */
 function parseCommand(body) {
     const firstLine = body
@@ -43,16 +49,30 @@ function parseCommand(body) {
         .find(Boolean);
     const match = firstLine?.match(COMMAND_PATTERN);
 
-    return match ? match[1].toLowerCase() : undefined;
+    if (!match) {
+        return undefined;
+    }
+    const [argument = '', ...targets] = match[2].split(/[\s,]+/).filter(Boolean);
+
+    return { command: match[1].toLowerCase(), argument: argument.toLowerCase(), targets };
+}
+
+/**
+ * Tells whether a word names a part of a triage comment: an escalation with an optional option number, `auto`, or a repository file path.
+ * @param target word written after the batch id
+ * @returns true when accepted
+ */
+function isTarget(target) {
+    return ESCALATION_TARGET_PATTERN.test(target) || target.toLowerCase() === AUTO_TARGET || FILE_TARGET_PATTERN.test(target);
 }
 
 /**
  * Decides whether a command is accepted. The commenter is checked first, so that people without access learn nothing else.
  * @param situation the command, the role of the commenter and what the pull request is
- * @returns `accepted`, or `rejected` with the reason to show
+ * @returns `accepted` for an approval, `info` for a command that only needs a reply, or `rejected` with the reason to show
  */
 function decide(situation) {
-    const { command, role, state, headRef, headRepository, repository } = situation;
+    const { command, argument, targets, role, state, headRef, headRepository, repository } = situation;
     const rejected = (reason) => ({ verdict: 'rejected', reason });
 
     if (!ROLES_WITH_WRITE_ACCESS.includes(role)) {
@@ -71,7 +91,22 @@ function decide(situation) {
         return rejected(command ? `\`${command}\` is not a command.` : 'No command was given.');
     }
 
-    return { verdict: 'accepted' };
+    if (command === 'approve' && !BATCH_PATTERN.test(argument)) {
+        return rejected('Say which recommendation to approve with the id of its triage comment, for example `/update-angular approve batch-001`.');
+    }
+
+    if (command === 'approve') {
+        const invalid = targets.find((target) => !isTarget(target));
+        if (invalid !== undefined || targets.length > MAX_TARGETS) {
+            return rejected(
+                invalid === undefined
+                    ? `At most ${MAX_TARGETS} parts can be approved at once.`
+                    : `\`${invalid.slice(0, 80)}\` is not a part of a triage comment: use an escalation such as \`E01\` or \`E01:2\`, \`auto\`, or a repository file path.`
+            );
+        }
+    }
+
+    return { verdict: command === 'approve' ? 'accepted' : 'info' };
 }
 
 /**
@@ -81,7 +116,8 @@ function decide(situation) {
  * @returns markdown
  */
 function buildReply(decision, situation) {
-    const { command, commenter, headSha } = situation;
+    const { command, argument, targets, commenter, headSha, commentId } = situation;
+    const scope = targets.length ? `${targets.map((target) => `\`${target}\``).join(', ')} of \`${argument}\`` : `\`${argument}\``;
 
     if (decision.verdict === 'rejected') {
         return `${FEEDBACK_MARKER}\n### ⚠️ Command not accepted\n\n${decision.reason}\n\n${USAGE}\n`;
@@ -93,9 +129,9 @@ function buildReply(decision, situation) {
     return [
         FEEDBACK_MARKER,
         '### 👍 Approval received',
-        `@${commenter} approved the changes proposed for \`${headSha.slice(0, 10)}\`.`,
-        'Resolving them automatically is not available yet, so nothing was changed. This comment records the approval, and it only applies to this commit.',
-        `<!-- update-angular-approval sha=${headSha} by=${commenter} -->`,
+        `@${commenter} approved the recommendation of ${scope} for \`${headSha.slice(0, 10)}\`.`,
+        'Only what was approved is being implemented. A pull request against this branch will be opened if it produces changes. The approval only applies to this batch and this commit.',
+        `<!-- update-angular-approval sha=${headSha} batch=${argument} targets=${targets.join(',')} by=${commenter} comment=${commentId} -->`,
         ''
     ].join('\n\n');
 }
@@ -108,9 +144,13 @@ function buildReply(decision, situation) {
  */
 function handleFeedbackComment(replyFile) {
     const env = (name) => process.env[name] ?? '';
-    const command = parseCommand(env('COMMENT_BODY'));
+    const parsed = parseCommand(env('COMMENT_BODY'));
+    const command = parsed?.command;
     const situation = {
         command: command ?? '',
+        commentId: env('COMMENT_ID'),
+        argument: parsed?.argument ?? '',
+        targets: parsed?.targets ?? [],
         commenter: env('COMMENTER'),
         role: env('COMMENTER_ROLE'),
         state: env('PR_STATE'),
@@ -123,6 +163,9 @@ function handleFeedbackComment(replyFile) {
 
     if (decision.verdict !== 'ignored') {
         fs.writeFileSync(replyFile, buildReply(decision, situation));
+    }
+    if (decision.verdict === 'accepted' && process.env.GITHUB_OUTPUT) {
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, `batch=${situation.argument}\ntargets=${situation.targets.join(' ')}\n`);
     }
     process.stdout.write(decision.verdict);
 }
