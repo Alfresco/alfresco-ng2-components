@@ -162,7 +162,7 @@ post-steps:
     with:
       name: approved-fix-validation
       path: /tmp/gh-aw/agent/validation/
-      if-no-files-found: ignore
+      if-no-files-found: error
       retention-days: 7
 
 safe-outputs:
