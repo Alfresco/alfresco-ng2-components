@@ -14,7 +14,6 @@ jobs:
         github.event.issue.pull_request != null
         && github.event.comment.user.type != 'Bot'
         && startsWith(github.event.comment.body, '/update-angular')
-        && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
       }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
