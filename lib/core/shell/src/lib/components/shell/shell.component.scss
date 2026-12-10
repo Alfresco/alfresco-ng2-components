@@ -28,10 +28,10 @@
         left: 8px;
         z-index: 1001;
         padding: 16px;
-        color: var(--adf-skip-link-color, var(--mat-sys-on-surface));
-        outline: 2px solid var(--adf-skip-link-outline, var(--mat-sys-outline));
+        color: var(--mat-sys-on-surface);
+        outline: 2px solid var(--mat-sys-primary);
         border-radius: 8px;
-        background-color: var(--adf-skip-link-background, var(--mat-sys-surface-container));
+        background-color: var(--mat-sys-surface-container);
         opacity: 1;
         transform: translateY(-100px);
 
