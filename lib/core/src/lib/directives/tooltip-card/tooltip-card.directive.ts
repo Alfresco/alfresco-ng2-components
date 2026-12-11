@@ -35,11 +35,11 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
     @Input() image = '';
     @Input() width = '300';
     @Input() htmlContent = '';
-    @Input() originX: 'start' | 'center' | 'end' = 'start';
+    @Input() originX: 'start' | 'center' | 'end' = 'end';
     @Input() originY: 'top' | 'center' | 'bottom' = 'top';
     @Input() overlayX: 'start' | 'center' | 'end' = 'start';
     @Input() overlayY: 'top' | 'center' | 'bottom' = 'bottom';
-    @Input() offsetX = 0;
+    @Input() offsetX = 8;
     @Input() offsetY = -8;
 
     private overlayRef: OverlayRef;
