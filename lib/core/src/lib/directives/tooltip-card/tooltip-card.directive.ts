@@ -20,6 +20,9 @@ import { Overlay, OverlayPositionBuilder, OverlayRef } from '@angular/cdk/overla
 import { ComponentPortal } from '@angular/cdk/portal';
 import { TooltipCardComponent } from './tooltip-card.component';
 
+// Lets the pointer travel from the host to the card across the offset gap
+const HIDE_DELAY_MS = 100;
+
 @Directive({
     selector: '[adf-tooltip-card]'
 })
@@ -32,14 +35,15 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
     @Input() image = '';
     @Input() width = '300';
     @Input() htmlContent = '';
-    @Input() originX: 'start' | 'center' | 'end' = 'start';
+    @Input() originX: 'start' | 'center' | 'end' = 'end';
     @Input() originY: 'top' | 'center' | 'bottom' = 'top';
     @Input() overlayX: 'start' | 'center' | 'end' = 'start';
     @Input() overlayY: 'top' | 'center' | 'bottom' = 'bottom';
-    @Input() offsetX = 0;
+    @Input() offsetX = 8;
     @Input() offsetY = -8;
 
     private overlayRef: OverlayRef;
+    private hideTimeout: ReturnType<typeof setTimeout>;
 
     ngOnDestroy(): void {
         if (this.overlayRef) {
@@ -60,10 +64,17 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
         ]);
 
         this.overlayRef = this.overlay.create({ positionStrategy });
+        this.overlayRef?.overlayElement.addEventListener('mouseenter', () => clearTimeout(this.hideTimeout));
+        this.overlayRef?.overlayElement.addEventListener('mouseleave', () => this.scheduleHide());
     }
 
     @HostListener('mouseenter')
     show() {
+        clearTimeout(this.hideTimeout);
+        if (this.overlayRef?.hasAttached()) {
+            return;
+        }
+
         const tooltipRef: ComponentRef<TooltipCardComponent> = this.overlayRef?.attach(new ComponentPortal(TooltipCardComponent));
         tooltipRef.instance.text = this.text;
         tooltipRef.instance.image = this.image;
@@ -72,8 +83,14 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
     }
 
     @HostListener('mouseleave')
+    scheduleHide() {
+        clearTimeout(this.hideTimeout);
+        this.hideTimeout = setTimeout(() => this.hide(), HIDE_DELAY_MS);
+    }
+
     @HostListener('click')
     hide() {
+        clearTimeout(this.hideTimeout);
         this.overlayRef?.detach();
     }
 }
