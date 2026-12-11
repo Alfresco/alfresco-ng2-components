@@ -16,12 +16,13 @@
  */
 
 import { Component, ElementRef, ViewChild } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { TooltipCardDirective } from './tooltip-card.directive';
 import { Overlay, OverlayContainer, OverlayModule } from '@angular/cdk/overlay';
 import { By } from '@angular/platform-browser';
 
 const IMAGE_URL = 'alfresco-logo.svg';
+const HIDE_DELAY_MS = 100; // keep in sync with the delay in TooltipCardDirective
 
 @Component({
     template: `<span
@@ -86,7 +87,7 @@ describe('TooltipCardDirective', () => {
         expect(div.innerHTML).toEqual('this is the <b>html</b> raw code');
     });
 
-    it('should hide tooltip-card on mouse leave', () => {
+    it('should hide tooltip-card on mouse leave', fakeAsync(() => {
         fixture.detectChanges();
         const span = fixture.debugElement.query(By.css('span.test-component'));
         span.triggerEventHandler('mouseenter', {});
@@ -96,11 +97,66 @@ describe('TooltipCardDirective', () => {
         expect(tooltipCard).not.toBeNull();
 
         span.triggerEventHandler('mouseleave', {});
+
+        // one tick before the delay elapses the card must still be visible
+        tick(HIDE_DELAY_MS - 1);
+        fixture.detectChanges();
+        tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
+
+        expect(tooltipCard).not.toBeNull();
+
+        // one more tick to complete the hide delay, card should disappear
+        tick(1);
         fixture.detectChanges();
         tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
 
         expect(tooltipCard).toBeNull();
-    });
+    }));
+
+    it('should keep tooltip-card visible when the pointer moves from host to the card', fakeAsync(() => {
+        fixture.detectChanges();
+        const span = fixture.debugElement.query(By.css('span.test-component'));
+        span.triggerEventHandler('mouseenter', {});
+        fixture.detectChanges();
+        let tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
+
+        expect(tooltipCard).not.toBeNull();
+
+        // cursor leaves the host first, then enters the card
+        span.triggerEventHandler('mouseleave', {});
+        tooltipCard.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+        tick(HIDE_DELAY_MS);
+        fixture.detectChanges();
+        tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
+
+        // entering the card cancelled the hide scheduled by leaving the host, so the card should stay after the delay
+        expect(tooltipCard).not.toBeNull();
+
+        // leaving the card schedules the hide again, so the card disappears after the delay
+        tooltipCard.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
+        tick(HIDE_DELAY_MS);
+        fixture.detectChanges();
+        tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
+
+        expect(tooltipCard).toBeNull();
+    }));
+
+    it('should keep tooltip-card visible when the host is re-entered before the hide delay elapses', fakeAsync(() => {
+        fixture.detectChanges();
+        const span = fixture.debugElement.query(By.css('span.test-component'));
+        span.triggerEventHandler('mouseenter', {});
+        span.triggerEventHandler('mouseleave', {});
+
+        // re-entering must not try to attach the card a second time as it didn't disappear yet
+        expect(() => span.triggerEventHandler('mouseenter', {})).not.toThrow();
+
+        tick(HIDE_DELAY_MS);
+        fixture.detectChanges();
+        const tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
+
+        // re-entering also cancelled the pending hide, so the card is still visible
+        expect(tooltipCard).not.toBeNull();
+    }));
 
     it('should hide tooltip-card on destroy', () => {
         fixture.detectChanges();
