@@ -493,6 +493,15 @@ describe('TagsCreatorComponent', () => {
             expect(getPanel()).toBeTruthy();
         });
 
+        it('should wrap h1 tag around Existing Tags title', fakeAsync(() => {
+            component.mode = TagsCreatorMode.CREATE_AND_ASSIGN;
+
+            typeTag('some tag');
+
+            const existingTagsTitle = testingUtils.getByCSS('.adf-existing-tags-label');
+            expect(existingTagsTitle.nativeElement.tagName).toBe('H2');
+        }));
+
         it('should have correct label when mode is Create and Assign', fakeAsync(() => {
             component.mode = TagsCreatorMode.CREATE_AND_ASSIGN;
 
