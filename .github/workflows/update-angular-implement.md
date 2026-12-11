@@ -147,7 +147,7 @@ tools:
   edit:
   github:
     toolsets: [repos, pull_requests]
-  bash: ["pnpm nx:*", "pnpm exec tsc:*", "pnpm exec eslint:*", "pnpm exec prettier:*", "cat", "head", "tail", "grep", "jq", "ls", "find", "wc", "git log", "git show", "git diff", "git status"]
+  bash: ["pnpm nx:*", "pnpm exec tsc:*", "pnpm exec eslint:*", "pnpm exec prettier:*", "cat", "echo", "head", "tail", "grep", "jq", "ls", "find", "wc", "git log", "git show", "git diff", "git status"]
 
 network:
   allowed:
