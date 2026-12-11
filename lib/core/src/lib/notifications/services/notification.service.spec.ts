@@ -16,7 +16,7 @@
  */
 
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import { Component, inject as inject_1 } from '@angular/core';
+import { Component, inject as inject_1, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS, MatSnackBarConfig, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSnackBarHarness } from '@angular/material/snack-bar/testing';
@@ -28,6 +28,7 @@ import { UnitTestingUtils } from '../../testing/unit-testing-utils';
 
 @Component({
     template: '<div>Test div</div>',
+    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [NotificationService]
 })
 class ProvidesNotificationServiceComponent {
