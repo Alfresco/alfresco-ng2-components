@@ -125,6 +125,14 @@ steps:
     uses: ./.github/actions/setup
     with:
       full-setup: "false"
+  - name: Make pnpm available to the agent sandbox
+    # The sandbox only puts $RUNNER_TOOL_CACHE/**/bin on PATH; pnpm/action-setup installs pnpm under the home directory.
+    run: |
+      PNPM_VERSION=$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]")
+      npm install --global "pnpm@$PNPM_VERSION"
+      PNPM_BIN="$(npm prefix --global)/bin/pnpm"
+      case "$PNPM_BIN" in "$RUNNER_TOOL_CACHE"/*) ;; *) echo "::error::$PNPM_BIN is outside the tool cache"; exit 1 ;; esac
+      test -x "$PNPM_BIN"
   - name: Collect the approved triage recommendation
     env:
       GH_TOKEN: ${{ github.token }}
@@ -147,7 +155,7 @@ tools:
   edit:
   github:
     toolsets: [repos, pull_requests]
-  bash: ["pnpm nx:*", "pnpm exec tsc:*", "pnpm exec eslint:*", "pnpm exec prettier:*", "cat", "echo", "head", "tail", "grep", "jq", "ls", "find", "wc", "git log", "git show", "git diff", "git status"]
+  bash: ["node:*", "pnpm --version", "pnpm ls:*", "pnpm why:*", "pnpm nx:*", "pnpm exec tsc:*", "pnpm exec eslint:*", "pnpm exec prettier:*", "cat", "echo", "head", "tail", "grep", "jq", "ls", "find", "wc", "git log", "git show", "git diff", "git status"]
 
 network:
   allowed:
@@ -234,7 +242,7 @@ safe-outputs:
 
 ## Validation
 
-- Dependencies are installed. Before editing, identify the projects and checks relevant to the approved changes. Run the smallest useful build, lint or headless test checks on the approved commit as a baseline, using explicit project targets such as `pnpm nx run <project>:build --skip-nx-cache`. Save the exact commands and their output outside the repository. `/tmp/gh-aw/agent/validation/` already exists, and the bash tool runs a command only when every command in it is on the allowlist (`mkdir`, `exit`, `tee` and `rm` are not): capture a check with `pnpm nx run <project>:<target> --skip-nx-cache > /tmp/gh-aw/agent/validation/<name>.log 2>&1; echo "exit code: $?"`, and read the log afterwards with `tail` or `grep`. Do not use `--uncommitted` to select the baseline: there are no edits yet, so it would select no projects.
+- Dependencies are installed. Before editing, identify the projects and checks relevant to the approved changes. Run the smallest useful build, lint or headless test checks on the approved commit as a baseline, using explicit project targets such as `pnpm nx run <project>:build --skip-nx-cache`. Save the exact commands and their output outside the repository. `/tmp/gh-aw/agent/validation/` already exists, and the bash tool runs a command only when every command in it is on the allowlist (`mkdir`, `exit`, `tee` and `rm` are not): capture a check with `pnpm nx run <project>:<target> --skip-nx-cache > /tmp/gh-aw/agent/validation/<name>.log 2>&1; echo "exit code: $?"`, and read the log afterwards with `tail` or `grep`. To inspect installed packages (for example the exports of a plugin) use `node -e "..."`, `pnpm ls` or `pnpm why`; the glob tool does not see inside `node_modules`, and each command must be a single allowed command, not a chain. Do not use `--uncommitted` to select the baseline: there are no edits yet, so it would select no projects.
 - After editing, rerun the same commands with the same options and compare diagnostics, not just exit codes or error counts. A check can fail both times while still demonstrating that the targeted diagnostic was resolved. Conversely, an earlier failure can mask later diagnostics, so a newly visible diagnostic is not automatically a regression.
 - Report separately: evidence that the targeted failure was resolved (or why that could not be verified), pre-existing unrelated failures that remain, and regressions attributable to the edits.
 - Fix confirmed regressions caused by the edits only within the approved scope. If that is not possible, do not open a fix PR containing the known regression; report the blocker instead. Pre-existing unrelated failures do not block the fix PR.
