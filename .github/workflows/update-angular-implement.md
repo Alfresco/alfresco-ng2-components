@@ -133,7 +133,7 @@ steps:
       HEAD_SHA: ${{ inputs.head-sha }}
       BATCH: ${{ inputs.batch }}
     run: |
-      mkdir -p /tmp/gh-aw/agent
+      mkdir -p /tmp/gh-aw/agent/validation
       gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments" \
         | jq -s --arg sha "$HEAD_SHA" --arg batch "$BATCH" '
             [.[][]
@@ -234,7 +234,7 @@ safe-outputs:
 
 ## Validation
 
-- Dependencies are installed. Before editing, identify the projects and checks relevant to the approved changes. Run the smallest useful build, lint or headless test checks on the approved commit as a baseline, using explicit project targets such as `pnpm nx run <project>:build --skip-nx-cache`. Save the exact commands and their output outside the repository. Do not use `--uncommitted` to select the baseline: there are no edits yet, so it would select no projects.
+- Dependencies are installed. Before editing, identify the projects and checks relevant to the approved changes. Run the smallest useful build, lint or headless test checks on the approved commit as a baseline, using explicit project targets such as `pnpm nx run <project>:build --skip-nx-cache`. Save the exact commands and their output outside the repository. `/tmp/gh-aw/agent/validation/` already exists, and the bash tool runs a command only when every command in it is on the allowlist (`mkdir`, `exit`, `tee` and `rm` are not): capture a check with `pnpm nx run <project>:<target> --skip-nx-cache > /tmp/gh-aw/agent/validation/<name>.log 2>&1; echo "exit code: $?"`, and read the log afterwards with `tail` or `grep`. Do not use `--uncommitted` to select the baseline: there are no edits yet, so it would select no projects.
 - After editing, rerun the same commands with the same options and compare diagnostics, not just exit codes or error counts. A check can fail both times while still demonstrating that the targeted diagnostic was resolved. Conversely, an earlier failure can mask later diagnostics, so a newly visible diagnostic is not automatically a regression.
 - Report separately: evidence that the targeted failure was resolved (or why that could not be verified), pre-existing unrelated failures that remain, and regressions attributable to the edits.
 - Fix confirmed regressions caused by the edits only within the approved scope. If that is not possible, do not open a fix PR containing the known regression; report the blocker instead. Pre-existing unrelated failures do not block the fix PR.
