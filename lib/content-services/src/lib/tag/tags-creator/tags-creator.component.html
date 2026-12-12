@@ -42,9 +42,9 @@
     >
         {{ 'TAG.TAGS_CREATOR.CREATE_TAG' | translate : { tag: tagNameControl.value } }}
     </span>
-    <p *ngIf="!spinnerVisible && existingTags" class="adf-existing-tags-label">
+    <h2 *ngIf="!spinnerVisible && existingTags" class="adf-existing-tags-label">
         {{ (isOnlyCreateMode() ? 'TAG.TAGS_CREATOR.EXISTING_TAGS' : 'TAG.TAGS_CREATOR.EXISTING_TAGS_SELECTION') | translate }}
-    </p>
+    </h2>
     <div class="adf-tags-list">
         <output class="cdk-visually-hidden" role="status">
             @if (!spinnerVisible && existingTags) {
