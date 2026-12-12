@@ -544,7 +544,7 @@
     "LINK-WITH-EXPIRY-SETTINGS": "Nyt link er genereret med udløbsindstillinger",
     "EXPIRES": "Udløber den",
     "LINK-EXPIRY-DATE": "Udløbsdato for link",
-    "EXPIRATION-LABEL": "Udløbsdato",
+    "EXPIRATION-LABEL": "Udløbsdato. Angiv datoen i formatet MM/DD/YYYY",
     "EXPIRATION-PLACEHOLDER": "MM/DD/ÅÅÅÅ",
     "CLIPBOARD-MESSAGE": "Link kopieret til udklipsholderen",
     "CLOSE": "Luk",
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Valgt gruppe- eller brugerikon"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Der er ikke angivet et node-id!",
+    "MISSING-ID": "nodeId er ikke angivet!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Skift {{ name }}"
     }
@@ -693,7 +693,7 @@
   "BREADCRUMB": {
     "ARIA-LABEL": {
       "BREADCRUMB": "Brødkrumme",
-      "DROPDOWN": "Rullemenu"
+      "DROPDOWN": "Åbn brødkrummemenuen for {{folderName}}"
     },
     "HEADER": {
       "SELECTED": "Valgt ({{ count }})"

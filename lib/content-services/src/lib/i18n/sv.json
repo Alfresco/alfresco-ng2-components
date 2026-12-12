@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Vald grupp- eller användarikon"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Ingen nod-ID tillhandahållen!",
+    "MISSING-ID": "Inget nodeId har angetts!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Växla {{ name }}"
     }

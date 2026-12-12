@@ -151,7 +151,7 @@
       "NO_EXISTING_TAGS_ANNOUNCEMENT": "Ei olemassa olevia tunnisteita haulle {{ wordTyped }}",
       "ONE_EXISTING_TAG_AVAILABLE": "Yksi tunniste saatavilla kohteelle {{ wordTyped }}",
       "EXISTING_TAGS_AVAILABLE": "{{ tagsCount }} olemassa olevaa tunnistetta saatavilla kohteelle {{ wordTyped }}",
-      "TITLE": "Luo merkkejä",
+      "TITLE": "Luo tunnisteita",
       "CREATE_TAG": "Luo: {{tag}}",
       "TAG_SEARCH_PLACEHOLDER": "Hae tunnisteita",
       "ERRORS": {
@@ -159,14 +159,14 @@
         "ALREADY_ADDED_TAG": "Tunniste on jo lisätty",
         "EMPTY_TAG": "Tunnisteen nimi ei voi koostua vain välilyönneistä",
         "FETCH_TAGS": "Virhe tunnisteita noudettaessa",
-        "CREATE_TAGS": "Virhe merkkejä luodessa",
+        "CREATE_TAGS": "Virhe tunnisteita luodessa",
         "SPECIAL_CHARACTERS": "Tunnisteen nimi ei voi sisältää kiellettyjä merkkejä"
       },
       "TOOLTIPS": {
-        "DELETE_TAG": "Poista merkki"
+        "DELETE_TAG": "Poista tunniste"
       },
       "TAGS_LOADING": "Tunnisteita ladataan",
-      "CREATE_TAGS_SUCCESS": "Merkkien luonti onnistui"
+      "CREATE_TAGS_SUCCESS": "Tunnisteiden luonti onnistui"
     }
   },
   "CATEGORIES_MANAGEMENT": {
@@ -176,7 +176,7 @@
     "UNASSIGN_CATEGORY": "Poista luokan {{ removeCategoryName }} määräys",
     "DELETE_CATEGORY": "Poista luokka {{ removeCategoryName }}",
     "EXISTING_CATEGORIES": "Olemassa olevat luokat:",
-    "SELECT_EXISTING_CATEGORY": "Valitse olemassaoleva luokka:",
+    "SELECT_EXISTING_CATEGORY": "Valitse olemassa oleva luokka:",
     "NO_EXISTING_CATEGORIES": "Ei olemassa olevia luokkia",
     "NO_EXISTING_CATEGORIES_ANNOUNCEMENT": "Ei olemassa olevia luokkia haulle {{ wordTyped }}",
     "ONE_EXISTING_CATEGORY_AVAILABLE": "Yksi luokka saatavilla kohteelle {{ wordTyped }}",
@@ -246,7 +246,7 @@
     },
     "VERSION": {
       "MESSAGES": {
-        "NO_ACCEPTED_FILE_TYPES": "Ota huomioon, että sallittujen tiedostotyyppien asetus ei vaikuta uusien versioiden lataamiseen. Tiedostotyyppi on sama kuin alkuperäisellä tiedostolla.",
+        "NO_ACCEPTED_FILE_TYPES": "Huomaa, että asetuksella \"acceptedFilesType\" ei ole vaikutusta uusien versioiden lataamiseen. Tiedostotyyppi on sama kuin alkuperäisen tiedoston.",
         "INCOMPATIBLE_VERSION": "Voit ladata uudeksi versioksi vain samaa tiedostotyyppiä olevan tiedoston."
       }
     },
@@ -334,9 +334,9 @@
         "NO-DAYS": "Päiviä ei ole valittu",
         "INVALID-FORMAT": "Virheellinen muoto",
         "INVALID-DATE": "Päivämäärä on virheellinen. Päivämäärän täytyy olla muodossa '{{ requiredFormat }}'.",
-        "BEYOND-MAX-DATE": "Päivämäärä ei ole sallitulla alueella.",
+        "BEYOND-MAX-DATE": "Päivämäärä on suurimman sallitun päivämäärän jälkeen.",
         "INVALID-DATETIME": "Virheellinen päivä ja aika. Päivä ja aika tulee olla muodossa '{{ requiredFormat }}'",
-        "BEYOND-MAX-DATETIME": "Päivä ja aika eivät ole sallitulla alueella."
+        "BEYOND-MAX-DATETIME": "Päivä ja aika ovat suurimman sallitun päivän ja ajan jälkeen."
       },
       "ARIA-LABEL": {
         "SEARCH_FILTER": "Hakusuodatinluettelo",
@@ -415,16 +415,16 @@
     },
     "LOGICAL_SEARCH": {
       "MATCH_ALL": "KAIKKI",
-      "MATCH_ALL_LABEL": "Yhdistä KAIKKI nämä lauseet",
+      "MATCH_ALL_LABEL": "Vastaa KAIKKIA näitä sanoja",
       "MATCH_ALL_HINT": "Tulokset vastaavat kaikkia tähän syötettyjä sanoja",
       "MATCH_ANY": "MIKÄ TAHANSA",
-      "MATCH_ANY_LABEL": "Yhdistä MIKÄ TAHANSA näistä lauseista",
+      "MATCH_ANY_LABEL": "Vastaa MITÄ TAHANSA näistä sanoista",
       "MATCH_ANY_HINT": "Tulokset vastaavat mitä tahansa tähän syötetyistä sanoista",
       "MATCH_EXACT": "TARKKA",
       "MATCH_EXACT_LABEL": "Vastaa tätä TARKKAA LAUSETTA",
       "MATCH_EXACT_HINT": "Tulokset vastaavat koko tätä lausetta",
       "EXCLUDE": "POISSULJE",
-      "EXCLUDE_LABEL": "POISSULJE nämä lauseet",
+      "EXCLUDE_LABEL": "POISSULJE nämä sanat",
       "EXCLUDE_HINT": "Tulokset poissulkevat osumat, joissa on näitä sanoja"
     },
     "DATE_RANGE_ADVANCED": {
@@ -487,7 +487,7 @@
     }
   },
   "PERMISSION": {
-    "LACKOF": "Sinulla ei ole oikeutta {{permission}} tapahtumalle {{action}} tapahtumatyypissä {{type}}"
+    "LACKOF": "Sinulla ei ole {{permission}}-oikeutta toimintoon {{action}} kohteelle {{type}}"
   },
   "METADATA": {
     "BASIC": {
@@ -544,8 +544,8 @@
     "LINK-WITH-EXPIRY-SETTINGS": "Uusi vanhenemisasetuksella varustettu linkki on luotu",
     "EXPIRES": "Vanhentuu",
     "LINK-EXPIRY-DATE": "Linkin vanhenemispäivä",
-    "EXPIRATION-LABEL": "Voimassaolon päättymispäivä",
-    "EXPIRATION-PLACEHOLDER": "KK.PP.VVVV",
+    "EXPIRATION-LABEL": "Voimassaolon päättymispäivä. Anna päivämäärä muodossa KK/PP/VVVV",
+    "EXPIRATION-PLACEHOLDER": "KK/PP/VVVV",
     "CLIPBOARD-MESSAGE": "Linkki kopioitu leikepöydälle",
     "CLOSE": "Sulje",
     "COPY_BUTTON_LABEL": "Kopioi linkki",
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Valitun ryhmän tai käyttäjän kuvake"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Solmutunnusta ei ole annettu!",
+    "MISSING-ID": "nodeId-arvoa ei annettu!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Vaihda: {{ name }}"
     }
@@ -679,7 +679,7 @@
       "ID_TOO_LONG": "URL-osoitteessa voi olla enintään 72 merkkiä",
       "DESCRIPTION_TOO_LONG": "Kuvauksessa voi olla enintään 512 merkkiä",
       "TITLE_TOO_LONG": "Otsikossa voi olla enintään 256 merkkiä",
-      "TITLE_TOO_SHORT": "Nimessä pitää olla vähintään kaksi merkkiä",
+      "TITLE_TOO_SHORT": "Otsikossa pitää olla vähintään kaksi merkkiä",
       "ILLEGAL_CHARACTERS": "Käytä vain kirjaimia ja numeroita",
       "ONLY_SPACES": "Kirjaston nimi ei voi sisältää pelkkiä välilyöntejä",
       "LIBRARY_UPDATE_ERROR": "Kirjaston ominaisuuksien päivittämisessä tapahtui virhe",
@@ -693,7 +693,7 @@
   "BREADCRUMB": {
     "ARIA-LABEL": {
       "BREADCRUMB": "Siirtymispolku",
-      "DROPDOWN": "Pudotusvalikko"
+      "DROPDOWN": "Avaa siirtymispolun valikko kohteelle {{folderName}}"
     },
     "HEADER": {
       "SELECTED": "Valittu ({{ count }})"
@@ -721,12 +721,12 @@
     }
   },
   "ADF-ASPECT-LIST": {
-    "PROPERTY_NAME": "Ominaisuustyyppi",
+    "PROPERTY_NAME": "Ominaisuuden nimi",
     "DESCRIPTION": "Kuvaus",
     "DATA_TYPE": "Tietotyyppi",
     "DIALOG": {
       "TITLE": "Muokkaa ominaisuuksia",
-      "DESCRIPTION": "Hallitse valittuihin tiedostoihin liittyviä ominaisuuksia.Valitse alla olevista ominaisuusjoukoista paljastaaksesi ja soveltaaksesi ylimääräisiä metatietoja ja toimivuuksia.",
+      "DESCRIPTION": "Hallitse valittuihin tiedostoihin liittyviä ominaisuuksia. Valitse alla olevista ominaisuusjoukoista paljastaaksesi ja soveltaaksesi ylimääräisiä metatietoja ja toimivuuksia.",
       "RESET": "Nollaa",
       "CLEAR": "Tyhjennä",
       "CANCEL": "Peruuta",

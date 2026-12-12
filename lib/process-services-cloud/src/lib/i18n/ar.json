@@ -14,7 +14,7 @@
       "COMPLETED_BY": "إكمال بواسطة",
       "ID": "المعرف",
       "INITIATOR": "بادئ",
-      "STARTED_BY": "بدأ حسب",
+      "STARTED_BY": "بدأ بواسطة",
       "APP_NAME": "اسم التطبيق",
       "BUSINESS_KEY": "مفتاح أعمال",
       "DESCRIPTION": "الوصف",
@@ -24,7 +24,7 @@
       "PARENT_TASK_ID": "معرف المهمة الأصلية",
       "PROCESS_DEF_ID": "معرف تعريف العملية",
       "PROCESS_DEF_KEY": "مفتاح تعريف العملية",
-      "APP_VERSION": "نسخة التطبيق"
+      "APP_VERSION": "إصدار التطبيق"
     },
     "ADF_CLOUD_START_PROCESS": {
       "BUTTON": "بدء العملية",
@@ -40,7 +40,7 @@
           "START": "بدء العملية",
           "CANCEL": "إلغاء"
         },
-        "SELECT_PROCESS_DROPDOWN": "زر القائمة المنسدلة لتحديد عميلة"
+        "SELECT_PROCESS_DROPDOWN": "زر القائمة المنسدلة لتحديد عملية"
       },
       "ERROR": {
         "LOAD_PROCESS_DEFS": "تعذر تحميل تعريفات العملية، تأكد أن لديك حق الوصول.",
@@ -52,7 +52,7 @@
         "SPACE_VALIDATOR": "لا يمكن البدء أو الانتهاء بمسافة."
       }
     },
-    "LOADING": "تحميل"
+    "LOADING": "جارٍ التحميل…"
   },
   "ADF_CLOUD_TASK_LIST": {
     "START_TASK": {
@@ -100,7 +100,7 @@
         "NONE": "لم يتم العثور على قوائم مهام"
       }
     },
-    "LOADING": "تحميل"
+    "LOADING": "جارٍ التحميل…"
   },
   "ADF_CLOUD_SERVICE_TASK_LIST": {
     "PROPERTIES": {
@@ -174,28 +174,28 @@
       "DELETE": "حذف عامل التصفية"
     },
     "LABEL": {
-      "APP_NAME": "اسم التطبيق",
+      "APP_NAME": "ApplicationName",
       "TASK_ID": "معرف المهمة",
-      "PROCESS_DEF_NAME": "اسم تعريف العملية",
-      "PROCESS_DEF_ID": "رقم تعريف العملية",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
       "STATUS": "الحالة",
       "ASSIGNMENT": "معين له",
       "DIRECTION": "اتجاه",
-      "PROCESS_INSTANCE_ID": "رقم مثيل العملية",
-      "TASK_NAME": "اسم المهمة",
-      "PARENT_TASK_ID": "رقم المهمة الأصلية",
+      "PROCESS_INSTANCE_ID": "ProcessInstanceId",
+      "TASK_NAME": "TaskName",
+      "PARENT_TASK_ID": "ParentTaskId",
       "PRIORITY": "أولوية",
       "STAND_ALONE": "مستقل",
-      "LAST_MODIFIED_FROM": "آخر تعديل من",
-      "LAST_MODIFIED_TO": "آخر تعديل إلى",
+      "LAST_MODIFIED_FROM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "OWNER": "مالك",
-      "DUE_DATE": "تاريخ الاستحقاق",
+      "DUE_DATE": "DueDate",
       "SORT": "فرز",
-      "START_DATE": "تاريخ البدء",
+      "START_DATE": "StartDate",
       "COMPLETED_BY": "إكمال بواسطة",
-      "COMPLETED_DATE": "تاريخ الإكمال",
-      "CREATED_DATE": "تاريخ الإنشاء",
-      "CANDIDATE_GROUPS": "مجموعات المرشحين"
+      "COMPLETED_DATE": "CompletedDate",
+      "CREATED_DATE": "CreatedDate",
+      "CANDIDATE_GROUPS": "CandidateGroups"
     },
     "DIALOG": {
       "TITLE": "حفظ عامل التصفية باسم",
@@ -205,44 +205,44 @@
   },
   "ADF_CLOUD_EDIT_SERVICE_TASK_FILTER": {
     "LABEL": {
-      "APP_NAME": "اسم التطبيق",
-      "SERVICE_TASK_ID": "معرف مهمة الخدمة",
-      "SERVICE_NAME": "اسم الخدمة",
-      "ELEMENT_ID": "معرف العنصر",
-      "PROCESS_DEF_NAME": "اسم تعريف العملية",
-      "PROCESS_DEF_ID": "رقم تعريف العملية",
-      "PROCESS_INSTANCE_ID": "رقم مثيل العملية",
+      "APP_NAME": "ApplicationName",
+      "SERVICE_TASK_ID": "ServiceTaskId",
+      "SERVICE_NAME": "ServiceName",
+      "ELEMENT_ID": "ElementId",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
+      "PROCESS_INSTANCE_ID": "ProcessInstanceId",
       "STATUS": "الحالة",
       "DIRECTION": "اتجاه",
-      "ACTIVITY_NAME": "اسم النشاط",
-      "ACTIVITY_TYPE": "نوع النشاط",
+      "ACTIVITY_NAME": "ActivityName",
+      "ACTIVITY_TYPE": "ActivityType",
       "SORT": "فرز",
-      "STARTED_DATE": "تاريخ البدء",
-      "COMPLETED_DATE": "تاريخ الإكمال"
+      "STARTED_DATE": "StartedDate",
+      "COMPLETED_DATE": "CompletedDate"
     }
   },
   "ADF_CLOUD_EDIT_PROCESS_FILTER": {
     "TITLE": "تخصيص عامل التصفية",
     "FILTER_NAME": "اسم عامل التصفية",
     "LABEL": {
-      "APP_NAME": "اسم التطبيق",
-      "PROCESS_INS_ID": "رقم مثيل العملية",
+      "APP_NAME": "ApplicationName",
+      "PROCESS_INS_ID": "ProcessInstanceId",
       "STATUS": "الحالة",
       "INITIATOR": "بادئ",
       "ASSIGNMENT": "معين له",
       "SORT": "فرز",
       "DIRECTION": "اتجاه",
-      "PROCESS_DEF_ID": "رقم تعريف العملية",
-      "PROCESS_DEF_NAME": "اسم تعريف العملية",
-      "PROCESS_DEF_KEY": "مفتاح تعريف العملية",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_KEY": "ProcessDefinitionKey",
       "LAST_MODIFIED": "آخر تعديل",
-      "LAST_MODIFIED_DATE_FORM": "آخر تعديل من",
-      "LAST_MODIFIED_TO": "آخر تعديل إلى",
+      "LAST_MODIFIED_DATE_FORM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "PROCESS_NAME": "اسم العملية",
-      "APP_VERSION": "إصدار التطبيق",
+      "APP_VERSION": "AppVersion",
       "STARTED_DATE": "تاريخ البدء",
-      "SUSPENDED_DATE": "تاريخ معلق",
-      "STARTED_BY": "بدأ حسب",
+      "SUSPENDED_DATE": "تاريخ التعليق",
+      "STARTED_BY": "بدأ بواسطة",
       "COMPLETED_DATE": "تاريخ الإكمال",
       "MAIN_PROCESS_ID": "معرف العملية الرئيسية",
       "DATE_RANGE": {
@@ -289,7 +289,7 @@
   },
   "ADF_CLOUD_USERS": {
     "ERROR": {
-      "NOT_FOUND": "لم يتم العثور على مسخدم بالاسم {{userName}}"
+      "NOT_FOUND": "لم يتم العثور على مستخدم بالاسم {{userName}}"
     }
   },
   "ADF_CLOUD_PEOPLE_GROUPS": {
@@ -368,8 +368,8 @@
       }
     },
     "ERROR": {
-      "INVALID_DESTINATION_FOLDER_PATH": "مسار مجلد وجهة غير صحيح",
-      "DESTINATION_FOLDER_PATH_ERROR": "مسار الوجهة غير صحيح أو غير موجود ، العودة إلى الموقع -خاص بي-"
+      "INVALID_DESTINATION_FOLDER_PATH": "مسار مجلد وجهة غير صالح",
+      "DESTINATION_FOLDER_PATH_ERROR": "مسار الوجهة غير صحيح أو غير موجود، العودة إلى الموقع -my-"
     }
   },
   "ADF_CLOUD_FORM_COMPONENT": {

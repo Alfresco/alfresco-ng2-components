@@ -171,7 +171,7 @@
         "PREVIOUS_PAGE": "上一页按钮",
         "NEXT_PAGE": "下一页按钮"
       },
-      "ITEMS_RANGE": "显示 {{range}}/{{total}}",
+      "ITEMS_RANGE": "显示第 {{ range }} 项，共 {{ total }} 项",
       "ITEMS_PER_PAGE": "每页的项目",
       "CURRENT_PAGE": "第 {{ number }}页",
       "TOTAL_PAGES": "/共 {{ total }} 页"
@@ -326,7 +326,7 @@
         "SELECT_TEMPLATE": "单击以选择模板"
       },
       "ACCESSIBILITY": {
-        "EDIT": "编辑按钮",
+        "EDIT": "编辑 {{ sectionName }}",
         "DATEPICKER": "使用箭头键在日期之间进行浏览。上下移动至同一天的下一周或上一周。左右移动到第二天或前一天。按 Enter（回车） 或 Return（返回） 键选择一个日期。",
         "COPY_TO_CLIPBOARD_MESSAGE": "值已复制到剪贴板",
         "EDIT_ASPECTS": "编辑纵横比",
@@ -523,7 +523,7 @@
       "PAGE_SELECTOR_LABEL": "页面选择器"
     },
     "LOADING": "正在加载",
-    "UNKNOWN_FORMAT": "无法加载预览。未知格式。",
+    "UNKNOWN_FORMAT": "无法加载预览。文件类型不受支持或加载出错。请尝试刷新页面。",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "第 {{ pageNum }} 页"

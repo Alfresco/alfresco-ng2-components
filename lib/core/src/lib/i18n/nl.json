@@ -326,7 +326,7 @@
         "SELECT_TEMPLATE": "Klik om de sjabloon te selecteren"
       },
       "ACCESSIBILITY": {
-        "EDIT": "Knop Bewerken",
+        "EDIT": "{{ sectionName }} bewerken",
         "DATEPICKER": "Gebruik de pijltoetsen om te navigeren tussen datums. Met pijl-omhoog en pijl-omlaag gaat u naar dezelfde dag in de  volgende of vorige week. Met pijl-links en pijl-rechts gaat u naar de volgende of vorige dag. Druk op Enter of Return om een datum te selecteren.",
         "COPY_TO_CLIPBOARD_MESSAGE": "Waarde gekopieerd naar klembord",
         "EDIT_ASPECTS": "Aspect bewerken",

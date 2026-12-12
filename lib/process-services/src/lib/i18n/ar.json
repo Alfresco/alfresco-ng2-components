@@ -29,7 +29,7 @@
       "THUMBNAIL": "صورة مصغرة",
       "DURATION": "المدة",
       "PARENT_TASK_ID": "معرف المهمة الأصلية",
-      "NAME": "الاسم",
+      "NAME": "اسم المهمة",
       "ASSIGNEE": "معين له",
       "ASSIGNEE_DEFAULT": "لا يوجد معين له",
       "PRIORITY": "أولوية",
@@ -63,7 +63,7 @@
         "ASSIGNEE": "معين له",
         "DUE": "مستحق",
         "FORM": "نموذج",
-        "PEOPLE": "الأشخاص هذه المهمة مشتركة مع",
+        "PEOPLE": "الأشخاص الذين تتم مشاركة هذه المهمة معهم",
         "COMMENTS": "تعليقات",
         "CHECKLIST": "قائمة الاختيار",
         "INVOLVED_PEOPLE": "الأشخاص المشتركون",
@@ -115,7 +115,7 @@
       "DEFAULT": {
         "MY_TASKS": "مهامي",
         "OVERDUE_TASKS": "المهام المتأخرة",
-        "UNASSIGNED_TASKS": "المهام غير المخصصة",
+        "UNASSIGNED_TASKS": "المهام غير المعينة",
         "COMPLETED_TASKS": "مهام مكتملة"
       }
     },
@@ -222,7 +222,7 @@
     },
     "DETAILS": {
       "LABELS": {
-        "STARTED_BY": "بدأ حسب",
+        "STARTED_BY": "بدأ بواسطة",
         "STARTED": "بدأ",
         "ENDED": "انتهى",
         "COMMENTS": "تعليقات",
