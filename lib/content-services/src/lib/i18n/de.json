@@ -222,14 +222,14 @@
       }
     },
     "ARIA-LABEL": {
-      "VERSION": "Dateiversion",
+      "VERSION": "Dateiversion {{ version }}",
       "DIALOG": "Upload-Liste",
       "DIALOG_MAXIMIZE": "Upload-Dialog maximieren",
       "DIALOG_MINIMIZE": "Upload-Dialog minimieren",
       "DIALOG_CLOSE": "Upload-Dialog schließen",
       "STOP_ALL": "Uploads anhalten",
       "UPLOAD_SUCCESSFUL": "Datei {{ file }} erfolgreich hochgeladen",
-      "STOP_FILE": "Datei {{ Datei }} anhalten",
+      "STOP_FILE": "Datei {{ file }} stoppen",
       "STOP_FILE_UPLOAD": "Datei-Upload {{ file }} anhalten",
       "UPLOAD_FILE_ERROR": "Upload-Fehler {{ error }}",
       "CONFIRMATION": {
@@ -544,7 +544,7 @@
     "LINK-WITH-EXPIRY-SETTINGS": "Es wurde ein neuer Link mit Ablaufeinstellungen erstellt",
     "EXPIRES": "Läuft ab am",
     "LINK-EXPIRY-DATE": "Ablaufdatum des Links",
-    "EXPIRATION-LABEL": "Ablaufdatum. Datum im MM/DD/JJJ Format eingeben",
+    "EXPIRATION-LABEL": "Ablaufdatum. Datum im MM/DD/JJJJ Format eingeben",
     "EXPIRATION-PLACEHOLDER": "TT.MM.JJJJ",
     "CLIPBOARD-MESSAGE": "Link in die Zwischenablage kopiert",
     "CLOSE": "Schließen",
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Ausgewähltes Gruppen- oder Benutzersymbol"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Keine Node-ID angegeben!",
+    "MISSING-ID": "Es wurde keine nodeId angegeben!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "{{ name }} umschalten"
     }
@@ -640,7 +640,7 @@
     },
     "ARIA": {
       "SELECTED": "{{ name }} ausgewählt",
-      "DESELECTED": "{{name}} Auswahl aufgehoben"
+      "DESELECTED": "{{ name }} abgewählt"
     }
   },
   "LIBRARY": {

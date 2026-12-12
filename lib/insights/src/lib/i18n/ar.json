@@ -2,7 +2,7 @@
   "ANALYTICS": {
     "TITLE": "التحليلات",
     "MESSAGES": {
-      "UNKNOWN-WIDGET-TYPE": "نوع الودجة غير معروف",
+      "UNKNOWN-WIDGET-TYPE": "نوع عنصر الواجهة غير معروف",
       "FILL-PARAMETER": "اختر من خيارات التقرير",
       "NO-DATA-FOUND": "لم يتم العثور على بيانات",
       "ZERO-DATA-FOUND": "هناك فقط قيم صفرية",

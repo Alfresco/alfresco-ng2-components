@@ -71,7 +71,7 @@
     },
     "MENU_ACTIONS": {
       "VIEW": "Zobrazit",
-      "REMOVE": "Odstranit",
+      "REMOVE": "Odebrat",
       "DOWNLOAD": "Stáhnout"
     },
     "LOADER_LABEL": "Loader seznamu dokumentů",
@@ -218,7 +218,7 @@
       },
       "MESSAGE": {
         "TITLE": "Zrušit odeslání",
-        "TEXT": "Zastavit a zrušit odesílání a odebrat již odeslané soubory."
+        "TEXT": "Zastavit a zrušit všechna probíhající a čekající odesílání."
       }
     },
     "ARIA-LABEL": {
@@ -257,7 +257,7 @@
       "UPLOAD_ERRORS": "Některé položky ({{ total }}) se nepodařilo odeslat",
       "PROGRESS": "Probíhá odesílání...",
       "FOLDER_ALREADY_EXIST": "Složka „{0}“ již existuje",
-      "FOLDER_NOT_SUPPORTED": "Váš prohlížeč nepodporuje odeslání souboru. Zkuste použít jiný prohlížeč.",
+      "FOLDER_NOT_SUPPORTED": "Váš prohlížeč nepodporuje odeslání složky. Zkuste použít jiný prohlížeč.",
       "REMOVE_FILE_ERROR": "Soubor „{{ fileName }}“ se nepodařilo odebrat. Zkuste to znovu nebo se obraťte na oddělení IT.",
       "REMOVE_FILES_ERROR": "Některé soubory ({{ total }}) se nepodařilo odebrat. Zkuste to znovu nebo se obraťte na oddělení IT.",
       "EXCEED_MAX_FILE_SIZE": "Velikost souboru „{{ fileName }}“ překračuje povolený limit"
@@ -312,7 +312,7 @@
       "BUTTONS": {
         "CLOSE": "Zavřít",
         "CLEAR": "Vymazat",
-        "REMOVE": "Odstranit",
+        "REMOVE": "Odebrat",
         "APPLY": "Použít",
         "CLEAR-ALL": {
           "LABEL": "Vymazat vše",
@@ -334,7 +334,7 @@
         "NO-DAYS": "Nejsou určeny žádné dny.",
         "INVALID-FORMAT": "Neplatný formát",
         "INVALID-DATE": "Neplatné datum. Datum musí být ve formátu '{{ requiredFormat }}'.",
-        "BEYOND-MAX-DATE": "Datum nesplňuje limit pro nejvzdálenější datum.",
+        "BEYOND-MAX-DATE": "Datum překračuje maximální datum.",
         "INVALID-DATETIME": "Neplatné datum a čas. Datum a čas musí být ve formátu '{{ requiredFormat }}'.",
         "BEYOND-MAX-DATETIME": "Datum a čas překračuje maximální datum a čas."
       },
@@ -544,7 +544,7 @@
     "LINK-WITH-EXPIRY-SETTINGS": "Byl vygenerován nový odkaz s nastavením vypršení platnosti",
     "EXPIRES": "Platnost vyprší k",
     "LINK-EXPIRY-DATE": "Datum vypršení platnosti odkazu",
-    "EXPIRATION-LABEL": "Datum vypršení platnosti",
+    "EXPIRATION-LABEL": "Datum vypršení platnosti. Zadejte datum ve formátu MM/DD/YYYY",
     "EXPIRATION-PLACEHOLDER": "MM/DD/RRRR",
     "CLIPBOARD-MESSAGE": "Odkaz zkopírován do schránky",
     "CLOSE": "Zavřít",
@@ -553,7 +553,7 @@
       "DIALOG-TITLE": "Odebrat tento sdílený odkaz",
       "MESSAGE": "Tento odkaz se odstraní a při dalším sdílení tohoto souboru se vytvoří odkaz nový",
       "CANCEL": "Zrušit",
-      "REMOVE": "Odstranit"
+      "REMOVE": "Odebrat"
     },
     "UNSHARE_ERROR": "Chyba při rušení sdílení tohoto souboru",
     "UNSHARE_PERMISSION_ERROR": "Nemáte potřebná oprávnění pro zrušení sdílení tohoto souboru",
@@ -579,7 +579,7 @@
       "BASE_DIALOG_SCREEN_READER_TITLE": "Přidat oprávnění uživatele nebo skupiny",
       "EVERYONE": "Každý",
       "USER-GROUP-LIST": "Seznam uživatelů nebo skupin",
-      "REMOVE_USER_GROUP": "Odstranit"
+      "REMOVE_USER_GROUP": "Odebrat"
     },
     "COLUMN": {
       "NAME": "Uživatelé a skupiny ({{ count }})",
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Ikona vybrané skupiny nebo uživatele"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Nebylo zadáno ID uzlu!",
+    "MISSING-ID": "Nebylo zadáno nodeId!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Přepnout {{ name }}"
     }
@@ -693,7 +693,7 @@
   "BREADCRUMB": {
     "ARIA-LABEL": {
       "BREADCRUMB": "Popis cesty",
-      "DROPDOWN": "Rozevírací seznam"
+      "DROPDOWN": "Otevřít nabídku drobečkové navigace pro {{folderName}}"
     },
     "HEADER": {
       "SELECTED": "Vybrané ({{ count }})"

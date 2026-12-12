@@ -19,7 +19,7 @@
     },
     "LIST": {
       "MESSAGES": {
-        "TITLE": "Nessuna attività trovata",
+        "TITLE": "Nessun compito trovato",
         "SUBTITLE": "Crea un nuovo compito da trovare facilmente più tardi",
         "NONE": "Nessun elenco compiti trovato"
       }
@@ -29,7 +29,7 @@
       "THUMBNAIL": "Miniatura",
       "DURATION": "Durata",
       "PARENT_TASK_ID": "ID compito principale",
-      "NAME": "Nome",
+      "NAME": "Nome compito",
       "ASSIGNEE": "Assegnatario",
       "ASSIGNEE_DEFAULT": "Nessun assegnatario",
       "PRIORITY": "Priorità",
@@ -336,7 +336,7 @@
   },
   "ATTACH-FILE": {
     "DIALOG": {
-      "LOGIN": "Accedi in \"{{ ecmHost }}\""
+      "LOGIN": "Accedi a \"{{ ecmHost }}\""
     },
     "ACTIONS": {
       "LOGIN": "Login",

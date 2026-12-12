@@ -174,7 +174,7 @@
       "DELETE": "Poista suodatin"
     },
     "LABEL": {
-      "APP_NAME": "Sovelluksen nimi",
+      "APP_NAME": "ApplicationName",
       "TASK_ID": "Tehtävätunnus",
       "PROCESS_DEF_NAME": "ProcessDefinitionName",
       "PROCESS_DEF_ID": "ProcessDefinitionId",
@@ -182,14 +182,14 @@
       "ASSIGNMENT": "Vastuuhenkilö",
       "DIRECTION": "Suunta",
       "PROCESS_INSTANCE_ID": "ProcessInstanceId",
-      "TASK_NAME": "Tehtävän nimi",
-      "PARENT_TASK_ID": "Ylätason tehtävän tunnus",
+      "TASK_NAME": "TaskName",
+      "PARENT_TASK_ID": "ParentTaskId",
       "PRIORITY": "Prioriteetti",
       "STAND_ALONE": "Erillinen",
-      "LAST_MODIFIED_FROM": "Muokattu viimeksi kohteesta",
-      "LAST_MODIFIED_TO": "Muokattu viimeksi kohteeseen",
+      "LAST_MODIFIED_FROM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "OWNER": "Omistaja",
-      "DUE_DATE": "Määräpäivä",
+      "DUE_DATE": "DueDate",
       "SORT": "Lajittele",
       "START_DATE": "StartDate",
       "COMPLETED_BY": "Suorittaja",
@@ -205,17 +205,17 @@
   },
   "ADF_CLOUD_EDIT_SERVICE_TASK_FILTER": {
     "LABEL": {
-      "APP_NAME": "Sovelluksen nimi",
+      "APP_NAME": "ApplicationName",
       "SERVICE_TASK_ID": "ServiceTaskId",
-      "SERVICE_NAME": "Palvelun nimi",
-      "ELEMENT_ID": "Elementin tunnus",
+      "SERVICE_NAME": "ServiceName",
+      "ELEMENT_ID": "ElementId",
       "PROCESS_DEF_NAME": "ProcessDefinitionName",
       "PROCESS_DEF_ID": "ProcessDefinitionId",
       "PROCESS_INSTANCE_ID": "ProcessInstanceId",
       "STATUS": "Tila",
       "DIRECTION": "Suunta",
-      "ACTIVITY_NAME": "Toiminnon nimi",
-      "ACTIVITY_TYPE": "Toiminnon tyyppi",
+      "ACTIVITY_NAME": "ActivityName",
+      "ACTIVITY_TYPE": "ActivityType",
       "SORT": "Lajittele",
       "STARTED_DATE": "StartedDate",
       "COMPLETED_DATE": "CompletedDate"
@@ -225,7 +225,7 @@
     "TITLE": "Muokkaa suodatinta",
     "FILTER_NAME": "Suodattimen nimi",
     "LABEL": {
-      "APP_NAME": "Sovelluksen nimi",
+      "APP_NAME": "ApplicationName",
       "PROCESS_INS_ID": "ProcessInstanceId",
       "STATUS": "Tila",
       "INITIATOR": "Käynnistäjä",
@@ -236,8 +236,8 @@
       "PROCESS_DEF_NAME": "ProcessDefinitionName",
       "PROCESS_DEF_KEY": "ProcessDefinitionKey",
       "LAST_MODIFIED": "Muokattu viimeksi",
-      "LAST_MODIFIED_DATE_FORM": "Muokattu viimeksi kohteesta",
-      "LAST_MODIFIED_TO": "Muokattu viimeksi kohteeseen",
+      "LAST_MODIFIED_DATE_FORM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "PROCESS_NAME": "Prosessin nimi",
       "APP_VERSION": "AppVersion",
       "STARTED_DATE": "Alkamispäivä",
@@ -369,7 +369,7 @@
     },
     "ERROR": {
       "INVALID_DESTINATION_FOLDER_PATH": "Virheellinen kohdekansion polku",
-      "DESTINATION_FOLDER_PATH_ERROR": "Kohdepolku on virheellinen tai se ei ole olemassa. Palaa -omat-sijaintiin"
+      "DESTINATION_FOLDER_PATH_ERROR": "Kohdepolku on virheellinen tai se ei ole olemassa. Palaa sijaintiin -my-"
     }
   },
   "ADF_CLOUD_FORM_COMPONENT": {

@@ -29,7 +29,7 @@
       "THUMBNAIL": "Pikkukuva",
       "DURATION": "Kesto",
       "PARENT_TASK_ID": "Ylätason tehtävän tunnus",
-      "NAME": "Nimi",
+      "NAME": "Tehtävän nimi",
       "ASSIGNEE": "Vastuuhenkilö",
       "ASSIGNEE_DEFAULT": "Ei vastuuhenkilöä",
       "PRIORITY": "Prioriteetti",
@@ -336,7 +336,7 @@
   },
   "ATTACH-FILE": {
     "DIALOG": {
-      "LOGIN": "Kirjaudu uudelleen osoitteessa '{{ ecmHost }}'"
+      "LOGIN": "Kirjaudu kohteeseen '{{ ecmHost }}'"
     },
     "ACTIONS": {
       "LOGIN": "Kirjaudu sisään",

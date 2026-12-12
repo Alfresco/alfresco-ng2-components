@@ -95,7 +95,7 @@
     },
     "LIST": {
       "MESSAGES": {
-        "TITLE": "Nessuna attività trovata",
+        "TITLE": "Nessun compito trovato",
         "SUBTITLE": "Crea un nuovo compito da trovare facilmente più tardi",
         "NONE": "Nessun elenco compiti trovato"
       }
@@ -174,28 +174,28 @@
       "DELETE": "Elimina filtro"
     },
     "LABEL": {
-      "APP_NAME": "Nome applicazione",
+      "APP_NAME": "ApplicationName",
       "TASK_ID": "ID compito",
-      "PROCESS_DEF_NAME": "Nome definizione processo",
-      "PROCESS_DEF_ID": "ID definizione processo",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
       "STATUS": "Stato",
       "ASSIGNMENT": "Assegnatario",
       "DIRECTION": "Direzione",
-      "PROCESS_INSTANCE_ID": "ID istanza processo",
-      "TASK_NAME": "Nome compito",
-      "PARENT_TASK_ID": "ID compito principale",
+      "PROCESS_INSTANCE_ID": "ProcessInstanceId",
+      "TASK_NAME": "TaskName",
+      "PARENT_TASK_ID": "ParentTaskId",
       "PRIORITY": "Priorità",
       "STAND_ALONE": "Autonomo",
-      "LAST_MODIFIED_FROM": "Ultima modifica a partire dal:",
-      "LAST_MODIFIED_TO": "Ultima modifica a fino al:",
+      "LAST_MODIFIED_FROM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "OWNER": "Proprietario",
-      "DUE_DATE": "Data di scadenza",
+      "DUE_DATE": "DueDate",
       "SORT": "Ordina",
-      "START_DATE": "Data di inizio",
+      "START_DATE": "StartDate",
       "COMPLETED_BY": "Completato da",
-      "COMPLETED_DATE": "Data di completamento",
-      "CREATED_DATE": "Data di creazione",
-      "CANDIDATE_GROUPS": "Gruppi candidati"
+      "COMPLETED_DATE": "CompletedDate",
+      "CREATED_DATE": "CreatedDate",
+      "CANDIDATE_GROUPS": "CandidateGroups"
     },
     "DIALOG": {
       "TITLE": "Salva filtro con nome",
@@ -205,41 +205,41 @@
   },
   "ADF_CLOUD_EDIT_SERVICE_TASK_FILTER": {
     "LABEL": {
-      "APP_NAME": "Nome applicazione",
-      "SERVICE_TASK_ID": "ID compito servizio",
-      "SERVICE_NAME": "Nome servizio",
-      "ELEMENT_ID": "ID elemento",
-      "PROCESS_DEF_NAME": "Nome definizione processo",
-      "PROCESS_DEF_ID": "ID definizione processo",
-      "PROCESS_INSTANCE_ID": "ID istanza processo",
+      "APP_NAME": "ApplicationName",
+      "SERVICE_TASK_ID": "ServiceTaskId",
+      "SERVICE_NAME": "ServiceName",
+      "ELEMENT_ID": "ElementId",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
+      "PROCESS_INSTANCE_ID": "ProcessInstanceId",
       "STATUS": "Stato",
       "DIRECTION": "Direzione",
-      "ACTIVITY_NAME": "Nome attività",
-      "ACTIVITY_TYPE": "Tipo di attività",
+      "ACTIVITY_NAME": "ActivityName",
+      "ACTIVITY_TYPE": "ActivityType",
       "SORT": "Ordina",
-      "STARTED_DATE": "Data di inizio",
-      "COMPLETED_DATE": "Data di completamento"
+      "STARTED_DATE": "StartedDate",
+      "COMPLETED_DATE": "CompletedDate"
     }
   },
   "ADF_CLOUD_EDIT_PROCESS_FILTER": {
     "TITLE": "Personalizza i filtri",
     "FILTER_NAME": "Nome filtro",
     "LABEL": {
-      "APP_NAME": "Nome applicazione",
-      "PROCESS_INS_ID": "ID istanza processo",
+      "APP_NAME": "ApplicationName",
+      "PROCESS_INS_ID": "ProcessInstanceId",
       "STATUS": "Stato",
       "INITIATOR": "Iniziatore",
       "ASSIGNMENT": "Assegnatario",
       "SORT": "Ordina",
       "DIRECTION": "Direzione",
-      "PROCESS_DEF_ID": "ID definizione processo",
-      "PROCESS_DEF_NAME": "Nome definizione processo",
-      "PROCESS_DEF_KEY": "Chiave definizione processo",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_KEY": "ProcessDefinitionKey",
       "LAST_MODIFIED": "Ultima modifica",
-      "LAST_MODIFIED_DATE_FORM": "Ultima modifica a partire dal:",
-      "LAST_MODIFIED_TO": "Ultima modifica a fino al:",
+      "LAST_MODIFIED_DATE_FORM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "PROCESS_NAME": "Nome processo",
-      "APP_VERSION": "Versione app",
+      "APP_VERSION": "AppVersion",
       "STARTED_DATE": "Data di inizio",
       "SUSPENDED_DATE": "Data di sospensione",
       "STARTED_BY": "Avviato da",
@@ -369,7 +369,7 @@
     },
     "ERROR": {
       "INVALID_DESTINATION_FOLDER_PATH": "Percorso cartella di destinazione non valido",
-      "DESTINATION_FOLDER_PATH_ERROR": "Il percorso di destinazione non è corretto o non esiste: eseguire il ripristino alla posizione personale"
+      "DESTINATION_FOLDER_PATH_ERROR": "Il percorso di destinazione non è corretto o non esiste: eseguire il ripristino alla posizione -my-"
     }
   },
   "ADF_CLOUD_FORM_COMPONENT": {

@@ -67,7 +67,7 @@
       "NO_FILE_ATTACHED": "Aucun fichier joint",
       "VALIDATOR": {
         "INVALID_NUMBER": "Utiliser un format de numéro différent",
-        "INVALID_DECIMAL_NUMBER": "Utilisez un autre format de nombre décimal",
+        "INVALID_DECIMAL_NUMBER": "Utiliser un format de nombre décimal",
         "INVALID_DECIMAL_PRECISION": "Valeur décimale incorrecte, un maximum de {{precision}} chiffres est attendu après la virgule.",
         "INVALID_DATE": "Utiliser un format de date différent",
         "INVALID_DATE_FORMAT": "Format de date invalide.",
@@ -277,7 +277,7 @@
       "VALIDATORS": {
         "FLOAT_VALIDATION_ERROR": "Utiliser un format de numéro",
         "INT_VALIDATION_ERROR": "Utiliser un format d'entier",
-        "LONG_VALIDATION_ERROR": "Utilisez un format long",
+        "LONG_VALIDATION_ERROR": "Utiliser un format long",
         "LENGTH_VALIDATION_ERROR": "La taille de la valeur doit être comprise entre {{ minLength }} et {{ maxLength }}",
         "MATCH_VALIDATION_ERROR": "La valeur ne correspond pas au modèle : {{ expression }}",
         "MINMAX_VALIDATION_ERROR": "La valeur doit être comprise entre {{ minValue }} et {{ maxValue }}",
@@ -287,7 +287,7 @@
     },
     "METADATA": {
       "BASIC": {
-        "HEADER": "Propriétés",
+        "HEADER": "Informations générales",
         "NAME": "Nom",
         "TITLE": "Titre",
         "DESCRIPTION": "Description",
@@ -376,7 +376,7 @@
     }
   },
   "LOGIN": {
-    "LOGO": "Alfresco, make business flow",
+    "LOGO": "Alfresco, fluidifiez vos processus métier",
     "LABEL": {
       "LOGIN": "Connexion",
       "USERNAME": "Nom d'utilisateur",
@@ -392,7 +392,7 @@
       "USERNAME-MIN": "Votre nom d'utilisateur doit comporter au moins {{ minLength }} caractères.",
       "PASSWORD-REQUIRED": "Entrez votre mot de passe pour vous connecter",
       "LOGIN-ERROR-CREDENTIALS": "Le nom d'utilisateur ou le mot de passe entré est inconnu",
-      "LOGIN-ERROR-PROVIDERS": "Le fournisseur ne peut pas être non défini",
+      "LOGIN-ERROR-PROVIDERS": "Les fournisseurs ne peuvent pas être indéfinis",
       "LOGIN-ERROR-CORS": "Exception CORS, vérifiez la configuration du serveur",
       "LOGIN-ERROR-CSRF": "Exception CSRF, définir \"disableCSRF\": true dans app.config.json",
       "LOGIN-ECM-LICENSE": "L'entrepôt Alfresco Content Services est en lecture seule",
@@ -427,8 +427,8 @@
       "SELECT_FILE": "Sélectionner un fichier",
       "SELECTED": "Sélectionné",
       "ROW_SELECTION": "Appuyez sur Espace pour activer/désactiver la sélection de ligne",
-      "SORT_ASCENDING": "Ascendant",
-      "SORT_DESCENDING": "Descendant",
+      "SORT_ASCENDING": "Croissant",
+      "SORT_DESCENDING": "Décroissant",
       "SORT_NONE": "Aucun",
       "SORT_DEFAULT": "Triable",
       "SORT_ASCENDING_BY": "Trié par {{ string }} dans l'ordre croissant",
@@ -481,8 +481,8 @@
       "MY_PROFILE": "Mon profil"
     },
     "TAB": {
-      "CS": "Services de contenus",
-      "PS": "Services de traitement"
+      "CS": "Content Services",
+      "PS": "Process Services"
     }
   },
   "ADF_VIEWER": {
@@ -523,7 +523,7 @@
       "PAGE_SELECTOR_LABEL": "Sélecteur de page"
     },
     "LOADING": "Chargement en cours",
-    "UNKNOWN_FORMAT": "Impossible de charger l'aperçu. Format inconnu.",
+    "UNKNOWN_FORMAT": "Impossible de charger l'aperçu. Type de fichier non pris en charge ou erreur de chargement. Essayez d'actualiser la page.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Page {{ pageNum }}"
@@ -538,7 +538,7 @@
     "SUBTITLES": "Sous-titres",
     "NON_RESPONSIVE_DIALOG": {
       "HEADER": "Chargement de l'aperçu retardé",
-      "LABEL": "Vous pouvez continuer à attendre, ou téléchargez le document."
+      "LABEL": "Vous pouvez continuer à attendre ou télécharger le document."
     }
   },
   "ERROR_CONTENT": {

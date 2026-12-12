@@ -14,7 +14,7 @@
       "SITEMANAGER": "Site-Manager"
     }
   },
-  "SAVE": "SPEICHEN",
+  "SAVE": "SPEICHERN",
   "COMPLETE": "ABSCHLIEßEN",
   "CANCEL": "ABBRECHEN",
   "CLAIM": "BEANSPRUCHEN",
@@ -523,7 +523,7 @@
       "PAGE_SELECTOR_LABEL": "Seitenwähler"
     },
     "LOADING": "Laden",
-    "UNKNOWN_FORMAT": "Vorschau konnte nicht geladen werden",
+    "UNKNOWN_FORMAT": "Die Vorschau konnte nicht geladen werden. Der Dateityp wird nicht unterstützt, oder es ist ein Ladefehler aufgetreten. Bitte versuchen Sie, die Seite zu aktualisieren.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Seite {{ pageNum }}"

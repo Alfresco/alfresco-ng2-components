@@ -544,7 +544,7 @@
     "LINK-WITH-EXPIRY-SETTINGS": "Создана новая ссылка с параметрами срока действия",
     "EXPIRES": "Истекает",
     "LINK-EXPIRY-DATE": "Срок действия ссылки",
-    "EXPIRATION-LABEL": "Дата истечения срока действия",
+    "EXPIRATION-LABEL": "Срок действия. Введите дату в формате MM/DD/YYYY",
     "EXPIRATION-PLACEHOLDER": "ММ/ДД/ГГГГ",
     "CLIPBOARD-MESSAGE": "Ссылка скопирована в буфер обмена",
     "CLOSE": "Закрыть",
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Значок выбранной группы или пользователя"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Не указан идентификатор узла!",
+    "MISSING-ID": "Не указан nodeId!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Переключить {{ name }}"
     }
@@ -693,7 +693,7 @@
   "BREADCRUMB": {
     "ARIA-LABEL": {
       "BREADCRUMB": "Иерархия",
-      "DROPDOWN": "Выпадающий список"
+      "DROPDOWN": "Открыть меню навигационной цепочки для {{folderName}}"
     },
     "HEADER": {
       "SELECTED": "Выбранные ({{ count }})"

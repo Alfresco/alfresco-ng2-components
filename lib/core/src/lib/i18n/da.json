@@ -326,7 +326,7 @@
         "SELECT_TEMPLATE": "Klik for at vælge skabelonen"
       },
       "ACCESSIBILITY": {
-        "EDIT": "Redigér knap",
+        "EDIT": "Rediger {{ sectionName }}",
         "DATEPICKER": "Brug piletasterne til at navigere mellem datoer. Pil op og pil ned bruges til at gå til den næste eller forrige uge, på den samme dag. Brug venstre og højre pil til at gå til næste eller forrige dag. Tryk på Enter eller Return for at vælge en dato.",
         "COPY_TO_CLIPBOARD_MESSAGE": "Værdien er kopieret til udklipsholderen",
         "EDIT_ASPECTS": "Rediger aspekt",
@@ -523,7 +523,7 @@
       "PAGE_SELECTOR_LABEL": "Sidevælger"
     },
     "LOADING": "Indlæser",
-    "UNKNOWN_FORMAT": "Forhåndsvisningen kunne ikke indlæses. Ukendt format.",
+    "UNKNOWN_FORMAT": "Forhåndsvisningen kunne ikke indlæses. Filtypen understøttes ikke, eller der opstod en indlæsningsfejl. Prøv at opdatere siden.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Side {{ pageNum }}"

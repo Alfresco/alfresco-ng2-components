@@ -29,7 +29,7 @@
       "THUMBNAIL": "Miniatura",
       "DURATION": "Trvání",
       "PARENT_TASK_ID": "ID nadřazeného úkolu",
-      "NAME": "Název",
+      "NAME": "Název úkolu",
       "ASSIGNEE": "Pověřená osoba",
       "ASSIGNEE_DEFAULT": "Žádná pověřená osoba",
       "PRIORITY": "Priorita",
@@ -51,7 +51,7 @@
     },
     "MENU_ACTIONS": {
       "VIEW_CONTENT": "Zobrazit",
-      "REMOVE_CONTENT": "Odstranit",
+      "REMOVE_CONTENT": "Odebrat",
       "DOWNLOAD_CONTENT": "Stáhnout",
       "DOWNLOAD_AUDIT": "Stáhnout audit"
     },
@@ -64,7 +64,7 @@
         "DUE": "Termín",
         "FORM": "Formulář",
         "PEOPLE": "Osoby, se kterými je tento úkol sdílený",
-        "COMMENTS": "Poznámky",
+        "COMMENTS": "Komentáře",
         "CHECKLIST": "Kontrolní seznam",
         "INVOLVED_PEOPLE": "Zapojené osoby",
         "ADD_PEOPLE": "Přidat osoby a skupiny",
@@ -215,7 +215,7 @@
     },
     "MENU_ACTIONS": {
       "VIEW_CONTENT": "Zobrazit",
-      "REMOVE_CONTENT": "Odstranit",
+      "REMOVE_CONTENT": "Odebrat",
       "DOWNLOAD_CONTENT": "Stáhnout",
       "DOWNLOAD_AUDIT": "Stáhnout audit",
       "VIEW_TASK": "Zobrazit úkol"
@@ -225,7 +225,7 @@
         "STARTED_BY": "Zahájil(a)",
         "STARTED": "Zahájeno",
         "ENDED": "Ukončeno",
-        "COMMENTS": "Poznámky",
+        "COMMENTS": "Komentáře",
         "START_FORM": "Spustit formulář",
         "TASKS_ACTIVE": "Aktivní úkoly",
         "TASKS_COMPLETED": "Dokončené úkoly",

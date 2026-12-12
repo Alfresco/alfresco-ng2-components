@@ -60,7 +60,7 @@
       "REST_API_FAILED": "Serwer '{{ hostname }}' jest nieosiągalny",
       "VARIABLE_DROPDOWN_OPTIONS_FAILED": "Wystąpił problem podczas ładowania elementów rozwijania. Skontaktuj się z administratorem.",
       "DATA_TABLE_LOAD_FAILED": "Wystąpił problem podczas ładowania elementów tabeli. Skontaktuj się z administratorem.",
-      "DATA_TABLE_EMPTY_CONTENT": "Brak danych",
+      "DATA_TABLE_EMPTY_CONTENT": "Nie znaleziono danych",
       "EXTERNAL_PROPERTY_LOAD_FAILED": "Wystąpił problem podczas ładowania właściwości zewnętrznej. Skontaktuj się z administratorem.",
       "FILE_NAME": "Nazwa pliku",
       "TITLE": "Tytuł",
@@ -523,7 +523,7 @@
       "PAGE_SELECTOR_LABEL": "Selektor stron"
     },
     "LOADING": "Wczytywanie",
-    "UNKNOWN_FORMAT": "Nie można wczytać podglądu. Nieznany format.",
+    "UNKNOWN_FORMAT": "Nie można załadować podglądu. Typ pliku nie jest obsługiwany lub wystąpił błąd ładowania. Spróbuj odświeżyć stronę.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Strona {{ pageNum }}"

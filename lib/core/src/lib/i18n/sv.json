@@ -523,7 +523,7 @@
       "PAGE_SELECTOR_LABEL": "Sidväljare"
     },
     "LOADING": "Läser in",
-    "UNKNOWN_FORMAT": "Kunde inte läsa in förhandsgranskning. Okänt format.",
+    "UNKNOWN_FORMAT": "Det gick inte att läsa in förhandsgranskningen. Filtypen stöds inte eller så uppstod ett inläsningsfel. Försök att uppdatera sidan.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Sida {{ pageNum }}"

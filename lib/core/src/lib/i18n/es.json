@@ -523,7 +523,7 @@
       "PAGE_SELECTOR_LABEL": "Selector de página"
     },
     "LOADING": "Cargando",
-    "UNKNOWN_FORMAT": "No se ha podido cargar la vista previa. Formato desconocido.",
+    "UNKNOWN_FORMAT": "No se pudo cargar la vista previa. El tipo de archivo no es compatible o se ha producido un error de carga. Intente actualizar la página.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Página {{ pageNum }}"
