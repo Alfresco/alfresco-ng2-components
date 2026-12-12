@@ -21,6 +21,25 @@
     adf-file-uploading-dialog {
         z-index: 1000;
     }
+
+    .adf-skip-link {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 1001;
+        padding: 16px;
+        color: var(--mat-sys-on-surface);
+        outline: 2px solid var(--mat-sys-primary);
+        border-radius: 8px;
+        background-color: var(--mat-sys-surface-container);
+        opacity: 1;
+        transform: translateY(-100px);
+
+        &:focus,
+        &:focus-visible {
+            transform: translateY(0);
+        }
+    }
 }
 
 @include flex.layout-bp(lt-sm) {

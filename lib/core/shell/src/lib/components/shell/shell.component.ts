@@ -37,6 +37,7 @@ import {
     ShellAppService
 } from '../../services/shell-app.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-shell',
@@ -46,7 +47,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
         SidenavLayoutNavigationDirective,
         SidenavLayoutContentDirective,
         DynamicExtensionComponent,
-        SidenavLayoutComponent
+        SidenavLayoutComponent,
+        TranslatePipe
     ],
     templateUrl: './shell.component.html',
     styleUrls: ['./shell.component.scss'],
@@ -159,5 +161,10 @@ export class ShellLayoutComponent implements OnInit {
         }
 
         return expand;
+    }
+
+    skipToMainContent(event: MouseEvent): void {
+        event.preventDefault();
+        document.getElementById('adf-main-content')?.focus();
     }
 }
