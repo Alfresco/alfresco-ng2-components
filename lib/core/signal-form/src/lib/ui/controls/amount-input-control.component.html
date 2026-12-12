@@ -16,7 +16,7 @@
         [required]="required()"
         [placeholder]="shownPlaceholder()"
         [title]="tooltip()"
-        [errorStateMatcher]="errorStateMatcher"
+        [adf-signal-field-error-state]="error()"
         (input)="updateTypedText(amountText.value)"
         (focus)="startEditing()"
         (blur)="stopEditing()"

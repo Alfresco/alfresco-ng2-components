@@ -43,3 +43,37 @@ export const typedPickerValue = (adapter: DateAdapter<Date>, text: string, parse
  * @returns the date to show
  */
 export const pickerDate = (value: DateFieldValue): Date | null => (value instanceof Date && isValid(value) ? value : null);
+
+/**
+ * Combines a day and a time of day into one value. A time without a day, or a part that can't be read, is an invalid
+ * date; a day without a time is its midnight.
+ *
+ * @param day the day, `null` when empty
+ * @param time the time of day, `null` when empty
+ * @returns the combined value, `null` when both are empty
+ */
+export const combinedDateTime = (day: Date | null, time: Date | null): Date | null => {
+    if (!day && !time) {
+        return null;
+    }
+    const validDay = pickerDate(day);
+    const hasNoValidDay = !validDay;
+    const hasInvalidTime = Boolean(time) && !pickerDate(time);
+    if (hasNoValidDay || hasInvalidTime) {
+        return new Date(NaN);
+    }
+    const combined = new Date(validDay);
+    combined.setHours(time?.getHours() ?? 0, time?.getMinutes() ?? 0, 0, 0);
+    return combined;
+};
+
+/**
+ * Tells whether two field values are the same moment, so a value written twice is not a change. Two invalid dates are
+ * the same value.
+ *
+ * @param first the first value
+ * @param second the second value
+ * @returns `true` when both are the same value
+ */
+export const isSameDateValue = (first: DateFieldValue, second: DateFieldValue): boolean =>
+    first === second || (first instanceof Date && second instanceof Date && Object.is(first.getTime(), second.getTime()));

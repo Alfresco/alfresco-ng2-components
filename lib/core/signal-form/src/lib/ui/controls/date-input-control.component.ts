@@ -16,17 +16,21 @@
  */
 
 import { afterRenderEffect, booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, model, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormValueControl } from '@angular/forms/signals';
-import { DateAdapter, ErrorStateMatcher, MAT_DATE_FORMATS } from '@angular/material/core';
+import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import { MatDatepickerInput, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInput, MatInputModule } from '@angular/material/input';
+import { MatInputModule } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
+import { debounceTime, Subject } from 'rxjs';
 import { ADF_DATE_FORMATS, AdfDateFnsAdapter } from '@alfresco/adf-core';
 import { DateFieldValue } from '../../definition/form-definition.interface';
 import { FieldErrorMessage } from '../widgets/field-error-message';
 import { SignalFieldErrorComponent } from '../widgets/field-error/field-error.component';
-import { pickerDate, typedPickerValue } from './picker-values';
+import { SignalFieldErrorStateDirective } from './field-error-state.directive';
+import { isSameDateValue, pickerDate, typedPickerValue } from './picker-values';
+import { TYPING_PAUSE_MS } from './typing-pause';
 
 @Component({
     selector: 'adf-signal-date-input',
@@ -37,7 +41,7 @@ import { pickerDate, typedPickerValue } from './picker-values';
         AdfDateFnsAdapter,
         { provide: DateAdapter, useExisting: AdfDateFnsAdapter }
     ],
-    imports: [MatDatepickerModule, MatFormFieldModule, MatInputModule, TranslatePipe, SignalFieldErrorComponent]
+    imports: [MatDatepickerModule, MatFormFieldModule, MatInputModule, TranslatePipe, SignalFieldErrorComponent, SignalFieldErrorStateDirective]
 })
 export class SignalDateInputControlComponent implements FormValueControl<DateFieldValue> {
     readonly value = model.required<DateFieldValue>();
@@ -58,13 +62,13 @@ export class SignalDateInputControlComponent implements FormValueControl<DateFie
 
     private readonly dateAdapter = inject(AdfDateFnsAdapter);
     private readonly dateInput = viewChild.required<MatDatepickerInput<Date>>(MatDatepickerInput);
-    private readonly matInput = viewChild(MatInput);
+    private readonly typedText = new Subject<string>();
     private lastWrittenValue: DateFieldValue | undefined;
 
     protected readonly locked = computed(() => this.disabled() || this.readonly());
-    protected readonly errorStateMatcher: ErrorStateMatcher = { isErrorState: () => this.error() !== null };
 
     constructor() {
+        this.typedText.pipe(debounceTime(TYPING_PAUSE_MS), takeUntilDestroyed()).subscribe((text) => this.writeValue(this.parseTypedDate(text)));
         afterRenderEffect({
             write: () => {
                 this.dateAdapter.displayFormat = this.displayFormat();
@@ -75,16 +79,10 @@ export class SignalDateInputControlComponent implements FormValueControl<DateFie
                 }
             }
         });
-        afterRenderEffect({
-            write: () => {
-                this.error();
-                this.matInput()?.updateErrorState();
-            }
-        });
     }
 
     protected updateTypedDate(text: string): void {
-        this.writeValue(this.parseTypedDate(text));
+        this.typedText.next(text);
     }
 
     protected updatePickedDate(pickedDate: Date | null, text: string): void {
@@ -100,7 +98,9 @@ export class SignalDateInputControlComponent implements FormValueControl<DateFie
     }
 
     private writeValue(value: DateFieldValue): void {
-        this.lastWrittenValue = value;
-        this.value.set(value);
+        if (!isSameDateValue(value, this.value())) {
+            this.lastWrittenValue = value;
+            this.value.set(value);
+        }
     }
 }

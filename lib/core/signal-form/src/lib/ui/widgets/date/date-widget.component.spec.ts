@@ -16,10 +16,10 @@
  */
 
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed } from '@angular/core/testing';
 import { MatDatepickerInputHarness } from '@angular/material/datepicker/testing';
 import { NoopTranslateModule } from '../../../../../../src/lib/testing/noop-translate.module';
-import { createFieldsForm, errorText, renderWidget, typeInto } from '../../testing/widget-testing.mock';
+import { createFieldsForm, errorText, letPickerTypingPause, renderWidget, typeInto } from '../../testing/widget-testing.mock';
 import { SignalDateWidgetComponent } from './date-widget.component';
 
 describe('SignalDateWidgetComponent', () => {
@@ -28,8 +28,9 @@ describe('SignalDateWidgetComponent', () => {
         fixture.detectChanges();
         fixture.detectChanges();
     };
-    const typeAndLeave = (fixture: ComponentFixture<SignalDateWidgetComponent>, text: string): void => {
+    const typeAndSettle = (fixture: ComponentFixture<SignalDateWidgetComponent>, text: string): void => {
         typeInto(dateInput(fixture.nativeElement), text);
+        letPickerTypingPause(fixture);
         dateInput(fixture.nativeElement).dispatchEvent(new Event('blur'));
         detectChangesTwice(fixture);
     };
@@ -38,23 +39,23 @@ describe('SignalDateWidgetComponent', () => {
         TestBed.configureTestingModule({ imports: [NoopTranslateModule] });
     });
 
-    it('should submit a typed date as an ISO date', () => {
+    it('should submit a typed date as an ISO date', fakeAsync(() => {
         const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date' }]);
         const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
 
-        typeAndLeave(fixture, '15-3-2024');
+        typeAndSettle(fixture, '15-3-2024');
         const submittedDate = form.submittedValues()['due'];
         const valid = form.valid();
 
         expect(submittedDate).toBe('2024-03-15T00:00:00.000Z');
         expect(valid).toBeTrue();
-    });
+    }));
 
-    it('should keep unparseable text, report it and submit no date', () => {
+    it('should keep unparseable text, report it and submit no date', fakeAsync(() => {
         const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date' }]);
         const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
 
-        typeAndLeave(fixture, 'Ada');
+        typeAndSettle(fixture, 'Ada');
         const shownText = dateInput(fixture.nativeElement).value;
         const valid = form.valid();
         const shownError = errorText(fixture.nativeElement);
@@ -64,7 +65,7 @@ describe('SignalDateWidgetComponent', () => {
         expect(valid).toBeFalse();
         expect(shownError).toBe('FORM.FIELD.VALIDATOR.INVALID_DATE_FORMAT');
         expect(submittedDate).toBeNull();
-    });
+    }));
 
     it('should show the initial date and a value set by a rule, in the display format', () => {
         const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date', value: '2024-03-15', dateDisplayFormat: 'DD/MM/YYYY' }]);
@@ -78,6 +79,20 @@ describe('SignalDateWidgetComponent', () => {
         expect(initialText).toBe('15/03/2024');
         expect(changedText).toBe('02/01/2025');
     });
+
+    it('should hold a typed date back until the user stops typing', fakeAsync(() => {
+        const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date' }]);
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+
+        typeInto(dateInput(fixture.nativeElement), '15-3-2024');
+        fixture.detectChanges();
+        const submittedWhileTyping = form.submittedValues()['due'];
+        letPickerTypingPause(fixture);
+        const submittedAfterPause = form.submittedValues()['due'];
+
+        expect(submittedWhileTyping).toBeNull();
+        expect(submittedAfterPause).toBe('2024-03-15T00:00:00.000Z');
+    }));
 
     it('should submit a day picked from the calendar', async () => {
         const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date', value: '2024-03-15' }]);
@@ -93,25 +108,25 @@ describe('SignalDateWidgetComponent', () => {
         expect(shownText).toBe('20-3-2024');
     });
 
-    it('should report an empty required date as required', () => {
+    it('should report an empty required date as required', fakeAsync(() => {
         const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date', required: true, minValue: '2024-03-15' }]);
         const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
 
-        typeAndLeave(fixture, '');
+        typeAndSettle(fixture, '');
         const shownError = errorText(fixture.nativeElement);
 
         expect(shownError).toBe('FORM.FIELD.REQUIRED');
-    });
+    }));
 
-    it('should report a date out of range against its bound', () => {
+    it('should report a date out of range against its bound', fakeAsync(() => {
         const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date', required: true, minValue: '2024-03-15' }]);
         const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
 
-        typeAndLeave(fixture, '1-1-2024');
+        typeAndSettle(fixture, '1-1-2024');
         const shownError = errorText(fixture.nativeElement);
 
         expect(shownError).toBe('FORM.FIELD.VALIDATOR.NOT_LESS_THAN');
-    });
+    }));
 
     it('should disable a read-only date', () => {
         const form = createFieldsForm([{ id: 'due', type: 'date', readOnly: true }]);
