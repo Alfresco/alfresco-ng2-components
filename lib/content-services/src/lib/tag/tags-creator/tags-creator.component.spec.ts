@@ -493,7 +493,7 @@ describe('TagsCreatorComponent', () => {
             expect(getPanel()).toBeTruthy();
         });
 
-        it('should wrap h1 tag around Existing Tags title', fakeAsync(() => {
+        it('should render Existing Tags title inside H2 tag', fakeAsync(() => {
             component.mode = TagsCreatorMode.CREATE_AND_ASSIGN;
 
             typeTag('some tag');
