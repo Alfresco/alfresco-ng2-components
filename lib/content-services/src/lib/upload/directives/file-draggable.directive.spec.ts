@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-import { Component, NgZone, ViewChild } from '@angular/core';
+import { Component, NgZone, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { firstValueFrom, map } from 'rxjs';
 import { FileDraggableDirective, INPUT_FOCUS_CSS_CLASS } from '../directives/file-draggable.directive';
@@ -23,6 +23,7 @@ import { FileDraggableDirective, INPUT_FOCUS_CSS_CLASS } from '../directives/fil
 @Component({
     selector: 'adf-test-component',
     imports: [FileDraggableDirective],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
         <div id="test-container" [adf-file-draggable]="true">
             <div id="test-content"></div>

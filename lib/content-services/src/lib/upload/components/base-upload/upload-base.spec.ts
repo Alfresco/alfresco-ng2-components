@@ -29,6 +29,7 @@ import { firstValueFrom } from 'rxjs';
 @Component({
     selector: 'adf-upload-button-test',
     template: 'test component',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 export class UploadTestComponent extends UploadBase {}

@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-import { Component, DebugElement, EventEmitter, Output, SimpleChange, SimpleChanges, TemplateRef, Input } from '@angular/core';
+import { Component, DebugElement, EventEmitter, Output, SimpleChange, SimpleChanges, TemplateRef, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, discardPeriodicTasks, fakeAsync, flush, TestBed, tick } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { of } from 'rxjs';
@@ -42,6 +42,7 @@ import { By } from '@angular/platform-browser';
 @Component({
     selector: 'adf-dialog-dummy',
     template: ``,
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 class DummyDialogComponent {}
@@ -49,6 +50,7 @@ class DummyDialogComponent {}
 @Component({
     selector: 'adf-viewer-breadcrumb-mock',
     imports: [ViewerComponent],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
         <adf-viewer>
             <div class="adf-viewer-toolbar-breadcrumb"></div>
@@ -938,6 +940,7 @@ describe('ViewerComponent', () => {
 
 @Component({
     selector: 'adf-mock-pdf-viewer',
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: ''
 })
 class MockPdfViewerComponent implements PdfViewerRef {
