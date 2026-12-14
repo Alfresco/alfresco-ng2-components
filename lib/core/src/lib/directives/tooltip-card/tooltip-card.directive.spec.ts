@@ -16,7 +16,7 @@
  */
 
 import { Component, ElementRef, ViewChild } from '@angular/core';
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
 import { TooltipCardDirective } from './tooltip-card.directive';
 import { Overlay, OverlayContainer, OverlayModule } from '@angular/cdk/overlay';
 import { By } from '@angular/platform-browser';
@@ -174,7 +174,7 @@ describe('TooltipCardDirective', () => {
         expect(tooltipCard).not.toBeNull();
     }));
 
-    it('should hide tooltip-card on destroy', () => {
+    it('should hide tooltip-card and remove the overlay pane on destroy', () => {
         fixture.detectChanges();
         const span = fixture.debugElement.query(By.css('span.test-component'));
         span.triggerEventHandler('mouseenter', {});
@@ -184,11 +184,23 @@ describe('TooltipCardDirective', () => {
         expect(tooltipCard).not.toBeNull();
 
         fixture.componentInstance.directive.ngOnDestroy();
-        fixture.detectChanges();
         tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
 
         expect(tooltipCard).toBeNull();
+        expect(overlay.querySelector('.cdk-overlay-pane')).toBeNull();
     });
+
+    it('should clear the pending hide timeout on destroy', fakeAsync(() => {
+        fixture.detectChanges();
+        const span = fixture.debugElement.query(By.css('span.test-component'));
+        span.triggerEventHandler('mouseenter', {});
+        span.triggerEventHandler('mouseleave', {});
+
+        fixture.componentInstance.directive.ngOnDestroy();
+
+        // flush() returns the time it had to advance to run pending timers, so 0 means none were pending
+        expect(flush()).toBe(0);
+    }));
 
     it('should NOT hide tooltip-card on destroy when overlay reference is undefined', () => {
         spyOn(overlayService, 'create').and.returnValue(undefined as any);

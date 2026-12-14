@@ -46,9 +46,8 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
     private hideTimeout: ReturnType<typeof setTimeout>;
 
     ngOnDestroy(): void {
-        if (this.overlayRef) {
-            this.hide();
-        }
+        clearTimeout(this.hideTimeout);
+        this.overlayRef?.dispose();
     }
 
     ngOnInit(): void {
