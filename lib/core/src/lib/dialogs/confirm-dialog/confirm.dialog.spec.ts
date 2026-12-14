@@ -101,6 +101,7 @@ describe('Confirm Dialog Component', () => {
             const titleElement = testingUtils.getByDataAutomationId('adf-confirm-dialog-title');
             expect(titleElement).not.toBeNull();
             expect(titleElement.nativeElement.innerText).toBe('Fake Title');
+            expect(titleElement.nativeElement.tagName).toBe('H2');
         });
 
         it('should render the custom html', () => {
