@@ -37,7 +37,7 @@ runs:
       - name: get latest tag sha
         if: ${{ inputs.full-setup == 'true' }}
         id: tag-sha
-        uses: Alfresco/alfresco-build-tools/.github/actions/git-latest-tag@4830389c264afb68f5a973a080492f9670abda96 # v19.20.0
+        uses: Alfresco/alfresco-build-tools/.github/actions/git-latest-tag@7c4c875597cb007653079e51a91b0fcfc7a0ab72 # v19.24.0
       - name: load "NPM TAG"
         if: ${{ inputs.full-setup == 'true' }}
         id: set-npm-tag
