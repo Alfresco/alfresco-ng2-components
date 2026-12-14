@@ -63,9 +63,9 @@
             }
         </output>
         <ng-container *ngIf="!existingCategoriesLoading && existingCategories">
-            <p class="adf-existing-categories-label">
+            <h3 class="adf-existing-categories-label">
                 {{ existingCategoriesMsg | translate }}
-            </p>
+            </h3>
             <mat-list
                 [disabled]="isCRUDMode || !multiSelect && categories.length > 0"
                 class="adf-categories-management-list">
