@@ -87,6 +87,22 @@ describe('TooltipCardDirective', () => {
         expect(div.innerHTML).toEqual('this is the <b>html</b> raw code');
     });
 
+    it('should position tooltip-card on the right side of the host with a gap by default', async () => {
+        fixture.detectChanges();
+        const span = fixture.debugElement.query(By.css('span.test-component'));
+        // placed away from the top and right viewport edges so that the overlay is not pushed back by CDK
+        span.nativeElement.style.cssText = 'display: inline-block; width: 50px; height: 20px; margin: 300px 20px';
+
+        span.triggerEventHandler('mouseenter', {});
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const hostRect = span.nativeElement.getBoundingClientRect();
+        const cardRect = overlay.querySelector<HTMLElement>('.cdk-overlay-pane').getBoundingClientRect();
+
+        expect(cardRect.left).toBeCloseTo(hostRect.right + 8, 0);
+    });
+
     it('should hide tooltip-card on mouse leave', fakeAsync(() => {
         fixture.detectChanges();
         const span = fixture.debugElement.query(By.css('span.test-component'));
