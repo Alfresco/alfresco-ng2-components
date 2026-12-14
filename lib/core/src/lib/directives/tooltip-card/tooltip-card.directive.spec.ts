@@ -17,12 +17,11 @@
 
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
-import { TooltipCardDirective } from './tooltip-card.directive';
+import { HIDE_DELAY_MS, TooltipCardDirective } from './tooltip-card.directive';
 import { Overlay, OverlayContainer, OverlayModule } from '@angular/cdk/overlay';
 import { By } from '@angular/platform-browser';
 
 const IMAGE_URL = 'alfresco-logo.svg';
-const HIDE_DELAY_MS = 100; // keep in sync with the delay in TooltipCardDirective
 
 @Component({
     template: `<span

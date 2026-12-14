@@ -21,7 +21,7 @@ import { ComponentPortal } from '@angular/cdk/portal';
 import { TooltipCardComponent } from './tooltip-card.component';
 
 // Lets the pointer travel from the host to the card across the offset gap
-const HIDE_DELAY_MS = 100;
+export const HIDE_DELAY_MS = 100;
 
 const OPPOSITE_HORIZONTAL: Record<HorizontalConnectionPos, HorizontalConnectionPos> = { start: 'end', center: 'center', end: 'start' };
 const OPPOSITE_VERTICAL: Record<VerticalConnectionPos, VerticalConnectionPos> = { top: 'bottom', center: 'center', bottom: 'top' };
