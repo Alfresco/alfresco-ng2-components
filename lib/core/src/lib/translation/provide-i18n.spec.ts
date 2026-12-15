@@ -17,7 +17,7 @@
 
 import { TestBed } from '@angular/core/testing';
 import { ApplicationInitStatus } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateLoader, TranslateService } from '@ngx-translate/core';
 import { provideI18N } from './provide-i18n';
 import { TranslateLoaderService } from './translate-loader.service';
 import { TranslationService } from './translation.service';
@@ -182,7 +182,7 @@ describe('provideI18N', () => {
 
         it('should handle both assets and translations', () => {
             const translateService = TestBed.inject(TranslateService);
-            const loader = translateService.currentLoader as TranslateLoaderService;
+            const loader = TestBed.inject(TranslateLoader) as TranslateLoaderService;
 
             expect(translateService.getFallbackLang()).toBe('en');
             expect(loader).toBeDefined();
