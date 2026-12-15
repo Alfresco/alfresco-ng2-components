@@ -20,8 +20,6 @@ import { ConnectedPosition, HorizontalConnectionPos, Overlay, OverlayPositionBui
 import { ComponentPortal } from '@angular/cdk/portal';
 import { TooltipCardComponent } from './tooltip-card.component';
 
-export const HIDE_DELAY_MS = 100;
-
 const OPPOSITE_HORIZONTAL: Record<HorizontalConnectionPos, HorizontalConnectionPos> = { start: 'end', center: 'center', end: 'start' };
 const OPPOSITE_VERTICAL: Record<VerticalConnectionPos, VerticalConnectionPos> = { top: 'bottom', center: 'center', bottom: 'top' };
 
@@ -45,11 +43,11 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
     @Input() offsetY = -8;
 
     private overlayRef: OverlayRef;
-    private hideTimeout: ReturnType<typeof setTimeout>;
 
     ngOnDestroy(): void {
-        clearTimeout(this.hideTimeout);
-        this.overlayRef?.dispose();
+        if (this.overlayRef) {
+            this.hide();
+        }
     }
 
     ngOnInit(): void {
@@ -72,17 +70,10 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
             ]);
 
         this.overlayRef = this.overlay.create({ positionStrategy });
-        this.overlayRef?.overlayElement.addEventListener('mouseenter', () => clearTimeout(this.hideTimeout));
-        this.overlayRef?.overlayElement.addEventListener('mouseleave', () => this.scheduleHide());
     }
 
     @HostListener('mouseenter')
     show() {
-        clearTimeout(this.hideTimeout);
-        if (this.overlayRef?.hasAttached()) {
-            return;
-        }
-
         const tooltipRef: ComponentRef<TooltipCardComponent> = this.overlayRef?.attach(new ComponentPortal(TooltipCardComponent));
         tooltipRef.instance.text = this.text;
         tooltipRef.instance.image = this.image;
@@ -91,14 +82,8 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
     }
 
     @HostListener('mouseleave')
-    scheduleHide() {
-        clearTimeout(this.hideTimeout);
-        this.hideTimeout = setTimeout(() => this.hide(), HIDE_DELAY_MS);
-    }
-
     @HostListener('click')
     hide() {
-        clearTimeout(this.hideTimeout);
         this.overlayRef?.detach();
     }
 

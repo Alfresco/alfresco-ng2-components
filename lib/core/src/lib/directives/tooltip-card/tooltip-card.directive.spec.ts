@@ -16,8 +16,8 @@
  */
 
 import { Component, ElementRef, ViewChild } from '@angular/core';
-import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
-import { HIDE_DELAY_MS, TooltipCardDirective } from './tooltip-card.directive';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TooltipCardDirective } from './tooltip-card.directive';
 import { Overlay, OverlayContainer, OverlayModule } from '@angular/cdk/overlay';
 import { By } from '@angular/platform-browser';
 
@@ -119,7 +119,7 @@ describe('TooltipCardDirective', () => {
         expect(overlaps).toBe(false);
     });
 
-    it('should hide tooltip-card on mouse leave', fakeAsync(() => {
+    it('should hide tooltip-card on mouse leave', () => {
         fixture.detectChanges();
         const span = fixture.debugElement.query(By.css('span.test-component'));
         span.triggerEventHandler('mouseenter', {});
@@ -129,86 +129,27 @@ describe('TooltipCardDirective', () => {
         expect(tooltipCard).not.toBeNull();
 
         span.triggerEventHandler('mouseleave', {});
-
-        tick(HIDE_DELAY_MS - 1);
-        fixture.detectChanges();
-        tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
-
-        expect(tooltipCard).not.toBeNull();
-
-        tick(1);
         fixture.detectChanges();
         tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
 
         expect(tooltipCard).toBeNull();
-    }));
-
-    it('should keep tooltip-card visible when the pointer moves from host to the card', fakeAsync(() => {
-        fixture.detectChanges();
-        const span = fixture.debugElement.query(By.css('span.test-component'));
-        span.triggerEventHandler('mouseenter', {});
-        fixture.detectChanges();
-        let tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
-
-        expect(tooltipCard).not.toBeNull();
-
-        span.triggerEventHandler('mouseleave', {});
-        tooltipCard.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
-        tick(HIDE_DELAY_MS);
-        fixture.detectChanges();
-        tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
-
-        expect(tooltipCard).not.toBeNull();
-
-        tooltipCard.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
-        tick(HIDE_DELAY_MS);
-        fixture.detectChanges();
-        tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
-
-        expect(tooltipCard).toBeNull();
-    }));
-
-    it('should keep tooltip-card visible when the host is re-entered before the hide delay elapses', fakeAsync(() => {
-        fixture.detectChanges();
-        const span = fixture.debugElement.query(By.css('span.test-component'));
-        span.triggerEventHandler('mouseenter', {});
-        span.triggerEventHandler('mouseleave', {});
-
-        expect(() => span.triggerEventHandler('mouseenter', {})).not.toThrow();
-
-        tick(HIDE_DELAY_MS);
-        fixture.detectChanges();
-        const tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
-
-        expect(tooltipCard).not.toBeNull();
-    }));
-
-    it('should hide tooltip-card and remove the overlay pane on destroy', () => {
-        fixture.detectChanges();
-        const span = fixture.debugElement.query(By.css('span.test-component'));
-        span.triggerEventHandler('mouseenter', {});
-        fixture.detectChanges();
-        let tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
-
-        expect(tooltipCard).not.toBeNull();
-
-        fixture.componentInstance.directive.ngOnDestroy();
-        tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
-
-        expect(tooltipCard).toBeNull();
-        expect(overlay.querySelector('.cdk-overlay-pane')).toBeNull();
     });
 
-    it('should clear the pending hide timeout on destroy', fakeAsync(() => {
+    it('should hide tooltip-card on destroy', () => {
         fixture.detectChanges();
         const span = fixture.debugElement.query(By.css('span.test-component'));
         span.triggerEventHandler('mouseenter', {});
-        span.triggerEventHandler('mouseleave', {});
+        fixture.detectChanges();
+        let tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
+
+        expect(tooltipCard).not.toBeNull();
 
         fixture.componentInstance.directive.ngOnDestroy();
+        fixture.detectChanges();
+        tooltipCard = overlay.querySelector<HTMLElement>('div.adf-tooltip-card');
 
-        expect(flush()).toBe(0);
-    }));
+        expect(tooltipCard).toBeNull();
+    });
 
     it('should NOT hide tooltip-card on destroy when overlay reference is undefined', () => {
         spyOn(overlayService, 'create').and.returnValue(undefined as any);
