@@ -15,11 +15,10 @@
  * limitations under the License.
  */
 
-import { Component, Input, inject, ViewChild, OnInit, OnDestroy, ViewEncapsulation, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, ViewChild, OnInit, OnDestroy, ViewEncapsulation, OnChanges, SimpleChanges } from '@angular/core';
 import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { Direction } from '@angular/cdk/bidi';
 import { CommonModule } from '@angular/common';
-import { _IdGenerator } from '@angular/cdk/a11y';
 
 @Component({
     selector: 'adf-layout-container',
@@ -46,7 +45,7 @@ export class LayoutContainerComponent implements OnInit, OnDestroy, OnChanges {
 
     @ViewChild(MatSidenav, { static: true }) sidenav: MatSidenav;
 
-    readonly mainContentId = inject(_IdGenerator).getId('adf-main-content-');
+    readonly mainContentId = `adf-main-content-${crypto.randomUUID()}`;
 
     sidenavAnimationState: any;
     contentAnimationState: any;
