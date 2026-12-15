@@ -196,7 +196,7 @@ export abstract class BaseQueryBuilderService {
                 return configurations.find((config) => config.id === this.selectedConfigurationId);
             }
 
-            return configurations.find((configuration) => configuration.default);
+            return configurations.find((configuration) => configuration.default) ?? configurations[0];
         }
         return configurations;
     }
@@ -238,12 +238,13 @@ export abstract class BaseQueryBuilderService {
     public getSearchFormDetails(): SearchForm[] {
         const configurations = this.loadConfiguration();
         if (Array.isArray(configurations)) {
+            const activeId = this.getDefaultConfiguration()?.id;
             return configurations.map((configuration, index) => ({
                 id: configuration.id,
                 index,
                 name: configuration.name || 'SEARCH.UNKNOWN_CONFIGURATION',
                 default: configuration.default || false,
-                selected: this.selectedConfigurationId !== undefined ? configuration.id === this.selectedConfigurationId : configuration.default
+                selected: configuration.id === activeId
             }));
         } else if (configurations) {
             return [
