@@ -18,7 +18,6 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
 import { EmptyContentComponent } from './empty-content.component';
 import { UnitTestingUtils } from '../../testing/unit-testing-utils';
 
@@ -59,16 +58,8 @@ describe('EmptyContentComponent', () => {
     });
 
     it('should translate title and subtitle', async () => {
-        spyOn(translateService, 'get').and.callFake((key: string) => {
-            switch (key) {
-                case 'CUSTOM_TITLE':
-                    return of('ENG_CUSTOM_TITLE');
-                case 'CUSTOM_SUBTITLE':
-                    return of('ENG_CUSTOM_SUBTITLE');
-                default:
-                    return of(key);
-            }
-        });
+        translateService.setTranslation('en', { CUSTOM_TITLE: 'ENG_CUSTOM_TITLE', CUSTOM_SUBTITLE: 'ENG_CUSTOM_SUBTITLE' });
+        translateService.use('en');
 
         fixture.detectChanges();
         await fixture.whenStable();
