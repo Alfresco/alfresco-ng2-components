@@ -113,7 +113,7 @@
     "eslint-plugin-license-header": "0.9.0",
     "eslint-plugin-prettier": "5.5.6",
     "eslint-plugin-rxjs": "5.0.3",
-    "eslint-plugin-storybook": "10.6.5",
+    "eslint-plugin-storybook": "11.0.5",
     "eslint-plugin-unicorn": "80.0.0",
     "graphql": "16.15.0",
     "husky": "9.1.7",
