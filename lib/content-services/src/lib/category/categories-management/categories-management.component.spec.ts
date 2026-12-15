@@ -268,6 +268,14 @@ describe('CategoriesManagementComponent', () => {
                 ?.nativeElement.textContent.trim();
             expect(noExistingCategoriesMsg).toBe('CATEGORIES_MANAGEMENT.NO_EXISTING_CATEGORIES');
         }));
+
+        it('should render existing categories title inside h3 tag', fakeAsync(() => {
+            typeCategory('test');
+
+            const existingCategoriesTitle: HTMLElement = unitTestingUtils.getByCSS('.adf-existing-categories-label').nativeElement;
+            expect(existingCategoriesTitle.tagName).toBe('H3');
+            expect(existingCategoriesTitle.textContent.trim()).toBe('CATEGORIES_MANAGEMENT.EXISTING_CATEGORIES');
+        }));
     });
 
     describe('Assign mode', () => {

@@ -149,13 +149,17 @@ describe('TagsCreatorComponent', () => {
         fixture.detectChanges();
     }
 
+    function getExistingTagsLabelElement(): HTMLElement {
+        return testingUtils.getByCSS('.adf-existing-tags-label').nativeElement;
+    }
+
     /**
      * Get the existing tags label
      *
      * @returns label
      */
     function getExistingTagsLabel(): string {
-        return testingUtils.getByCSS('.adf-existing-tags-label').nativeElement.textContent.trim();
+        return getExistingTagsLabelElement().textContent.trim();
     }
 
     function getStatusText(): string {
@@ -492,6 +496,14 @@ describe('TagsCreatorComponent', () => {
 
             expect(getPanel()).toBeTruthy();
         });
+
+        it('should render Existing Tags title inside H3 tag', fakeAsync(() => {
+            component.mode = TagsCreatorMode.CREATE_AND_ASSIGN;
+
+            typeTag('some tag');
+
+            expect(getExistingTagsLabelElement().tagName).toBe('H3');
+        }));
 
         it('should have correct label when mode is Create and Assign', fakeAsync(() => {
             component.mode = TagsCreatorMode.CREATE_AND_ASSIGN;
