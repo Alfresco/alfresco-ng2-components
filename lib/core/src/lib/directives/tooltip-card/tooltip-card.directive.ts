@@ -20,7 +20,6 @@ import { ConnectedPosition, HorizontalConnectionPos, Overlay, OverlayPositionBui
 import { ComponentPortal } from '@angular/cdk/portal';
 import { TooltipCardComponent } from './tooltip-card.component';
 
-// Lets the pointer travel from the host to the card across the offset gap
 export const HIDE_DELAY_MS = 100;
 
 const OPPOSITE_HORIZONTAL: Record<HorizontalConnectionPos, HorizontalConnectionPos> = { start: 'end', center: 'center', end: 'start' };
@@ -63,7 +62,6 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
             offsetX: this.offsetX
         };
 
-        // CDK uses the first position that fits in the viewport, so near an edge the card moves beside the host instead of over it
         const positionStrategy = this.overlayPositionBuilder
             .flexibleConnectedTo(this.elementRef)
             .withPositions([
