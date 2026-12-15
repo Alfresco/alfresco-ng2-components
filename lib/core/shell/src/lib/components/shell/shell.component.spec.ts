@@ -16,7 +16,7 @@
  */
 
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { AppConfigService, UnitTestingUtils } from '@alfresco/adf-core';
+import { AppConfigService, LayoutContainerComponent, UnitTestingUtils } from '@alfresco/adf-core';
 import { ShellLayoutComponent } from './shell.component';
 import { provideRouter, RouterModule } from '@angular/router';
 import { of } from 'rxjs';
@@ -216,13 +216,34 @@ describe('AppLayoutComponent', () => {
         });
 
         it('should send focus to main content', () => {
+            const id = component.layout.container.mainContentId;
             const mainContentElement = jasmine.createSpyObj<HTMLElement>('mainContent', ['focus']);
-            spyOn(document, 'getElementById').and.callThrough().withArgs('adf-main-content').and.returnValue(mainContentElement);
+            spyOn(document, 'getElementById').and.callThrough().withArgs(id).and.returnValue(mainContentElement);
 
             skipLinkElement.click();
 
-            expect(document.getElementById).toHaveBeenCalledWith('adf-main-content');
+            expect(document.getElementById).toHaveBeenCalledWith(id);
             expect(mainContentElement.focus).toHaveBeenCalled();
+            expect(skipLinkElement.getAttribute('href')).toBe(`#${id}`);
+        });
+
+        it('should focus on its own layout rather than a duplicate layout', () => {
+            const fakeLayout = TestBed.createComponent(LayoutContainerComponent);
+            document.body.appendChild(fakeLayout.nativeElement);
+            fakeLayout.detectChanges();
+
+            document.body.appendChild(fixture.nativeElement);
+            fixture.detectChanges();
+
+            const layoutId = component.layout.container.mainContentId;
+
+            skipLinkElement.click();
+            fixture.detectChanges();
+
+            expect(layoutId).not.toBe(fakeLayout.componentInstance.mainContentId);
+            expect(document.activeElement?.id).toBe(layoutId);
+
+            fakeLayout.destroy();
         });
     });
 

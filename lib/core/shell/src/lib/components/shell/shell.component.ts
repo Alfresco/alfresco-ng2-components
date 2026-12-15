@@ -165,6 +165,6 @@ export class ShellLayoutComponent implements OnInit {
 
     skipToMainContent(event: MouseEvent): void {
         event.preventDefault();
-        document.getElementById('adf-main-content')?.focus();
+        this.layout.container.focusMainContent();
     }
 }
