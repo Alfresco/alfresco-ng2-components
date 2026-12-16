@@ -30,6 +30,10 @@ const WEB_SCHEME = /^https?:\/\//i;
     imports: [TranslatePipe]
 })
 export class SignalHyperlinkWidgetComponent extends SignalFormWidget<string | null> {
+    protected readonly labelId = computed(() => `${this.inputId()}-label`);
+
+    protected readonly linkNameIds = computed(() => (this.definition().name ? `${this.labelId()} ${this.inputId()}` : null));
+
     protected readonly url = computed(() => {
         const target = this.field()().value() || this.definition().hyperlinkUrl;
         if (!target) {

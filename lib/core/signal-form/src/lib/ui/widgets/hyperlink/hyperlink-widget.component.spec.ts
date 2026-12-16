@@ -76,4 +76,21 @@ describe('SignalHyperlinkWidgetComponent', () => {
         expect(name).toBe('Site');
         expect(tooltip).toBe('Open the site');
     });
+
+    it('should name the link after the field name and its own text', () => {
+        const form = createFieldsForm([{ id: 'site', name: 'Site', type: 'hyperlink', hyperlinkUrl: 'hyland.com' }]);
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'site');
+        const anchor = link(fixture.nativeElement, 'site');
+        const labelId = fixture.nativeElement.querySelector('.adf-label').id;
+
+        expect(anchor.getAttribute('aria-labelledby')).toBe(`${labelId} site`);
+    });
+
+    it('should not point the link at a label when the field has no name', () => {
+        const form = createFieldsForm([{ id: 'unnamed', type: 'hyperlink', hyperlinkUrl: 'hyland.com' }]);
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'unnamed');
+        const anchor = link(fixture.nativeElement, 'unnamed');
+
+        expect(anchor.hasAttribute('aria-labelledby')).toBe(false);
+    });
 });

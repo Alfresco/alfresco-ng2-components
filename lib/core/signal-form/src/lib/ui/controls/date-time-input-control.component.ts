@@ -21,6 +21,7 @@ import {
     ChangeDetectionStrategy,
     Component,
     computed,
+    effect,
     inject,
     input,
     model,
@@ -36,19 +37,19 @@ import { MatInputModule } from '@angular/material/input';
 import { MatTimepickerModule } from '@angular/material/timepicker';
 import { TranslatePipe } from '@ngx-translate/core';
 import { debounceTime, Subject } from 'rxjs';
-import { ADF_DATE_FORMATS, AdfDateFnsAdapter } from '@alfresco/adf-core';
+import { ADF_DATE_FORMATS, AdfDateFnsAdapter, DateFnsUtils } from '@alfresco/adf-core';
 import { DateFieldValue } from '../../definition/form-definition.interface';
 import { FieldErrorMessage } from '../widgets/field-error-message';
 import { SignalFieldErrorComponent } from '../widgets/field-error/field-error.component';
+import { DEFAULT_TIME_FORMAT, splitDateTimeFormat } from './date-time-format';
 import { SignalFieldErrorStateDirective } from './field-error-state.directive';
 import { combinedDateTime, isSameDateValue, pickerDate, typedPickerValue } from './picker-values';
 import { TYPING_PAUSE_MS } from './typing-pause';
 
-const TIME_FORMAT = 'HH:mm';
-const DATE_TIME_PICKER_FORMATS: MatDateFormats = {
-    parse: { ...ADF_DATE_FORMATS.parse, timeInput: TIME_FORMAT },
-    display: { ...ADF_DATE_FORMATS.display, timeInput: TIME_FORMAT, timeOptionLabel: TIME_FORMAT }
-};
+const createDateTimePickerFormats = (): MatDateFormats => ({
+    parse: { ...ADF_DATE_FORMATS.parse, timeInput: DEFAULT_TIME_FORMAT },
+    display: { ...ADF_DATE_FORMATS.display, timeInput: DEFAULT_TIME_FORMAT, timeOptionLabel: DEFAULT_TIME_FORMAT }
+});
 
 @Component({
     selector: 'adf-signal-date-time-input',
@@ -56,7 +57,7 @@ const DATE_TIME_PICKER_FORMATS: MatDateFormats = {
     styleUrl: './date-time-input-control.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
-        { provide: MAT_DATE_FORMATS, useValue: DATE_TIME_PICKER_FORMATS },
+        { provide: MAT_DATE_FORMATS, useFactory: createDateTimePickerFormats },
         AdfDateFnsAdapter,
         { provide: DateAdapter, useExisting: AdfDateFnsAdapter }
     ],
@@ -83,10 +84,12 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
     readonly placeholder = input('');
     readonly tooltip = input('');
     readonly error = input<FieldErrorMessage | null>(null);
+    readonly displayFormat = input<string | null>(null);
     readonly minDate = input<Date | null>(null);
     readonly maxDate = input<Date | null>(null);
 
     private readonly dateAdapter = inject(AdfDateFnsAdapter);
+    private readonly pickerFormats = inject(MAT_DATE_FORMATS);
     private readonly dayInput = viewChild.required<MatDatepickerInput<Date>>(MatDatepickerInput);
     private readonly day = signal<Date | null>(null);
     private readonly edited = new Subject<void>();
@@ -94,12 +97,13 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
 
     protected readonly time = signal<Date | null>(null);
     protected readonly timeInputId = computed(() => `${this.inputId()}-time`);
-    protected readonly timeInputLabel = computed(() => [this.label(), TIME_FORMAT].filter(Boolean).join(' '));
-    protected readonly timeFormat = TIME_FORMAT;
+    protected readonly timeFormat = computed(() => splitDateTimeFormat(this.displayFormat() ?? '').timeFormat);
+    protected readonly timeInputLabel = computed(() => [this.label(), this.timeFormat()].filter(Boolean).join(' '));
     protected readonly locked = computed(() => this.disabled() || this.readonly());
 
     constructor() {
         this.edited.pipe(debounceTime(TYPING_PAUSE_MS), takeUntilDestroyed()).subscribe(() => this.writeCombinedValue());
+        effect(() => this.applyDisplayFormat());
         afterRenderEffect({
             write: () => {
                 const value = this.value();
@@ -133,8 +137,17 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
         this.touched.set(true);
     }
 
+    private applyDisplayFormat(): void {
+        const { dateFormat, timeFormat } = splitDateTimeFormat(this.displayFormat() ?? '');
+        const dateFnsTimeFormat = DateFnsUtils.convertMomentToDateFnsFormat(timeFormat);
+        this.dateAdapter.displayFormat = dateFormat;
+        this.pickerFormats.parse.timeInput = dateFnsTimeFormat;
+        this.pickerFormats.display.timeInput = dateFnsTimeFormat;
+        this.pickerFormats.display.timeOptionLabel = dateFnsTimeFormat;
+    }
+
     private parseTypedDay(text: string): Date | null {
-        return typedPickerValue(this.dateAdapter, text, DATE_TIME_PICKER_FORMATS.parse.dateInput);
+        return typedPickerValue(this.dateAdapter, text, this.pickerFormats.parse.dateInput);
     }
 
     private writeCombinedValue(): void {

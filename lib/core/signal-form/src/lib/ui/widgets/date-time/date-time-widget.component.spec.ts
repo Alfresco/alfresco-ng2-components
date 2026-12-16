@@ -40,7 +40,7 @@ describe('SignalDateTimeWidgetComponent', () => {
         const fixture = renderWidget(SignalDateTimeWidgetComponent, form, 'meeting');
 
         typeInto(dayInput(fixture.nativeElement), '15-03-2024');
-        typeInto(timeInput(fixture.nativeElement), '10:30');
+        typeInto(timeInput(fixture.nativeElement), '10:30 AM');
         letPickerTypingPause(fixture);
         const submittedDatetime = form.submittedValues()['meeting'];
 
@@ -69,7 +69,7 @@ describe('SignalDateTimeWidgetComponent', () => {
         );
 
         await timePicker.openTimepicker();
-        await (await timePicker.getTimepicker()).selectOption({ text: '14:00' });
+        await (await timePicker.getTimepicker()).selectOption({ text: '02:00 PM' });
         const submittedDatetime = form.submittedValues()['meeting'];
 
         expect(submittedDatetime).toBe(new Date(2024, 2, 15, 14, 0).toISOString());
@@ -90,7 +90,7 @@ describe('SignalDateTimeWidgetComponent', () => {
         const form = createFieldsForm([{ id: 'meeting', name: 'Meeting', type: 'datetime' }]);
         const fixture = renderWidget(SignalDateTimeWidgetComponent, form, 'meeting');
 
-        typeInto(timeInput(fixture.nativeElement), '10:30');
+        typeInto(timeInput(fixture.nativeElement), '10:30 AM');
         letPickerTypingPause(fixture);
         const valid = form.valid();
         const submittedDatetime = form.submittedValues()['meeting'];
@@ -106,8 +106,44 @@ describe('SignalDateTimeWidgetComponent', () => {
         const shownDay = dayInput(fixture.nativeElement).value;
         const shownTime = timeInput(fixture.nativeElement).value;
 
-        expect(shownDay).toBe('15-03-2024');
-        expect(shownTime).toBe('10:30');
+        expect(shownDay).toBe('15-3-2024');
+        expect(shownTime).toBe('10:30 AM');
+    });
+
+    it('should show the initial datetime in the display format of the field', () => {
+        const form = createFieldsForm([{ id: 'meeting', type: 'datetime', value: '2024-03-15 02:45 PM', dateDisplayFormat: 'DD/MM/YYYY HH:mm' }]);
+        const fixture = renderWidget(SignalDateTimeWidgetComponent, form, 'meeting');
+        fixture.detectChanges();
+        const shownDay = dayInput(fixture.nativeElement).value;
+        const shownTime = timeInput(fixture.nativeElement).value;
+
+        expect(shownDay).toBe('15/03/2024');
+        expect(shownTime).toBe('14:45');
+    });
+
+    it('should submit a day and a time typed in the display format of the field', fakeAsync(() => {
+        const form = createFieldsForm([{ id: 'meeting', type: 'datetime', dateDisplayFormat: 'DD/MM/YYYY HH:mm' }]);
+        const fixture = renderWidget(SignalDateTimeWidgetComponent, form, 'meeting');
+
+        typeInto(dayInput(fixture.nativeElement), '15/03/2024');
+        typeInto(timeInput(fixture.nativeElement), '14:45');
+        letPickerTypingPause(fixture);
+        const submittedDatetime = form.submittedValues()['meeting'];
+
+        expect(submittedDatetime).toBe(new Date(2024, 2, 15, 14, 45).toISOString());
+    }));
+
+    it('should offer the times in the time format of the field', async () => {
+        const form = createFieldsForm([{ id: 'meeting', type: 'datetime', dateDisplayFormat: 'DD/MM/YYYY HH:mm' }]);
+        const fixture = renderWidget(SignalDateTimeWidgetComponent, form, 'meeting');
+        const timePicker = await TestbedHarnessEnvironment.loader(fixture).getHarness(
+            MatTimepickerInputHarness.with({ selector: '[data-automation-id="adf-date-time-widget-time-input"]' })
+        );
+
+        await timePicker.openTimepicker();
+        const options = await (await timePicker.getTimepicker()).getOptions({ text: '14:00' });
+
+        expect(options.length).toBe(1);
     });
 
     it('should open the day picker with Enter', async () => {
@@ -163,7 +199,16 @@ describe('SignalDateTimeWidgetComponent', () => {
         const fixture = renderWidget(SignalDateTimeWidgetComponent, form, 'meeting');
         const labelText = fixture.nativeElement.querySelector('[data-automation-id="adf-date-time-widget-label"]')?.textContent;
 
-        expect(labelText).toBe('Meeting');
+        expect(labelText).toBe('Meeting (D-M-YYYY hh:mm A)');
+    });
+
+    it('should show the display format of the field in its label', () => {
+        const form = createFieldsForm([{ id: 'meeting', name: 'Meeting', type: 'datetime', dateDisplayFormat: 'DD/MM/YYYY HH:mm' }]);
+
+        const fixture = renderWidget(SignalDateTimeWidgetComponent, form, 'meeting');
+        const labelText = fixture.nativeElement.querySelector('[data-automation-id="adf-date-time-widget-label"]')?.textContent;
+
+        expect(labelText).toBe('Meeting (DD/MM/YYYY HH:mm)');
     });
 
     it('should show its label to the left when the form asks for it', () => {

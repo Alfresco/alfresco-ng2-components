@@ -1,6 +1,6 @@
 <div class="adf-hyperlink-widget">
-    <span class="adf-label">{{ definition().name ?? '' | translate }}</span>
+    <span class="adf-label" [id]="labelId()">{{ definition().name ?? '' | translate }}</span>
     <div [title]="definition().tooltip ?? ''">
-        <a [id]="inputId()" [href]="url()" target="_blank" rel="nofollow noopener">{{ text() }}</a>
+        <a [id]="inputId()" [attr.aria-labelledby]="linkNameIds()" [href]="url()" target="_blank" rel="nofollow noopener">{{ text() }}</a>
     </div>
 </div>
