@@ -66,8 +66,8 @@
                 (click)="addExistingTagToTagsToAssign(tagRow)">
                     {{ tagRow.entry.tag }}
             </mat-list-item>
-            <p *ngIf="!existingTags?.length">{{ 'TAG.TAGS_CREATOR.NO_EXISTING_TAGS' | translate }}</p>
         </mat-list>
+        <p class="adf-empty-tag" *ngIf="!existingTags?.length">{{ 'TAG.TAGS_CREATOR.NO_EXISTING_TAGS' | translate }}</p>
         <mat-spinner
             *ngIf="spinnerVisible"
             class="adf-tags-creator-spinner"

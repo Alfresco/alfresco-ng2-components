@@ -582,7 +582,7 @@ describe('TagsCreatorComponent', () => {
             }
 
             function getExistingTagsName(): string[] {
-                return getExistingTags().map((el) => el.textContent.trim());
+                return getExistingTags().map((el) => el.textContent.trim() ?? '');
             }
 
             it('should call findTagByName on tagService using name set in input', fakeAsync(() => {

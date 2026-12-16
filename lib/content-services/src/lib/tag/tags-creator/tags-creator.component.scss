@@ -56,6 +56,10 @@ adf-tags-creator {
             display: flex;
             flex-direction: column;
 
+            .adf-empty-tag {
+                margin: 0;
+            }
+
             .adf-tag {
                 margin: 0;
                 padding: 4px;
