@@ -67,7 +67,8 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
                 this.flipVertically(preferred),
                 this.flipHorizontally(preferred),
                 this.flipHorizontally(this.flipVertically(preferred))
-            ]);
+            ])
+            .withPush(false);
 
         this.overlayRef = this.overlay.create({ positionStrategy });
     }
