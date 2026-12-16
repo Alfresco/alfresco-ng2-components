@@ -569,13 +569,20 @@ describe('TagsCreatorComponent', () => {
         });
 
         describe('Existing tags', () => {
+            const tag1 = 'Tag 1';
+            const tag2 = 'Tag 2';
+
             /**
              * Get the existing tags
              *
              * @returns list of tags
              */
-            function getExistingTags(): string[] {
-                return testingUtils.getAllByCSS('.adf-existing-tags-panel .adf-tag').map((el) => el.nativeElement.textContent.trim());
+            function getExistingTags(): HTMLElement[] {
+                return testingUtils.getAllByCSS('.adf-existing-tags-panel .adf-tag').map((el) => el.nativeElement);
+            }
+
+            function getExistingTagsName(): string[] {
+                return getExistingTags().map((el) => el.textContent.trim());
             }
 
             it('should call findTagByName on tagService using name set in input', fakeAsync(() => {
@@ -608,9 +615,6 @@ describe('TagsCreatorComponent', () => {
             }));
 
             it('should display loaded existing tags', fakeAsync(() => {
-                const tag1 = 'Tag 1';
-                const tag2 = 'Tag 2';
-
                 spyOn(tagService, 'searchTags').and.returnValue(
                     of({
                         list: {
@@ -624,13 +628,30 @@ describe('TagsCreatorComponent', () => {
                 component.tagNameControl.markAsTouched();
                 fixture.detectChanges();
 
-                expect(getExistingTags()).toEqual([tag1, tag2]);
+                const existingTagsName = getExistingTagsName();
+                expect(existingTagsName).toEqual([tag1, tag2]);
+            }));
+
+            it('should render existing tags as list with listitem roles', fakeAsync(() => {
+                spyOn(tagService, 'searchTags').and.returnValue(
+                    of({
+                        list: {
+                            entries: [{ entry: { tag: tag1 } }, { entry: { tag: tag2 } }],
+                            pagination: {}
+                        }
+                    } as TagPaging)
+                );
+
+                typeTag('Tag');
+
+                const existingTagsList: HTMLElement = testingUtils.getByDataAutomationId('adf-existing-tags-list').nativeElement;
+                const existingTags = getExistingTags();
+
+                expect(existingTagsList.getAttribute('role')).toBe('list');
+                expect(existingTags.every((existingTag) => existingTag.getAttribute('role') === 'listitem')).toBeTrue();
             }));
 
             it('should announce the status of tags available', fakeAsync(() => {
-                const tag1 = 'Tag 1';
-                const tag2 = 'Tag 2';
-
                 spyOn(tagService, 'searchTags').and.returnValue(
                     of({
                         list: {
@@ -648,8 +669,6 @@ describe('TagsCreatorComponent', () => {
             }));
 
             it('should exclude tags passed through tags input from loaded existing tags', fakeAsync(() => {
-                const tag1 = 'Tag 1';
-                const tag2 = 'Tag 2';
                 component.tags = [tag1];
 
                 spyOn(tagService, 'searchTags').and.returnValue(
@@ -663,7 +682,7 @@ describe('TagsCreatorComponent', () => {
 
                 typeTag('Tag');
 
-                expect(getExistingTags()).toEqual([tag2]);
+                expect(getExistingTagsName()).toEqual([tag2]);
             }));
 
             it('should not display existing tags if searching fails', fakeAsync(() => {
@@ -672,7 +691,7 @@ describe('TagsCreatorComponent', () => {
 
                 typeTag('Tag');
 
-                expect(getExistingTags()).toEqual([]);
+                expect(getExistingTagsName()).toEqual([]);
                 expect(notificationService.showError).toHaveBeenCalledWith('TAG.TAGS_CREATOR.ERRORS.FETCH_TAGS');
             }));
 
@@ -706,7 +725,7 @@ describe('TagsCreatorComponent', () => {
 
                 typeTag(tag);
 
-                expect(getExistingTags()).toEqual([tag]);
+                expect(getExistingTagsName()).toEqual([tag]);
             }));
 
             it('should not display exact tag if that tag was passed through tags input', fakeAsync(() => {
@@ -723,7 +742,7 @@ describe('TagsCreatorComponent', () => {
 
                 typeTag(tag);
 
-                expect(getExistingTags()).toEqual([]);
+                expect(getExistingTagsName()).toEqual([]);
             }));
 
             it('should not display exact tag if exact tag loading fails', fakeAsync(() => {
@@ -732,14 +751,12 @@ describe('TagsCreatorComponent', () => {
 
                 typeTag('Tag');
 
-                expect(getExistingTags()).toEqual([]);
+                expect(getExistingTagsName()).toEqual([]);
                 expect(notificationService.showError).toHaveBeenCalledWith('TAG.TAGS_CREATOR.ERRORS.FETCH_TAGS');
             }));
 
             it('should exact tag be above others existing tags when there are some different existing tags than exact tag', fakeAsync(() => {
                 const tag = 'Tag';
-                const tag1 = 'Tag 1';
-                const tag2 = 'Tag 2';
 
                 spyOn(tagService, 'findTagByName').and.returnValue(
                     of({
@@ -759,7 +776,7 @@ describe('TagsCreatorComponent', () => {
                 );
                 typeTag(tag);
 
-                expect(getExistingTags()).toEqual([tag, tag1, tag2]);
+                expect(getExistingTagsName()).toEqual([tag, tag1, tag2]);
             }));
 
             it('should selection be disabled if mode is Create', fakeAsync(() => {
@@ -791,7 +808,7 @@ describe('TagsCreatorComponent', () => {
                 fixture.detectChanges();
 
                 expect(await getAddedTags()).toEqual([selectedTag.entry.tag]);
-                expect(getExistingTags()).toEqual([leftTag]);
+                expect(getExistingTagsName()).toEqual([leftTag]);
             }));
         });
 

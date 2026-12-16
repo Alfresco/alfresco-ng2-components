@@ -59,10 +59,12 @@
                 }
             }
         </output>
-        <mat-list *ngIf="!spinnerVisible && existingTags" [disabled]="isOnlyCreateMode()">
-            <mat-list-item *ngFor="let tagRow of existingTags" class="adf-tag"
-                           (click)="addExistingTagToTagsToAssign(tagRow)">
-                {{ tagRow.entry.tag }}
+        <mat-list data-automation-id="adf-existing-tags-list" role="list" *ngIf="!spinnerVisible && existingTags" [disabled]="isOnlyCreateMode()">
+            <mat-list-item
+                role="listitem"
+                *ngFor="let tagRow of existingTags" class="adf-tag"
+                (click)="addExistingTagToTagsToAssign(tagRow)">
+                    {{ tagRow.entry.tag }}
             </mat-list-item>
             <p *ngIf="!existingTags?.length">{{ 'TAG.TAGS_CREATOR.NO_EXISTING_TAGS' | translate }}</p>
         </mat-list>
