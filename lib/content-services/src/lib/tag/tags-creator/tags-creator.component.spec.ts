@@ -628,11 +628,10 @@ describe('TagsCreatorComponent', () => {
                 component.tagNameControl.markAsTouched();
                 fixture.detectChanges();
 
-                const existingTagsName = getExistingTagsName();
-                expect(existingTagsName).toEqual([tag1, tag2]);
+                expect(getExistingTagsName()).toEqual([tag1, tag2]);
             }));
 
-            it('should render existing tags as list with listitem roles', fakeAsync(() => {
+            it('should render existing tags as list with listitem role', fakeAsync(() => {
                 spyOn(tagService, 'searchTags').and.returnValue(
                     of({
                         list: {

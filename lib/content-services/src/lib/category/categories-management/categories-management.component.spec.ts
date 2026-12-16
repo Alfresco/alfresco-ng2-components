@@ -277,7 +277,7 @@ describe('CategoriesManagementComponent', () => {
             expect(existingCategoriesTitle.textContent.trim()).toBe('CATEGORIES_MANAGEMENT.EXISTING_CATEGORIES');
         }));
 
-        it('should render existing categories as list with listitem roles', fakeAsync(() => {
+        it('should render existing categories as list with listitem role', fakeAsync(() => {
             typeCategory('test');
 
             const existingCategoriesList: HTMLElement = unitTestingUtils.getByCSS('.adf-categories-management-list').nativeElement;
