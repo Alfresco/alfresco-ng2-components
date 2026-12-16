@@ -135,8 +135,27 @@ The batch contains:
     - **auto-fixable**: give the exact mechanical fix (a short diff or the precise replacement). If the same fix applies to several records, give it once and list the locations.
     - **escalate**: refine the playbook for this concrete case — what broke, why it needs a human architectural decision, the viable options with trade-offs, and your recommendation. Keep it decidable without the build log.
     - **blocked**: explain what has to be unblocked first (for example the failed update stage) and how.
-4. If a failure turns out to be a plain rename or moved import, propose the `knownRenames` / `knownModuleMoves` entry for `scripts/update-angular/triage-config.json` so later runs classify it deterministically.
+4. Tag every escalation option, and every auto-fixable fix, with whether the implement agent can carry it out (see **Implementability**).
+5. If a failure turns out to be a plain rename or moved import, propose the `knownRenames` / `knownModuleMoves` entry for `scripts/update-angular/triage-config.json` so later runs classify it deterministically.
+
+## Implementability
+
+After a human approves an option, an agent implements it under fixed limits. If it cannot both apply the change and prove that the targeted failure is resolved, it reports the option as skipped or inconclusive and no fix is delivered. Tag each option so reviewers do not approve options that will fail:
+
+- `🤖 Agent`: every limit below is met.
+- `👤 Human only — <reason>`: at least one limit is not met, or you are not sure that it is. Name the limit.
+
+The implement agent:
+
+1. Cannot change dependencies: no edits to any `package.json` (dependencies, versions, `exports`, scripts), lock file or `pnpm-workspace.yaml`, and it cannot install, add, remove or pin packages. It works only with the packages already installed on the branch.
+2. Cannot edit `.github/`, `CODEOWNERS`, `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `AGENTS.md` or other repository policy files.
+3. Cannot weaken checks: no disabling or downgrading lint rules, no lowering `tsconfig` strictness, no `@ts-ignore`, `@ts-expect-error` or `eslint-disable`, no skipped or loosened tests.
+4. Cannot make decisions: the option must say exactly what to change and where. An option that leaves a choice open (for example "decide whether consumers run the output in Node", or "check callers and adapt") is human-only until that choice is made. If a question can be answered by reading the workspace, such as how a serializer handles `undefined` or who calls a constructor, answer it yourself and write the answer into the option rather than leaving it to the implementer.
+5. Can only verify with Nx targets (`pnpm nx run <project>:<target>`) and `pnpm exec tsc`, `eslint` or `prettier`, comparing the diagnostics before and after. It cannot run JavaScript directly, use a browser, run e2e tests, reach other services, or check downstream consumers or published packages. If the only real evidence that the option works would come from one of those, it is human-only.
+6. Has about 30 minutes for baseline checks, edits and re-checks. Large mechanical rewrites across many files (for example adding extensions to every relative import of a library) are human-only.
+
+Judge each option on its merits first, then tag it. Do not change your recommendation just because it is human-only, but when the recommended option is human-only, say so next to the recommendation and name the best `🤖 Agent` option, if there is one.
 
 ## Comment format
 
-Start with the batch heading, then one section per escalation id or file, using tables where they help. Keep the comment under 60,000 characters.
+Start with the batch heading, then one section per escalation id or file, using tables where they help. In option tables, add an `Agent` column holding the implementability tag; give the tag of an auto-fixable fix on its own line under the fix. Keep the comment under 60,000 characters.
