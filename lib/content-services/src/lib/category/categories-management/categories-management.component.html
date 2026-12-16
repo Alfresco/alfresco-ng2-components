@@ -77,11 +77,13 @@
                     (click)='addCategoryToAssign(category)'>
                         {{ category.name }}
                 </mat-list-item>
-                <p *ngIf="!existingCategories?.length && !existingCategoriesLoading"
-                   data-automation-id="no-categories-message">
-                    {{ 'CATEGORIES_MANAGEMENT.NO_EXISTING_CATEGORIES' | translate }}
-                </p>
             </mat-list>
+            <p
+                class="adf-empty-category"
+                *ngIf="!existingCategories?.length && !existingCategoriesLoading"
+                data-automation-id="no-categories-message">
+                {{ 'CATEGORIES_MANAGEMENT.NO_EXISTING_CATEGORIES' | translate }}
+            </p>
         </ng-container>
         <mat-spinner
             *ngIf="existingCategoriesLoading"
