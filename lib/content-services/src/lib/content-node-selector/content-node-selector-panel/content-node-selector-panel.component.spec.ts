@@ -431,7 +431,7 @@ describe('ContentNodeSelectorPanelComponent', () => {
                 expect(fakeNodePage.list.pagination.hasMoreItems).toBe(false);
             });
 
-            ['-mysites-', '-favorites-'].forEach((disabledFolderId) => {
+            ['-mysites-', '-favorites-', '-favoriteSites-', '-sites-'].forEach((disabledFolderId) => {
                 it(`should not update chosen node when currently selected location is the ${disabledFolderId} folder`, () => {
                     const fakeNode = new Node({
                         id: 'fake-node',

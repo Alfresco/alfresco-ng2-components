@@ -20,6 +20,7 @@ import { PaginationModel } from '@alfresco/adf-core';
 import { TestBed } from '@angular/core/testing';
 import {
     Favorite,
+    FavoritesApi,
     FavoritePaging,
     FavoritePagingList,
     NodeEntry,
@@ -145,6 +146,64 @@ describe('CustomResourcesService', () => {
         });
     });
 
+    describe('loadFavoriteSites', () => {
+        const pagination: PaginationModel = { maxItems: 100, skipCount: 20 };
+        const fakeSite = new Site({ id: 'site-id', guid: 'site-guid', title: 'Site Title', visibility: Site.VisibilityEnum.PUBLIC });
+        const fakePagination = { count: 1, hasMoreItems: false, totalItems: 1, skipCount: 20, maxItems: 100 };
+
+        let listFavoriteSitesSpy: jasmine.Spy<FavoritesApi['listFavoriteSitesForPerson']>;
+
+        beforeEach(() => {
+            listFavoriteSitesSpy = spyOn(customResourcesService.favoritesApi, 'listFavoriteSitesForPerson').and.returnValue(
+                Promise.resolve(new SitePaging({ list: { entries: [new SiteEntry({ entry: fakeSite })], pagination: fakePagination } }))
+            );
+        });
+
+        it('should request favorite sites of the current user with the given pagination', (done) => {
+            customResourcesService.loadFavoriteSites(pagination).subscribe(() => {
+                expect(listFavoriteSitesSpy).toHaveBeenCalledOnceWith('-me-', {
+                    maxItems: 100,
+                    skipCount: 20
+                });
+                done();
+            });
+        });
+
+        it('should return sites with name set from the title and keep the other site fields', (done) => {
+            customResourcesService.loadFavoriteSites(pagination).subscribe((result) => {
+                expect(result.list.entries.length).toBe(1);
+                expect(result.list.entries[0].entry).toEqual(jasmine.objectContaining({ ...fakeSite, name: 'Site Title' }));
+                done();
+            });
+        });
+
+        it('should keep the pagination of the response', (done) => {
+            customResourcesService.loadFavoriteSites(pagination).subscribe((result) => {
+                expect(result.list.pagination).toEqual(jasmine.objectContaining(fakePagination));
+                done();
+            });
+        });
+
+        it('should not modify the sites returned by the api', (done) => {
+            customResourcesService.loadFavoriteSites(pagination).subscribe(() => {
+                expect(fakeSite).not.toEqual(jasmine.objectContaining({ name: 'Site Title' }));
+                done();
+            });
+        });
+
+        it('should emit an error when the api request fails', (done) => {
+            const error = new Error('request failed');
+            listFavoriteSitesSpy.and.returnValue(Promise.reject(error));
+
+            customResourcesService.loadFavoriteSites(pagination).subscribe({
+                error: (err) => {
+                    expect(err).toBe(error);
+                    done();
+                }
+            });
+        });
+    });
+
     describe('loadFolderByNodeId', () => {
         const pagination: PaginationModel = {
             maxItems: 100,
@@ -191,6 +250,13 @@ describe('CustomResourcesService', () => {
 
             customResourcesService.loadFolderByNodeId('-favorites-', pagination, ['include'], 'where');
             expect(customResourcesService.loadFavorites).toHaveBeenCalledWith(pagination, ['include'], 'where');
+        });
+
+        it('should call loadFavoriteSites when nodeId is -favoriteSites-', () => {
+            spyOn(customResourcesService, 'loadFavoriteSites').and.stub();
+
+            customResourcesService.loadFolderByNodeId('-favoriteSites-', pagination, ['include'], 'where');
+            expect(customResourcesService.loadFavoriteSites).toHaveBeenCalledWith(pagination);
         });
 
         it('should call getRecentFiles when nodeId is -recent-', () => {
@@ -380,6 +446,7 @@ describe('CustomResourcesService', () => {
             expect(customResourcesService.isCustomSource('-mysites-')).toBeTrue();
             expect(customResourcesService.isCustomSource('-favorites-')).toBeTrue();
             expect(customResourcesService.isCustomSource('-recent-')).toBeTrue();
+            expect(customResourcesService.isCustomSource('-favoriteSites-')).toBeTrue();
         });
 
         it('should return false for other sources', () => {
