@@ -77,7 +77,7 @@
     "LOADER_LABEL": "Ladeprogramm für Dokumentenliste",
     "FILE_AUTO_DOWNLOAD_DIALOG": {
       "HEADER": "Laden der Vorschau reagiert nicht",
-      "LABEL": "Zur Ansicht dieses Dokuments herunterladen, oder abbrechen, um ohne Vorschau fortzufahren",
+      "LABEL": "Zur Ansicht dieses Dokuments herunterladen, oder abbrechen, um ohne Vorschau fortzufahren.",
       "ACTIONS": {
         "CANCEL": "Abbrechen",
         "DOWNLOAD": "Herunterladen"
@@ -109,7 +109,7 @@
     "MOVE_ITEM": "'{{ name }}' verschieben nach...",
     "NO_RESULTS": "Keine Ergebnisse gefunden",
     "SEARCH": "Suchen",
-    "SEARCH_RESULTS": "Ergebnisse durchsuchen",
+    "SEARCH_RESULTS": "Suchergebnisse",
     "SELECT_LIBRARY": "Bibliothek auswählen",
     "UPLOAD_BUTTON_SEARCH_WARNING_MESSAGE": "Sie können während einer laufenden Suche keine Datei hochladen.",
     "UPLOAD_BUTTON_PERMISSION_WARNING_MESSAGE": "Benutzer besitzt keine Berechtigung, um Inhalt in Ordner hochzuladen",
@@ -183,7 +183,7 @@
     "EXISTING_CATEGORIES_AVAILABLE": "{{ categoriesCount }} vorhandene Kategorien verfügbar für {{ wordTyped }}",
     "GENERIC_CREATE": "Erstellen: {{name}}",
     "NAME": "Kategoriename",
-    "LOADING": "Laden",
+    "LOADING": "Wird geladen",
     "NO_CATEGORIES_ADDED": "Derzeit gibt es keine Kategorien hinzugefügt",
     "ERRORS": {
       "NOT_FOUND": "Kategorie nicht gefunden",
@@ -222,14 +222,14 @@
       }
     },
     "ARIA-LABEL": {
-      "VERSION": "Dateiversion",
+      "VERSION": "Dateiversion {{ version }}",
       "DIALOG": "Upload-Liste",
       "DIALOG_MAXIMIZE": "Upload-Dialog maximieren",
       "DIALOG_MINIMIZE": "Upload-Dialog minimieren",
       "DIALOG_CLOSE": "Upload-Dialog schließen",
       "STOP_ALL": "Uploads anhalten",
       "UPLOAD_SUCCESSFUL": "Datei {{ file }} erfolgreich hochgeladen",
-      "STOP_FILE": "Datei {{ Datei }} anhalten",
+      "STOP_FILE": "Datei {{ file }} stoppen",
       "STOP_FILE_UPLOAD": "Datei-Upload {{ file }} anhalten",
       "UPLOAD_FILE_ERROR": "Upload-Fehler {{ error }}",
       "CONFIRMATION": {
@@ -332,8 +332,8 @@
       "VALIDATION": {
         "REQUIRED-VALUE": "Erforderlicher Wert",
         "NO-DAYS": "Keine Tage ausgewählt.",
-        "INVALID-FORMAT": "Unzulässiges Format",
-        "INVALID-DATE": "Unzulässiges Datum. Das Datum muss das Format '{{ requiredFormat }}' haben.",
+        "INVALID-FORMAT": "Ungültiges Format",
+        "INVALID-DATE": "Ungültiges Datum. Das Datum muss das Format '{{ requiredFormat }}' haben.",
         "BEYOND-MAX-DATE": "Das Datum liegt nach dem maximal zulässigen Datum.",
         "INVALID-DATETIME": "Datum/Uhrzeit ungültig. Datum/Uhrzeit muss das Format '{{ requiredFormat }}' haben.",
         "BEYOND-MAX-DATETIME": "Datum/Uhrzeit liegt über dem Höchstwert für Datum/Uhrzeit."
@@ -346,7 +346,7 @@
       "PEOPLE": "Personen"
     },
     "FACET_FIELDS": {
-      "MODIFIER_LABEL": "Geändert von",
+      "MODIFIER_LABEL": "Bearbeitet von",
       "CREATOR_LABEL": "Erstellt von"
     },
     "ICONS": {
@@ -415,15 +415,15 @@
     },
     "LOGICAL_SEARCH": {
       "MATCH_ALL": "ALLE",
-      "MATCH_ALL_LABEL": "Finden Sie ALLE diese Ausdrücke",
+      "MATCH_ALL_LABEL": "ALLE diese Wörter finden",
       "MATCH_ALL_HINT": "Ergebnisse stimmen mit allen hier eingegebenen Wörtern überein",
       "MATCH_ANY": "BELIEBIG",
-      "MATCH_ANY_LABEL": "Ordnen Sie einen der BELIEBIGEN Ausdrücke zu",
-      "MATCH_ANY_HINT": "Ergebnisse stimmen mit allen hier eingegebenen Wörtern überein",
+      "MATCH_ANY_LABEL": "Mit einem BELIEBIGEN dieser Wörter übereinstimmen",
+      "MATCH_ANY_HINT": "Ergebnisse stimmen mit einem der hier eingegebenen Wörter überein",
       "MATCH_EXACT": "EXAKT",
-      "MATCH_EXACT_LABEL": "Diesem EXACT PHRASE entsprechen",
+      "MATCH_EXACT_LABEL": "Diese EXAKTE WENDUNG finden",
       "MATCH_EXACT_HINT": "Ergebnisse stimmen mit der gesamten Phrase überein",
-      "EXCLUDE": "AUSSCHLIESSEN",
+      "EXCLUDE": "AUSSCHLIEßEN",
       "EXCLUDE_LABEL": "Diese Ausdrücke AUSSCHLIESSEN",
       "EXCLUDE_HINT": "Ergebnisse schließen Übereinstimmungen mit diesen Wörtern aus"
     },
@@ -474,8 +474,8 @@
       },
       "FILE_SIZE_UNIT_ABBREVIATION": {
         "KB": "KB",
-        "MB": "MN",
-        "GB": "SF"
+        "MB": "MB",
+        "GB": "GB"
       },
       "FILE_TYPE": "Dateityp",
       "FILE_TYPE_PLACEHOLDER": "Dateityp hinzufügen",
@@ -517,8 +517,8 @@
         "TITLE": "Inhalts-Typ ändern",
         "DESCRIPTION": "Wenn Sie diese Änderung am Content-Typ vornehmen, werden dem Dokument einige Eigenschaften und gespeicherte Metadaten dauerhaft hinzugefügt.",
         "CONFIRM": "Möchten Sie den Content-Typ wirklich ändern?",
-        "CANCEL": "Abbrechen",
-        "APPLY": "Änderungen speichern",
+        "CANCEL": "ABBRECHEN",
+        "APPLY": "ÄNDERUNGEN SPEICHERN",
         "VIEW_DETAILS": "Details anzeigen",
         "PROPERTY": {
           "NAME": "Name",
@@ -530,7 +530,7 @@
     "ERRORS": {
       "GENERIC": "Fehler beim Aktualisieren der Eigenschaft",
       "409": "Untergeordnetes Element darf nicht gleichen Namen haben [409]",
-      "422": "Unzulässiger Eigenschaftenwert"
+      "422": "Ungültiger Eigenschaftenwert"
     }
   },
   "SHARE": {
@@ -538,13 +538,13 @@
     "DIALOG-TITLE": "Freigeben",
     "DESCRIPTION": "Auf Link klicken um in die Zwischenablage zu kopieren.",
     "TITLE": "Link zum Teilen",
-    "SHARE-LINK": "Link teilen",
+    "SHARE-LINK": "Link freigeben",
     "SHARABLE-LINK-CREATED": "Teilbarer Link wird erstellt",
     "PUBLIC-CONTENT": "Dieser Inhalt ist für alle zugänglich, die diesen Link benutzen",
     "LINK-WITH-EXPIRY-SETTINGS": "Es wurde ein neuer Link mit Ablaufeinstellungen erstellt",
     "EXPIRES": "Läuft ab am",
     "LINK-EXPIRY-DATE": "Ablaufdatum des Links",
-    "EXPIRATION-LABEL": "Ablaufdatum. Datum im MM/DD/JJJ Format eingeben",
+    "EXPIRATION-LABEL": "Ablaufdatum. Datum im MM/DD/JJJJ Format eingeben",
     "EXPIRATION-PLACEHOLDER": "TT.MM.JJJJ",
     "CLIPBOARD-MESSAGE": "Link in die Zwischenablage kopiert",
     "CLOSE": "Schließen",
@@ -572,9 +572,9 @@
       "TITLE": "Berechtigung hinzufügen",
       "TYPE-MESSAGE": "Geben Sie etwas ein, um nach Gruppen oder Personen zu suchen",
       "NO-RESULT": "Für diese Suchanfrage wurden keine Ergebnisse gefunden",
-      "SELECT-ACTION": "Auswählen",
-      "ADD-ACTION": "Hinzufügen",
-      "CLOSE-ACTION": "Abbrechen",
+      "SELECT-ACTION": "AUSWÄHLEN",
+      "ADD-ACTION": "HINZUFÜGEN",
+      "CLOSE-ACTION": "ABBRECHEN",
       "BASE-DIALOG-TITLE": "Es wird nach Gruppen oder Personen gesucht, die hinzugefügt werden können...",
       "BASE_DIALOG_SCREEN_READER_TITLE": "Benutzer- oder Gruppenberechtigung hinzufügen",
       "EVERYONE": "JEDER",
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Ausgewähltes Gruppen- oder Benutzersymbol"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Keine Node-ID angegeben!",
+    "MISSING-ID": "Es wurde keine nodeId angegeben!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "{{ name }} umschalten"
     }
@@ -640,7 +640,7 @@
     },
     "ARIA": {
       "SELECTED": "{{ name }} ausgewählt",
-      "DESELECTED": "{{name}} Auswahl aufgehoben"
+      "DESELECTED": "{{ name }} abgewählt"
     }
   },
   "LIBRARY": {

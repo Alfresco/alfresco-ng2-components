@@ -29,7 +29,7 @@
       "THUMBNAIL": "Miniature",
       "DURATION": "Durée",
       "PARENT_TASK_ID": "ID de la tâche parent",
-      "NAME": "Nom",
+      "NAME": "Nom de la tâche",
       "ASSIGNEE": "Personne assignée",
       "ASSIGNEE_DEFAULT": "Aucune personne assignée",
       "PRIORITY": "Priorité",
@@ -96,7 +96,7 @@
       "CHECKLIST": {
         "NONE": "Aucune liste de contrôle",
         "DIALOG": {
-          "TITLE": "Nouvelle tâche cochée",
+          "TITLE": "Nouvelle vérification",
           "CANCEL-BUTTON": "Annuler",
           "ADD-BUTTON": "Ajouter une liste de contrôle",
           "PLACEHOLDER": "Nom"
@@ -191,7 +191,7 @@
       },
       "DEFAULT": {
         "RUNNING": "En cours",
-        "COMPLETED": "Achevé",
+        "COMPLETED": "Terminé",
         "ALL": "Tout"
       }
     },
@@ -292,7 +292,7 @@
         "LABEL": {
           "SELECT_APPLICATION": "Sélectionner l'application",
           "TYPE": "Sélectionner un processus",
-          "NAME": "Nom de processus",
+          "NAME": "Nom du processus",
           "SELECTED_PEOPLE": "Personnes sélectionnées"
         },
         "TYPE_PLACEHOLDER": "Choisissez une valeur...",

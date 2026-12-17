@@ -76,7 +76,7 @@
     },
     "LOADER_LABEL": "Chargeur de liste de documents",
     "FILE_AUTO_DOWNLOAD_DIALOG": {
-      "HEADER": "Aperçu du chargement non responsif",
+      "HEADER": "Le chargement de l'aperçu ne répond pas",
       "LABEL": "Téléchargez pour visualiser ce document ou annulez pour continuer sans aperçu.",
       "ACTIONS": {
         "CANCEL": "Annuler",
@@ -87,13 +87,13 @@
   "ALFRESCO_DOCUMENT_LIST": {
     "BUTTON": {
       "ACTION_CREATE": "Créer...",
-      "ACTION_NEW_FOLDER": "Nouveau Dossier",
+      "ACTION_NEW_FOLDER": "Nouveau dossier",
       "CREATE": "Créer",
       "CANCEL": "Annuler"
     }
   },
   "DROPDOWN": {
-    "PLACEHOLDER_LABEL": "Liste des Sites",
+    "PLACEHOLDER_LABEL": "Liste des sites",
     "MY_FILES_OPTION": "Mes fichiers"
   },
   "NODE_SELECTOR": {
@@ -149,23 +149,23 @@
       "NO_TAGS_CREATED": "Aucun tag créé",
       "NO_EXISTING_TAGS": "Aucun tag existant",
       "NO_EXISTING_TAGS_ANNOUNCEMENT": "Aucun tag existant pour {{ wordTyped }}",
-      "ONE_EXISTING_TAG_AVAILABLE": "Une balise disponible pour {{ wordTyped }}",
-      "EXISTING_TAGS_AVAILABLE": "{{ tagsCount }} balises existantes disponibles pour {{ wordTyped }}",
+      "ONE_EXISTING_TAG_AVAILABLE": "Un tag disponible pour {{ wordTyped }}",
+      "EXISTING_TAGS_AVAILABLE": "{{ tagsCount }} tags existants disponibles pour {{ wordTyped }}",
       "TITLE": "Créer des tags",
       "CREATE_TAG": "Créer : {{tag}}",
-      "TAG_SEARCH_PLACEHOLDER": "Recherche de balises",
+      "TAG_SEARCH_PLACEHOLDER": "Recherche de tags",
       "ERRORS": {
         "EXISTING_TAG": "Le tag existe déjà",
         "ALREADY_ADDED_TAG": "Le tag a déjà été ajouté",
-        "EMPTY_TAG": "Le nom du tag ne peut pas contenir que des espaces",
+        "EMPTY_TAG": "Le nom du tag ne peut pas contenir uniquement des espaces",
         "FETCH_TAGS": "Erreur lors de la récupération des tags",
         "CREATE_TAGS": "Erreur lors de la création des tags",
-        "SPECIAL_CHARACTERS": "Le nom de balise contient des caractères interdits"
+        "SPECIAL_CHARACTERS": "Le nom du tag ne peut pas contenir de caractères interdits"
       },
       "TOOLTIPS": {
         "DELETE_TAG": "Supprimer le tag"
       },
-      "TAGS_LOADING": "Chargement des Tags",
+      "TAGS_LOADING": "Chargement des tags",
       "CREATE_TAGS_SUCCESS": "Tags créés avec succès"
     }
   },
@@ -285,7 +285,7 @@
     },
     "INPUT": {
       "LABEL": "Rechercher",
-      "PLACEHOLDER": "Recherche de requêtes",
+      "PLACEHOLDER": "Requête de recherche",
       "ARIA-LABEL": "Rechercher"
     },
     "RESULTS": {
@@ -415,16 +415,16 @@
     },
     "LOGICAL_SEARCH": {
       "MATCH_ALL": "TOUT",
-      "MATCH_ALL_LABEL": "Associez TOUTES ces phrases",
+      "MATCH_ALL_LABEL": "Associez TOUS ces mots",
       "MATCH_ALL_HINT": "Les résultats correspondront à tous les mots saisis ici",
       "MATCH_ANY": "N'IMPORTE LEQUEL",
-      "MATCH_ANY_LABEL": "Associez N'IMPORTE QUELLE de ces phrases",
-      "MATCH_ANY_HINT": "Les résultats correspondront à chaque mot saisi ici",
+      "MATCH_ANY_LABEL": "Associez N'IMPORTE LEQUEL de ces mots",
+      "MATCH_ANY_HINT": "Les résultats correspondront à n'importe lequel des mots saisis ici",
       "MATCH_EXACT": "EXACT",
       "MATCH_EXACT_LABEL": "Correspondre à cette PHRASE EXACTE",
       "MATCH_EXACT_HINT": "Les résultats correspondront à cette phrase entière",
       "EXCLUDE": "EXCLURE",
-      "EXCLUDE_LABEL": "EXCLURE ces phrases",
+      "EXCLUDE_LABEL": "EXCLURE ces mots",
       "EXCLUDE_HINT": "Les résultats excluront toutes les correspondances contenant ces mots"
     },
     "DATE_RANGE_ADVANCED": {
@@ -473,9 +473,9 @@
         "EXACTLY": "Exactement"
       },
       "FILE_SIZE_UNIT_ABBREVIATION": {
-        "KB": "KO",
-        "MB": "MO",
-        "GB": "GO"
+        "KB": "Ko",
+        "MB": "Mo",
+        "GB": "Go"
       },
       "FILE_TYPE": "Type de fichier",
       "FILE_TYPE_PLACEHOLDER": "Ajouter un type de fichier",
@@ -504,7 +504,7 @@
       "MODIFIED_DATE": "Date de modification",
       "CONTENT_TYPE": "Type de contenu",
       "TAGS": "Balises",
-      "NO_TAGS_ADDED": "Aucune balise n’est actuellement ajoutée",
+      "NO_TAGS_ADDED": "Aucun tag n’est actuellement ajouté",
       "NO_ITEMS_MESSAGE": "Aucun {{ groupTitle }} n’est actuellement ajouté",
       "SAVE_OR_DISCARD_CHANGES": "Enregistrer ou rejeter les modifications pour continuer"
     },
@@ -556,7 +556,7 @@
       "REMOVE": "Supprimer"
     },
     "UNSHARE_ERROR": "Erreur lors de l'annulation du partage de ce fichier",
-    "UNSHARE_PERMISSION_ERROR": "Vous n'avez pas les droits d'accès pour ne pas partager ce fichier",
+    "UNSHARE_PERMISSION_ERROR": "Vous n'avez pas les droits d'accès pour annuler le partage de ce fichier",
     "INVALID_DATE_ERROR": "Date non valide"
   },
   "PERMISSION_MANAGER": {
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Icône du groupe ou utilisateur sélectionné"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Aucun ID de nœud spécifié !",
+    "MISSING-ID": "nodeId non fourni !",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Activer/désactiver {{ name }}"
     }
@@ -639,20 +639,20 @@
       "TOOLTIP": "Ouvrir le menu actions"
     },
     "ARIA": {
-      "SELECTED": "{{name}} sélectionné",
-      "DESELECTED": "{{name}} désélectionné"
+      "SELECTED": "{{ name }} sélectionné",
+      "DESELECTED": "{{ name }} désélectionné"
     }
   },
   "LIBRARY": {
     "DIALOG": {
-      "CREATE_TITLE": "Créer une Bibliothèque",
+      "CREATE_TITLE": "Créer une bibliothèque",
       "CREATE": "Créer",
-      "UPDATE": "Mis à jour",
+      "UPDATE": "Mettre à jour",
       "EDIT": "Modifier",
       "CANCEL": "Annuler",
       "FORM": {
         "DESCRIPTION": "Description",
-        "SITE_ID": "ID de Bibliothèque",
+        "SITE_ID": "ID de bibliothèque",
         "NAME": "Nom",
         "VISIBILITY": "Visibilité"
       }
@@ -675,7 +675,7 @@
     "ERRORS": {
       "GENERIC": "Un problème est survenu",
       "EXISTENT_SITE": "Cet ID de bibliothèque est indisponible. Essayez avec un autre ID de bibliothèque.",
-      "CONFLICT": "Cet ID de Bibliothèque est déjà utilisé. Vérifiez la corbeille.",
+      "CONFLICT": "Cet ID de bibliothèque est déjà utilisé. Vérifiez la corbeille.",
       "ID_TOO_LONG": "L'URL doit contenir 72 caractères maximum",
       "DESCRIPTION_TOO_LONG": "La description doit contenir 512 caractères maximum",
       "TITLE_TOO_LONG": "Le titre doit contenir 256 caractères maximum",
@@ -758,9 +758,9 @@
   "NODE_FAVORITE_DIRECTIVE": {
     "MESSAGES": {
       "NODE_ADDED": "Ajout de {{ name }} aux favoris",
-      "NODES_ADDED": "Ajout des éléments {{ number }} aux favoris",
+      "NODES_ADDED": "{{ number }} éléments ajoutés aux favoris",
       "NODE_REMOVED": "Suppression de {{ name }} des favoris",
-      "NODES_REMOVED": "Les éléments {{ number }} supprimés des favoris"
+      "NODES_REMOVED": "{{ number }} éléments supprimés des favoris"
     }
   }
 }
