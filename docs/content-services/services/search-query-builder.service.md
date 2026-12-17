@@ -41,8 +41,8 @@ Stores information from all the custom search and faceted search widgets, compil
     -   _updateQueryParams:_ `boolean`  - (Optional) When `true` (default) the encoded query is written to the `q` route query parameter. Pass `false` to execute without updating the URL.
     -   _queryBody:_ `SearchRequest`  - (Optional) Pre-built query to execute instead of building one from the current state.
 -   **getDefaultConfiguration**(): [`SearchConfiguration`](../../../lib/content-services/src/lib/search/models/search-configuration.interface.ts)`|undefined`<br/>
-
-    -   **Returns** [`SearchConfiguration`](../../../lib/content-services/src/lib/search/models/search-configuration.interface.ts)`|undefined` - 
+    Gets the active search configuration.
+    -   **Returns** [`SearchConfiguration`](../../../lib/content-services/src/lib/search/models/search-configuration.interface.ts)`|undefined` - The configuration matching `selectedConfigurationId` when it is set. Otherwise the configuration marked `default: true`, or the first available configuration when none is marked as default. Returns `undefined` when there are no configurations or the selected id is not available.
 
 -   **getFacetField**(label: `string`): [`FacetField`](../../../lib/content-services/src/lib/search/models/facet-field.interface.ts)<br/>
     Gets a facet field by label.

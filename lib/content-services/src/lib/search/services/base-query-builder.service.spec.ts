@@ -685,6 +685,64 @@ describe('BaseQueryBuilderService', () => {
         });
     });
 
+    describe('configuration selection by count', () => {
+        const singleConfig: SearchConfiguration = { ...mockSearchConfig, id: 'config-1', name: 'Config 1' };
+        const singleDefaultConfig: SearchConfiguration = { ...singleConfig, default: true };
+
+        const setConfigurations = (configurations: SearchConfiguration[]) => {
+            (appConfig.get as jasmine.Spy<(key: string) => SearchConfiguration[]>).and.returnValue(configurations);
+            service.resetToDefaults();
+        };
+
+        it('should return no configuration and no search forms when there are no visible configurations', () => {
+            setConfigurations([]);
+
+            expect(service.getDefaultConfiguration()).toBeUndefined();
+            expect(service.getSearchFormDetails()).toEqual([]);
+        });
+
+        describe('when there is exactly one configuration', () => {
+            it('should select and apply it when it is not marked as default', () => {
+                setConfigurations([singleConfig]);
+
+                expect(service.getDefaultConfiguration()).toBe(singleConfig);
+                expect(service.getSearchFormDetails()).toEqual([{ id: 'config-1', index: 0, name: 'Config 1', default: false, selected: true }]);
+                expect(service.config.id).toBe('config-1');
+                expect(service.categories.map((category) => category.id)).toEqual(['cat1']);
+                expect(service.filterQueries).toEqual(mockSearchConfig.filterQueries);
+            });
+
+            it('should select and apply it when it is marked as default', () => {
+                setConfigurations([singleDefaultConfig]);
+
+                expect(service.getDefaultConfiguration()).toBe(singleDefaultConfig);
+                expect(service.getSearchFormDetails()).toEqual([{ id: 'config-1', index: 0, name: 'Config 1', default: true, selected: true }]);
+                expect(service.config.id).toBe('config-1');
+                expect(service.categories.map((category) => category.id)).toEqual(['cat1']);
+                expect(service.filterQueries).toEqual(mockSearchConfig.filterQueries);
+            });
+        });
+
+        describe('when there are two or more configurations', () => {
+            const secondConfig: SearchConfiguration = { ...singleConfig, id: 'config-2', name: 'Config 2' };
+            const flaggedSecondConfig: SearchConfiguration = { ...secondConfig, default: true };
+
+            it('should select the first configuration when none is marked as default', () => {
+                setConfigurations([singleConfig, secondConfig]);
+
+                expect(service.getDefaultConfiguration()).toBe(singleConfig);
+                expect(service.getSearchFormDetails().map((form) => form.selected)).toEqual([true, false]);
+            });
+
+            it('should select only the configuration marked as default', () => {
+                setConfigurations([singleConfig, flaggedSecondConfig]);
+
+                expect(service.getDefaultConfiguration()).toBe(flaggedSecondConfig);
+                expect(service.getSearchFormDetails().map((form) => form.selected)).toEqual([false, true]);
+            });
+        });
+    });
+
     describe('resetToDefaults', () => {
         it('should emit configUpdated', (done) => {
             service.configUpdated.subscribe((config) => {
