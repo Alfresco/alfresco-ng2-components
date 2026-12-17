@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Wybrana grupa lub ikona użytkownika"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Nie określono identyfikatora węzła!",
+    "MISSING-ID": "Nie podano identyfikatora nodeId!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Przełącz {{ name }}"
     }
@@ -639,8 +639,8 @@
       "TOOLTIP": "Otwórz menu akcji"
     },
     "ARIA": {
-      "SELECTED": "Wybrano {{name}}",
-      "DESELECTED": "Odznaczono {{name}}"
+      "SELECTED": "Wybrano {{ name }}",
+      "DESELECTED": "Odznaczono {{ name }}"
     }
   },
   "LIBRARY": {

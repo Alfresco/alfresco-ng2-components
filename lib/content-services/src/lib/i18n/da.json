@@ -100,7 +100,7 @@
     "CANCEL": "Annuller",
     "CHOOSE": "Vælg",
     "ATTACH": "Vedhæft",
-    "CHOOSE_ITEM": "Vælg indhold der skal  vedhæftes fra '{{ name }}'",
+    "CHOOSE_ITEM": "Vælg indhold, der skal vedhæftes fra '{{ name }}'",
     "COPY": "Kopiér",
     "LINK": "Opret link",
     "COPY_ITEM": "Kopiér '{{ name }}' til...",
@@ -138,7 +138,7 @@
       "NEWTAG": "Ny tag"
     },
     "MESSAGES": {
-      "EXIST": "Denne tag findes allerede"
+      "EXIST": "Dette tag findes allerede"
     },
     "BUTTON": {
       "ADD": "Tilføj tag"
@@ -155,7 +155,7 @@
       "CREATE_TAG": "Opret: {{tag}}",
       "TAG_SEARCH_PLACEHOLDER": "Søg mærker",
       "ERRORS": {
-        "EXISTING_TAG": "Denne tag findes allerede",
+        "EXISTING_TAG": "Dette tag findes allerede",
         "ALREADY_ADDED_TAG": "Tag er allerede tilføjet",
         "EMPTY_TAG": "Tag-navn kan ikke kun indeholde mellemrum",
         "FETCH_TAGS": "Fejl under hentning af tags",
@@ -176,7 +176,7 @@
     "UNASSIGN_CATEGORY": "Fjern tildeling af kategori for {{ removeCategoryName }}",
     "DELETE_CATEGORY": "Slet kategori for {{ removeCategoryName }}",
     "EXISTING_CATEGORIES": "Eksisterende kategorier:",
-    "SELECT_EXISTING_CATEGORY": "Vælg et eksisterende kategori:",
+    "SELECT_EXISTING_CATEGORY": "Vælg en eksisterende kategori:",
     "NO_EXISTING_CATEGORIES": "Ingen eksisterende kategorier",
     "NO_EXISTING_CATEGORIES_ANNOUNCEMENT": "Ingen eksisterende kategorier for {{ wordTyped }}",
     "ONE_EXISTING_CATEGORY_AVAILABLE": "En kategori tilgængelig for {{ wordTyped }}",
@@ -223,7 +223,7 @@
     },
     "ARIA-LABEL": {
       "VERSION": "Filversion {{ version }}",
-      "DIALOG": "Upload liste",
+      "DIALOG": "Uploadliste",
       "DIALOG_MAXIMIZE": "Maksimer dialogboksen Upload",
       "DIALOG_MINIMIZE": "Minimer dialogboksen Upload",
       "DIALOG_CLOSE": "Luk dialogboksen Upload",
@@ -259,7 +259,7 @@
       "FOLDER_ALREADY_EXIST": "Mappen {0} findes allerede",
       "FOLDER_NOT_SUPPORTED": "Browseren understøtter ikke upload af mapper. Prøv en anden browser",
       "REMOVE_FILE_ERROR": "{{ fileName }} kunne ikke fjernes. Prøv igen, eller kontakt din it-afdeling.",
-      "REMOVE_FILES_ERROR": "{{ total }} kunne ikke fjernes. Prøv igen, eller kontakt din it-afdeling.",
+      "REMOVE_FILES_ERROR": "{{ total }} filer kunne ikke fjernes. Prøv igen, eller kontakt din it-afdeling.",
       "EXCEED_MAX_FILE_SIZE": "Filen {{ fileName }} er større end den tilladte filstørrelse"
     },
     "ACTION": {
@@ -289,7 +289,7 @@
       "ARIA-LABEL": "Søgeinput"
     },
     "RESULTS": {
-      "SUMMARY": "{{numResults}} resultater fundet for {{searchTerm}}",
+      "SUMMARY": "{{numResults}} resultat fundet for {{searchTerm}}",
       "NONE": "Der blev ikke fundet nogen resultater for {{searchTerm}}",
       "ERROR": "Vi stødte på et problem under søgningen – prøv igen.",
       "WILL_CONTAIN": "Resultater vil indeholde '{{searchTerm}}'",
@@ -387,7 +387,7 @@
     "SEARCH_HEADER": {
       "TITLE": "Filter",
       "TYPE": "Type",
-      "FILTER_BY": "Sorter efter {{ category }}",
+      "FILTER_BY": "Filtrer efter {{ category }}",
       "ACTIVE_FILTER": "Aktivt filter",
       "CLEAR": "Ryd",
       "APPLY": "Anvend",
@@ -415,16 +415,16 @@
     },
     "LOGICAL_SEARCH": {
       "MATCH_ALL": "ALLE",
-      "MATCH_ALL_LABEL": "Match ALLE for disse sætninger",
+      "MATCH_ALL_LABEL": "Match ALLE disse ord",
       "MATCH_ALL_HINT": "Resultater vil matche alle ord indtastet her",
       "MATCH_ANY": "ENHVER",
-      "MATCH_ANY_LABEL": "Match ENHVER af disse sætninger",
-      "MATCH_ANY_HINT": "Resultater vil matche enhver ord indtastet her",
+      "MATCH_ANY_LABEL": "Match ENHVER af disse ord",
+      "MATCH_ANY_HINT": "Resultater vil matche ethvert ord indtastet her",
       "MATCH_EXACT": "PRÆCIS",
       "MATCH_EXACT_LABEL": "Match denne PRÆCISE SÆTNING",
       "MATCH_EXACT_HINT": "Resultater vil matche denne hele sætning",
       "EXCLUDE": "UDELAD",
-      "EXCLUDE_LABEL": "UDELAD disse sætninger",
+      "EXCLUDE_LABEL": "UDELAD disse ord",
       "EXCLUDE_HINT": "Resultater vil udelade matches med disse ord"
     },
     "DATE_RANGE_ADVANCED": {
@@ -540,11 +540,11 @@
     "TITLE": "Link til deling",
     "SHARE-LINK": "Del link",
     "SHARABLE-LINK-CREATED": "Link, som kan deles, er oprettet",
-    "PUBLIC-CONTENT": "Dette indhold er offentligt tilgængeligt til all med dette link",
+    "PUBLIC-CONTENT": "Dette indhold er offentligt tilgængeligt for alle med dette link",
     "LINK-WITH-EXPIRY-SETTINGS": "Nyt link er genereret med udløbsindstillinger",
     "EXPIRES": "Udløber den",
     "LINK-EXPIRY-DATE": "Udløbsdato for link",
-    "EXPIRATION-LABEL": "Udløbsdato",
+    "EXPIRATION-LABEL": "Udløbsdato. Angiv datoen i formatet MM/DD/ÅÅÅÅ",
     "EXPIRATION-PLACEHOLDER": "MM/DD/ÅÅÅÅ",
     "CLIPBOARD-MESSAGE": "Link kopieret til udklipsholderen",
     "CLOSE": "Luk",
@@ -594,19 +594,19 @@
       "DIRECT-PERMISSIONS": "Direkte tilføjet tilladelse",
       "INHERITED-PERMISSIONS": "Nedarvet tilladelse",
       "INHERITED-SUBTITLE": "{{count}} brugere eller grupper arver tilladelse fra overordnet mappe",
-      "SELECT-ROLE": "Vælg funktion",
+      "SELECT-ROLE": "Vælg rolle",
       "INHERITED_PERMISSION_TOGGLE": "Skift overtaget tilladelse"
     },
     "MESSAGE": {
       "EMPTY-PERMISSION": "Ingen brugere/grupper",
       "EMPTY-SUBTITLE": "Tilføj bruger/gruppe til at administrere tilladelse.",
-      "NO-MEMBERS": "Tilføj  grupper eller folkt til at administrere funktioner",
+      "NO-MEMBERS": "Tilføj grupper eller personer for at administrere roller",
       "PERMISSION-BULK-UPDATE-SUCCESS": "Opdateret {{user}} bruger(e) {{group}} gruppe(r)",
       "PERMISSION-UPDATE-SUCCESS": "Bruger/gruppe opdateret",
       "PERMISSION-UPDATE-FAIL": "Opdatering af bruger/gruppe mislykket",
       "PERMISSION-BULK-DELETE-SUCCESS": "Slettet {{user}} bruger(e) {{group}} gruppe(r)",
       "PERMISSION-DELETE-SUCCESS": "Bruger/gruppe slettet",
-      "PERMISSION-DELETE-FAIL": "Sletning  af bruger/gruppe mislykket",
+      "PERMISSION-DELETE-FAIL": "Sletning af bruger/gruppe mislykkedes",
       "PERMISSION-ADD-SUCCESS": "Tilføjet {{user}} bruger(e) {{group}} gruppe(r)",
       "PERMISSION-ADD-FAIL": "Tilføjelse af bruger/gruppe mislykket",
       "INHERIT-ENABLE-SUCCESS": "Aktiveret nedarvet tilladelse",
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Valgt gruppe- eller brugerikon"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Der er ikke angivet et node-id!",
+    "MISSING-ID": "nodeId er ikke angivet!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Skift {{ name }}"
     }
@@ -693,7 +693,7 @@
   "BREADCRUMB": {
     "ARIA-LABEL": {
       "BREADCRUMB": "Brødkrumme",
-      "DROPDOWN": "Rullemenu"
+      "DROPDOWN": "Åbn brødkrummemenuen for {{folderName}}"
     },
     "HEADER": {
       "SELECTED": "Valgt ({{ count }})"
@@ -701,7 +701,7 @@
     "COMPACT_MENU": {
       "OPEN_COMPACT_BREADCRUMB_BUTTON": "Overordnede mapper ({{ parentsCounter }})",
       "TITLE": "Flyt til en overordnet mappe",
-      "DESCRIPTION_WHEN_DRAGGING": "Frigiv på en destination for at flytte. Fuld sti vises nedenfor.",
+      "DESCRIPTION_WHEN_DRAGGING": "Slip på en destination for at flytte. Fuld sti vises nedenfor.",
       "DESCRIPTION_NO_DRAGGING": "Fuld sti vises nedenfor.",
       "PRESS_ESC_TO_CLOSE_HINT_WHEN_DRAGGING": "Esc eller frigiv uden for et mål for at annullere • Ingen flytning udført",
       "PRESS_ESC_TO_CLOSE_HINT_WHEN_NO_DRAGGING": "Esc, forlad menuen eller klik uden for menuen for at annullere",
@@ -731,7 +731,7 @@
       "CLEAR": "Ryd",
       "CANCEL": "Annuller",
       "APPLY": "Anvend",
-      "OVER-TABLE-MESSAGE": "Vælg udseende for egenskab",
+      "OVER-TABLE-MESSAGE": "Vælg egenskabsaspekter",
       "SELECTED": "Valgt"
     }
   },
@@ -741,7 +741,7 @@
   "TAG_NODE_LIST": {
     "VIEW_MORE": "Vis {{ count }} mere"
   },
-  "swsdp": "Prøve: Websted Design Projekt",
+  "swsdp": "Eksempel: Projekt til design af websted",
   "ADF_LIBRARY_MEMBERSHIP_MESSAGES": {
     "ERRORS": {
       "INVALID_RECEIVER_EMAIL": "E-mailadressen for en eller flere modtagere er ikke gyldig. Kontakt din it-afdeling.",

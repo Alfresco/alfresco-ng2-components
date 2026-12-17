@@ -20,7 +20,7 @@
   "CLAIM": "Varaa",
   "UNCLAIM": "Vapauta",
   "START PROCESS": "Käynnistä prosessi",
-  "DATA_LOADING": "Tiedot latautuvat",
+  "DATA_LOADING": "Tietoja ladataan",
   "CLOSE": "Sulje",
   "NOTIFICATIONS": {
     "NO_MESSAGE": "Sinulla ei ole ilmoituksia.",
@@ -41,7 +41,7 @@
       "COLLAPSE_GROUP": "Kutista {{ name }}"
     },
     "START_FORM": {
-      "TITLE": "Aloita lomake"
+      "TITLE": "Aloituslomake"
     },
     "PREVIEW": {
       "IMAGE_NOT_AVAILABLE": "Esikatselu ei ole käytettävissä",
@@ -221,7 +221,7 @@
           "REQUIRED": "Kansion nimi on pakollinen",
           "SPECIAL_CHARACTERS": "Kansion nimi ei voi sisältää seuraavia merkkejä: * \" < > \\ / ? : |",
           "ENDING_DOT": "Kansion nimi ei voi loppua pisteeseen (.)",
-          "ONLY_SPACES": "Kansion nimessä ei voi olla välilyöntejä"
+          "ONLY_SPACES": "Kansion nimi ei voi sisältää pelkkiä välilyöntejä"
         }
       },
       "FOLDER_DESCRIPTION": {
@@ -287,7 +287,7 @@
     },
     "METADATA": {
       "BASIC": {
-        "HEADER": "Ominaisuudet",
+        "HEADER": "Yleistiedot",
         "NAME": "Nimi",
         "TITLE": "Otsikko",
         "DESCRIPTION": "Kuvaus",
@@ -326,16 +326,16 @@
         "SELECT_TEMPLATE": "Valitse malli napsauttamalla"
       },
       "ACCESSIBILITY": {
-        "EDIT": "Muokkaa-painike",
-        "DATEPICKER": "Navigoi päivämäärien välillä nuolinäppäinten avulla. Nuolet ylös ja alas siirtävät seuraavaan tai edelliseen viikkoon, mutta samaan viikonpäivään. Nuolet vasemmalle ja oikealle siirtävät seuraavan tai edelliseen päivään. Valitse päivämäärä Enter-näppäimellä.",
+        "EDIT": "Muokkaa: {{ sectionName }}",
+        "DATEPICKER": "Navigoi päivämäärien välillä nuolinäppäinten avulla. Nuolet ylös ja alas siirtävät seuraavaan tai edelliseen viikkoon, mutta samaan viikonpäivään. Nuolet vasemmalle ja oikealle siirtävät seuraavaan tai edelliseen päivään. Valitse päivämäärä Enter-näppäimellä.",
         "COPY_TO_CLIPBOARD_MESSAGE": "Arvo kopioitu leikepöydälle",
         "EDIT_ASPECTS": "Muokkaa ominaisuusjoukkoja",
         "SECTION": "{{ sectionName }}-osio"
       }
     },
     "SEARCH": {
-      "TOGGLE_ASC_DESC_ORDER": "Tarkastele tulosnäkymää nousevassa tai laskevassa järjestyksessä",
-      "SORT_BY": "Lajittele",
+      "TOGGLE_ASC_DESC_ORDER": "Vaihda tulosten järjestystä nousevan ja laskevan välillä",
+      "SORT_BY": "Järjestä",
       "BUTTON": {
         "TOOLTIP": "Hae",
         "ARIA-LABEL": "Hakupainike"
@@ -361,7 +361,7 @@
     "NONE": "Ei kommentteja",
     "ADD": "Lisää",
     "HEADER": "Kommentit ({{ count }})",
-    "CREATED_BY_HEADER": "Tekijä:",
+    "CREATED_BY_HEADER": "Tekijä",
     "MESSAGE_HEADER": "Viesti",
     "EMPTY_ERROR": "Kommentti ei voi olla tyhjä",
     "DIALOG": {
@@ -392,17 +392,17 @@
       "USERNAME-MIN": "Käyttäjänimessä täytyy olla vähintään {{ minLength }} merkkiä.",
       "PASSWORD-REQUIRED": "Jos haluat kirjautua sisään, anna salasanasi",
       "LOGIN-ERROR-CREDENTIALS": "Annoit tuntemattoman käyttäjänimen tai salasanan",
-      "LOGIN-ERROR-PROVIDERS": "Palveluiden määritystä ei voi poistaa",
+      "LOGIN-ERROR-PROVIDERS": "Palveluntarjoajia ei voi jättää määrittelemättä",
       "LOGIN-ERROR-CORS": "Ilmeni CORS-poikkeus, tarkista palvelinmääritykset",
       "LOGIN-ERROR-CSRF": "Ilmeni CSRF-poikkeus, määritä asetuksen \"disableCSRF\": arvoksi true kohteessa app.config.json",
-      "LOGIN-ECM-LICENSE": "Alfresco Content Services -säilö on Vain luku -tilassa",
+      "LOGIN-ECM-LICENSE": "Alfresco Content Services -säilö on vain luku -tilassa",
       "SSO-WRONG-CONFIGURATION": "Kertakirjautumisen todennuspalvelimeen ei saada yhteyttä"
     },
     "BUTTON": {
       "LOGIN": "Kirjaudu sisään",
       "CHECKING": "Tarkistetaan",
       "WELCOME": "Tervetuloa",
-      "SSO": "Kertakirjautuminen"
+      "SSO": "Kirjaudu kertakirjautumisella"
     },
     "ACTION": {
       "HELP": "Tarvitsetko apua?",
@@ -523,7 +523,7 @@
       "PAGE_SELECTOR_LABEL": "Sivuvalitsin"
     },
     "LOADING": "Ladataan",
-    "UNKNOWN_FORMAT": "Esikatselun lataaminen epäonnistui. Tuntematon muoto.",
+    "UNKNOWN_FORMAT": "Esikatselun lataaminen epäonnistui. Tiedostotyyppiä ei tueta tai tapahtui latausvirhe. Yritä päivittää sivu.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Sivu {{ pageNum }}"

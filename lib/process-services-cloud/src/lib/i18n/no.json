@@ -174,7 +174,7 @@
       "DELETE": "Slett filter"
     },
     "LABEL": {
-      "APP_NAME": "Programnavn",
+      "APP_NAME": "ApplicationName",
       "TASK_ID": "Oppgave-ID",
       "PROCESS_DEF_NAME": "ProcessDefinitionName",
       "PROCESS_DEF_ID": "ProcessDefinitionId",
@@ -182,20 +182,20 @@
       "ASSIGNMENT": "Tilordnet",
       "DIRECTION": "Retning",
       "PROCESS_INSTANCE_ID": "ProcessInstanceId",
-      "TASK_NAME": "Oppgavenavn",
+      "TASK_NAME": "TaskName",
       "PARENT_TASK_ID": "ParentTaskId",
       "PRIORITY": "Prioritet",
       "STAND_ALONE": "Frittstående",
-      "LAST_MODIFIED_FROM": "Sist endret fra",
-      "LAST_MODIFIED_TO": "Sist endret til",
+      "LAST_MODIFIED_FROM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "OWNER": "Eier",
-      "DUE_DATE": "Forfallsdato",
+      "DUE_DATE": "DueDate",
       "SORT": "Sorter",
-      "START_DATE": "Startdato",
+      "START_DATE": "StartDate",
       "COMPLETED_BY": "Fullført av",
-      "COMPLETED_DATE": "Fullført dato",
-      "CREATED_DATE": "Opprettet dato",
-      "CANDIDATE_GROUPS": "Kandidatgrupper"
+      "COMPLETED_DATE": "CompletedDate",
+      "CREATED_DATE": "CreatedDate",
+      "CANDIDATE_GROUPS": "CandidateGroups"
     },
     "DIALOG": {
       "TITLE": "Lagre filter som",
@@ -205,9 +205,9 @@
   },
   "ADF_CLOUD_EDIT_SERVICE_TASK_FILTER": {
     "LABEL": {
-      "APP_NAME": "Programnavn",
+      "APP_NAME": "ApplicationName",
       "SERVICE_TASK_ID": "ServiceTaskId",
-      "SERVICE_NAME": "Servicenavn",
+      "SERVICE_NAME": "ServiceName",
       "ELEMENT_ID": "ElementId",
       "PROCESS_DEF_NAME": "ProcessDefinitionName",
       "PROCESS_DEF_ID": "ProcessDefinitionId",
@@ -215,17 +215,17 @@
       "STATUS": "Status",
       "DIRECTION": "Retning",
       "ACTIVITY_NAME": "ActivityName",
-      "ACTIVITY_TYPE": "Aktivitetstype",
+      "ACTIVITY_TYPE": "ActivityType",
       "SORT": "Sorter",
-      "STARTED_DATE": "Startet dato",
-      "COMPLETED_DATE": "Fullført dato"
+      "STARTED_DATE": "StartedDate",
+      "COMPLETED_DATE": "CompletedDate"
     }
   },
   "ADF_CLOUD_EDIT_PROCESS_FILTER": {
     "TITLE": "Tilpass filteret ditt",
     "FILTER_NAME": "Filternavn",
     "LABEL": {
-      "APP_NAME": "Programnavn",
+      "APP_NAME": "ApplicationName",
       "PROCESS_INS_ID": "ProcessInstanceId",
       "STATUS": "Status",
       "INITIATOR": "Oppretter",
@@ -236,10 +236,10 @@
       "PROCESS_DEF_NAME": "ProcessDefinitionName",
       "PROCESS_DEF_KEY": "ProcessDefinitionKey",
       "LAST_MODIFIED": "Sist endret",
-      "LAST_MODIFIED_DATE_FORM": "Sist endret fra",
-      "LAST_MODIFIED_TO": "Sist endret til",
+      "LAST_MODIFIED_DATE_FORM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "PROCESS_NAME": "Prosessnavn",
-      "APP_VERSION": "Programutgaveversjon",
+      "APP_VERSION": "AppVersion",
       "STARTED_DATE": "Startet dato",
       "SUSPENDED_DATE": "Stanset dato",
       "STARTED_BY": "Startet av",

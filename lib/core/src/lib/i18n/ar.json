@@ -8,7 +8,7 @@
       "COORDINATOR": "منسق",
       "EDITOR": "محرر",
       "CONSUMER": "مستهلك",
-      "SITECOLLABORATOR": "متعاون الموقع",
+      "SITECOLLABORATOR": "معاون الموقع",
       "SITECONSUMER": "مستهلك الموقع",
       "SITECONTRIBUTOR": "مساهم الموقع",
       "SITEMANAGER": "مدير الموقع"
@@ -20,13 +20,13 @@
   "CLAIM": "مطالبة",
   "UNCLAIM": "تحرير",
   "START PROCESS": "بدء العملية",
-  "DATA_LOADING": "يتم تحميل البيانات",
+  "DATA_LOADING": "جارٍ تحميل البيانات",
   "CLOSE": "إغلاق",
   "NOTIFICATIONS": {
     "NO_MESSAGE": "ليس لديك إعلامات في هذا الوقت.",
     "UNREAD_MESSAGES": "لديك إعلامات غير مقروءة.",
     "TITLE": "إعلامات",
-    "MARK_AS_READ": "وضع علامة على الكل كغير مقروءة",
+    "MARK_AS_READ": "وضع علامة على الكل كمقروءة",
     "SYSTEM": "النظام",
     "LOAD_MORE": "تحميل المزيد",
     "OPEN_HISTORY": "فتح سجل الإعلامات"
@@ -57,7 +57,7 @@
       "REMOVE_FILE": "إزالة",
       "UPLOAD": "تحميل",
       "REQUIRED": "حقل مطلوب",
-      "REST_API_FAILED": "الخادم '{{hostname}}' لا يمكن الوصول إليه",
+      "REST_API_FAILED": "الخادم `{{ hostname }}` لا يمكن الوصول إليه",
       "VARIABLE_DROPDOWN_OPTIONS_FAILED": "حدثت مشكلة في تحميل عناصر القائمة المنسدلة. يرجى الاتصال بالمسؤول.",
       "DATA_TABLE_LOAD_FAILED": "حدثت مشكلة في تحميل عناصر الجدول. يرجى الاتصال بالمسؤول.",
       "DATA_TABLE_EMPTY_CONTENT": "لم يتم العثور على بيانات",
@@ -122,22 +122,22 @@
       },
       "PREDEFINED": {
         "HEADER": {
-          "NORMAL": "متوسطة",
+          "NORMAL": "عادي",
           "HEADING": "عنوان",
           "TITLE": "العنوان"
         },
         "CHECKBOX_GROUP": {
-          "NORMAL": "متوسطة",
+          "NORMAL": "عادي",
           "STRONG": "قوي",
           "HEADING": "عنوان"
         },
         "RADIO_BUTTONS": {
-          "NORMAL": "متوسطة",
+          "NORMAL": "عادي",
           "STRONG": "قوي",
           "HEADING": "عنوان"
         },
         "READONLY_TEXT": {
-          "NORMAL": "متوسطة",
+          "NORMAL": "عادي",
           "STRONG": "قوي",
           "HEADING": "عنوان",
           "TITLE": "العنوان",
@@ -271,7 +271,7 @@
         "NAME": "الاسم",
         "VALUE": "القيمة"
       },
-      "NONE": "بلا",
+      "NONE": "لا يوجد",
       "SELECTED_VALUES": "القيم المحددة",
       "REMOVE": "إزالة {{ value }}",
       "VALIDATORS": {
@@ -287,7 +287,7 @@
     },
     "METADATA": {
       "BASIC": {
-        "HEADER": "الخصائص",
+        "HEADER": "معلومات عامة",
         "NAME": "الاسم",
         "TITLE": "العنوان",
         "DESCRIPTION": "الوصف",
@@ -326,7 +326,7 @@
         "SELECT_TEMPLATE": "انقر لتحديد القالب"
       },
       "ACCESSIBILITY": {
-        "EDIT": "الزر تحرير",
+        "EDIT": "تحرير {{ sectionName }}",
         "DATEPICKER": "استخدم مفاتيح الأسهم للتنقل بين التواريخ. السهمان لأعلى ولأسفل ينتقلان إلى الأسبوع التالي أو السابق لكن في اليوم نفسه. السهمان الأيسر والأيمن ينتقلان إلى اليوم التالي أو السابق. اضغط على مفتاح الإدخال لتحديد تاريخ.",
         "COPY_TO_CLIPBOARD_MESSAGE": "تم نسخ القيمة إلى الحافظة",
         "EDIT_ASPECTS": "تحرير الجانب",
@@ -335,7 +335,7 @@
     },
     "SEARCH": {
       "TOGGLE_ASC_DESC_ORDER": "تبديل النتائج بين الترتيب الصاعدي والتنازلي",
-      "SORT_BY": "صنف حسب",
+      "SORT_BY": "فرز حسب",
       "BUTTON": {
         "TOOLTIP": "بحث",
         "ARIA-LABEL": "زر البحث"
@@ -380,7 +380,7 @@
     "LABEL": {
       "LOGIN": "تسجيل دخول",
       "USERNAME": "اسم المستخدم",
-      "PASSWORD": "كلمة سر",
+      "PASSWORD": "كلمة المرور",
       "REMEMBER": "تذكرني"
     },
     "ARIA-LABEL": {
@@ -390,8 +390,8 @@
     "MESSAGES": {
       "USERNAME-REQUIRED": "مطلوب",
       "USERNAME-MIN": "يلزم أن يكون اسم المستخدم {{ minLength }} من الحروف على الأقل.",
-      "PASSWORD-REQUIRED": "أدخل كلمة السر لتسجيل الدخول",
-      "LOGIN-ERROR-CREDENTIALS": "لقد أدخلت اسم مستخدم أو كلمة سر غير معروفة",
+      "PASSWORD-REQUIRED": "أدخل كلمة المرور لتسجيل الدخول",
+      "LOGIN-ERROR-CREDENTIALS": "لقد أدخلت اسم مستخدم أو كلمة مرور غير معروفة",
       "LOGIN-ERROR-PROVIDERS": "لا يمكن أن يكون الموفرون غير محددين",
       "LOGIN-ERROR-CORS": "استثناء CORS، تحقق من تكوين الخادم لديك",
       "LOGIN-ERROR-CSRF": "استثناء CSRF، اضبط \"disableCSRF\": true في app.config.json",
@@ -400,7 +400,7 @@
     },
     "BUTTON": {
       "LOGIN": "تسجيل دخول",
-      "CHECKING": "فحص",
+      "CHECKING": "جارٍ التحقق",
       "WELCOME": "مرحبًا",
       "SSO": "تسجيل دخول SSO"
     },
@@ -429,7 +429,7 @@
       "ROW_SELECTION": "اضغط على مسطرة المسافة لتبديل تحديد الصف",
       "SORT_ASCENDING": "تصاعدي",
       "SORT_DESCENDING": "تنازلي",
-      "SORT_NONE": "بلا",
+      "SORT_NONE": "لا يوجد",
       "SORT_DEFAULT": "قابل للفرز",
       "SORT_ASCENDING_BY": "تصاعدي حسب {{ string }}",
       "SORT_DESCENDING_BY": "تنازلي حسب {{ string }}",
@@ -473,7 +473,7 @@
   "USER_PROFILE": {
     "LABELS": {
       "ECM": {
-        "JOB_TITLE": "عنوان المهمة"
+        "JOB_TITLE": "المسمى الوظيفي"
       },
       "BPM": {
         "TENANT": "مستأجر"
@@ -514,7 +514,7 @@
       "RESET": "إعادة تعيين",
       "THUMBNAILS": "الصور المصغرة للمستندات",
       "THUMBNAILS_PANLEL_CLOSE": "إغلاق لوحة الصور المصغرة",
-      "LOADING": "المستند قيد التحميل",
+      "LOADING": "جارٍ تحميل المستند",
       "NOTE_ANNOTATION_IMG": "ملاحظة توضيحية"
     },
     "PAGE_LABEL": {
@@ -522,18 +522,18 @@
       "OF": "من",
       "PAGE_SELECTOR_LABEL": "محدد الصفحة"
     },
-    "LOADING": "تحميل",
-    "UNKNOWN_FORMAT": "تعذر تحميل المعاينة. تنسيق غير معروف",
+    "LOADING": "جارٍ التحميل…",
+    "UNKNOWN_FORMAT": "تعذّر تحميل المعاينة. نوع الملف غير مدعوم أو حدث خطأ في التحميل. يُرجى محاولة تحديث الصفحة.",
     "SIDEBAR": {
       "THUMBNAILS": {
-        "PAGE": "الصفحة{{ pageNum }}"
+        "PAGE": "الصفحة {{ pageNum }}"
       }
     },
     "PDF_DIALOG": {
       "SUBMIT": "إرسال",
       "CLOSE": "إغلاق",
-      "PLACEHOLDER": "كلمة سر",
-      "ERROR": "كلمة السر خطأ"
+      "PLACEHOLDER": "كلمة المرور",
+      "ERROR": "كلمة المرور خطأ"
     },
     "SUBTITLES": "العناوين الفرعية",
     "NON_RESPONSIVE_DIALOG": {
@@ -574,7 +574,7 @@
     },
     "500": {
       "TITLE": "حدث خطأ.",
-      "DESCRIPTION": "خطأ في الخادم الداخلي، حاول مرة أخرى أو اتصل بدعم تكنولوجيا المعلومات [500].",
+      "DESCRIPTION": "خطأ داخلي في الخادم، حاول مرة أخرى أو اتصل بدعم تكنولوجيا المعلومات [500].",
       "SECONDARY_BUTTON": {
         "TEXT": ""
       },
@@ -594,7 +594,7 @@
     },
     "503": {
       "TITLE": "حدث خطأ.",
-      "DESCRIPTION": "الخدمة غير متاحة  مؤقتًا [503].",
+      "DESCRIPTION": "الخدمة غير متاحة مؤقتًا [503].",
       "SECONDARY_BUTTON": {
         "TEXT": ""
       },
@@ -620,7 +620,7 @@
       "CONTENT_SERVICE_HOST": "عنوان URL الخاص بـ Alfresco Content Services: {{ value }}",
       "PROCESS_SERVICE_HOST": "عنوان URL الخاص بـ Alfresco Process Services: {{ value }}"
     },
-    "REPOSITORY": "مخزن",
+    "REPOSITORY": "المستودع",
     "PACKAGES": {
       "TITLE": "حزم",
       "NAME": "الاسم",
@@ -640,14 +640,14 @@
     },
     "LICENSE": {
       "TITLE": "الترخيص",
-      "PROPERTY": "الملكية",
+      "PROPERTY": "الخاصية",
       "VALUE": "القيمة",
-      "ENABLED": "‫مُمكَّن",
+      "ENABLED": "مُمكَّن",
       "DISABLED": "معطّل"
     },
     "STATUS": {
       "TITLE": "الحالة",
-      "PROPERTY": "الملكية",
+      "PROPERTY": "الخاصية",
       "VALUE": "القيمة"
     },
     "MODULES": {
@@ -675,7 +675,7 @@
     }
   },
   "ADF_DROPDOWN": {
-    "LOADING": "جار التحميل...",
+    "LOADING": "جارٍ التحميل…",
     "SELECTION_ARIA_LABEL": "{{placeholder}} مربع تحرير وسرد {{selectedOption}}"
   },
   "INFO_DRAWER": {

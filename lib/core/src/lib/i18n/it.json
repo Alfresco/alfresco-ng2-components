@@ -26,7 +26,7 @@
     "NO_MESSAGE": "Non sono presenti notifiche in questo momento.",
     "UNREAD_MESSAGES": "Hai delle notifiche non lette.",
     "TITLE": "Notifiche",
-    "MARK_AS_READ": "Seleziona tutti come già letti",
+    "MARK_AS_READ": "Segna tutto come letto",
     "SYSTEM": "Sistema",
     "LOAD_MORE": "Carica altro",
     "OPEN_HISTORY": "Apri cronologia notifiche"
@@ -260,8 +260,8 @@
     "DELETE_NODE": {
       "SINGULAR": "{{ name }} eliminato",
       "PLURAL": "{{ number }} elementi eliminati",
-      "PARTIAL_SINGULAR": "Elemento {{ success }} eliminato, impossibile eliminare {{ failed }}",
-      "PARTIAL_PLURAL": "Elementi {{ success }} eliminati, impossibile eliminare {{ failed }}",
+      "PARTIAL_SINGULAR": "{{ success }} elemento eliminato, impossibile eliminarne {{ failed }}",
+      "PARTIAL_PLURAL": "{{ success }} elementi eliminati, impossibile eliminarne {{ failed }}",
       "ERROR_SINGULAR": "Impossibile eliminare {{ name }}",
       "ERROR_PLURAL": "Impossibile eliminare {{ number }} elementi"
     },
@@ -287,7 +287,7 @@
     },
     "METADATA": {
       "BASIC": {
-        "HEADER": "Proprietà",
+        "HEADER": "Informazioni generali",
         "NAME": "Nome",
         "TITLE": "Titolo",
         "DESCRIPTION": "Descrizione",
@@ -392,7 +392,7 @@
       "USERNAME-MIN": "Il nome utente deve essere lungo almeno {{ minLength }} caratteri.",
       "PASSWORD-REQUIRED": "Immetti la password per accedere",
       "LOGIN-ERROR-CREDENTIALS": "Nome utente o password sconosciuti",
-      "LOGIN-ERROR-PROVIDERS": "I provider non possono essere non definiti",
+      "LOGIN-ERROR-PROVIDERS": "I provider non possono essere indefiniti",
       "LOGIN-ERROR-CORS": "Eccezione CORS, controlla la configurazione del server",
       "LOGIN-ERROR-CSRF": "Eccezione CSRF, impostare \"disableCSRF\": true in app.config.json",
       "LOGIN-ECM-LICENSE": "Il repository Alfresco Content Services è in modalità di sola lettura",
@@ -523,7 +523,7 @@
       "PAGE_SELECTOR_LABEL": "Selettore pagina"
     },
     "LOADING": "Caricamento in corso",
-    "UNKNOWN_FORMAT": "Impossibile caricare l'anteprima. Formato sconosciuto.",
+    "UNKNOWN_FORMAT": "Impossibile caricare l'anteprima. Tipo di file non supportato o errore di caricamento. Prova ad aggiornare la pagina.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Pagina {{ pageNum }}"
@@ -538,7 +538,7 @@
     "SUBTITLES": "Sottotitoli",
     "NON_RESPONSIVE_DIALOG": {
       "HEADER": "Caricamento anteprima ritardato",
-      "LABEL": "Attendere ancora o caricare il documento."
+      "LABEL": "Attendere ancora o scaricare il documento."
     }
   },
   "ERROR_CONTENT": {
@@ -604,7 +604,7 @@
     },
     "504": {
       "TITLE": "Si è verificato un errore.",
-      "DESCRIPTION": "Time out del server. Riprovare o contattare il supporto [504].",
+      "DESCRIPTION": "Time out del server. Riprovare o contattare il supporto IT [504].",
       "SECONDARY_BUTTON": {
         "TEXT": ""
       },
@@ -682,7 +682,7 @@
     "ICON": "Icona nodo"
   },
   "DYNAMIC_CHIP_LIST": {
-    "LOAD_MORE": "Carica di più",
+    "LOAD_MORE": "Carica altro",
     "DELETE": "Rimuovi {{ name }}"
   },
   "ADF_CONFIRM_DIALOG": {

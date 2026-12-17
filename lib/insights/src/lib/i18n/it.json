@@ -25,7 +25,7 @@
   "REPORTING": {
     "DEFAULT-REPORTS": {
       "PROCESS-HEAT-MAP": {
-        "TYPE-FILTERING": "Include tutti i gli eventi di passaggio come eventi iniziali e gateway"
+        "TYPE-FILTERING": "Includi i passaggi intermedi, come eventi iniziali e gateway"
       },
       "PROCESS-INSTANCES-OVERVIEW": {
         "PROCESS-DEFINITION": "Definizione del processo",

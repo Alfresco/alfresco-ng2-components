@@ -29,7 +29,7 @@
       "THUMBNAIL": "Pikkukuva",
       "DURATION": "Kesto",
       "PARENT_TASK_ID": "Ylätason tehtävän tunnus",
-      "NAME": "Nimi",
+      "NAME": "Tehtävän nimi",
       "ASSIGNEE": "Vastuuhenkilö",
       "ASSIGNEE_DEFAULT": "Ei vastuuhenkilöä",
       "PRIORITY": "Prioriteetti",
@@ -226,7 +226,7 @@
         "STARTED": "Aloitettu",
         "ENDED": "Lopetettu",
         "COMMENTS": "Kommentit",
-        "START_FORM": "Aloita lomake",
+        "START_FORM": "Aloituslomake",
         "TASKS_ACTIVE": "Aktiiviset tehtävät",
         "TASKS_COMPLETED": "Suoritetut tehtävät",
         "TASK_SUBTITLE": "Määritetty käyttäjälle {{user}}, luotu {{created}}",
@@ -336,7 +336,7 @@
   },
   "ATTACH-FILE": {
     "DIALOG": {
-      "LOGIN": "Kirjaudu uudelleen osoitteessa '{{ ecmHost }}'"
+      "LOGIN": "Kirjaudu kohteeseen '{{ ecmHost }}'"
     },
     "ACTIONS": {
       "LOGIN": "Kirjaudu sisään",
