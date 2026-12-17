@@ -356,9 +356,10 @@ describe('CustomResourcesService', () => {
             expect(customResourcesService.getIdFromEntry(fakeNode, '-sharedlinks-')).toBe('some-node-id');
         });
 
-        it('should return guid for sites and my sites', () => {
+        it('should return guid for sites, my sites and favorite sites', () => {
             expect(customResourcesService.getIdFromEntry(fakeNode, '-sites-')).toBe('guid');
             expect(customResourcesService.getIdFromEntry(fakeNode, '-mysites-')).toBe('guid');
+            expect(customResourcesService.getIdFromEntry(fakeNode, '-favoriteSites-')).toBe('guid');
         });
 
         it('should return targetGuid for favorites', () => {
@@ -420,6 +421,25 @@ describe('CustomResourcesService', () => {
             customResourcesService.getCorrespondingNodeIds('nodeId').subscribe((result) => {
                 expect(result).toEqual(['fake-id']);
                 expect(customResourcesService.getIdFromEntry).toHaveBeenCalledWith(fakeNode, 'nodeId');
+                done();
+            });
+        });
+
+        it('should return site root node guids when source is -favoriteSites-', (done) => {
+            const favoriteSite = new Site({
+                id: 'site-short-name',
+                guid: 'site-root-node-guid',
+                title: 'Site',
+                visibility: Site.VisibilityEnum.PUBLIC
+            });
+            spyOn(customResourcesService.favoritesApi, 'listFavoriteSitesForPerson').and.returnValue(
+                Promise.resolve(
+                    new SitePaging({ list: { entries: [new SiteEntry({ entry: favoriteSite })], pagination: fakePaging.list.pagination } })
+                )
+            );
+
+            customResourcesService.getCorrespondingNodeIds('-favoriteSites-').subscribe((result) => {
+                expect(result).toEqual(['site-root-node-guid']);
                 done();
             });
         });
