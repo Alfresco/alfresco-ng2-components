@@ -67,19 +67,23 @@
                 {{ existingCategoriesMsg | translate }}
             </h3>
             <mat-list
+                role="list"
                 [disabled]="isCRUDMode || !multiSelect && categories.length > 0"
                 class="adf-categories-management-list">
                 <mat-list-item
+                    role="listitem"
                     *ngFor="let category of existingCategories"
                     class="adf-category"
                     (click)='addCategoryToAssign(category)'>
                         {{ category.name }}
                 </mat-list-item>
-                <p *ngIf="!existingCategories?.length && !existingCategoriesLoading"
-                   data-automation-id="no-categories-message">
-                    {{ 'CATEGORIES_MANAGEMENT.NO_EXISTING_CATEGORIES' | translate }}
-                </p>
             </mat-list>
+            <p
+                class="adf-empty-category"
+                *ngIf="!existingCategories?.length && !existingCategoriesLoading"
+                data-automation-id="no-categories-message">
+                {{ 'CATEGORIES_MANAGEMENT.NO_EXISTING_CATEGORIES' | translate }}
+            </p>
         </ng-container>
         <mat-spinner
             *ngIf="existingCategoriesLoading"

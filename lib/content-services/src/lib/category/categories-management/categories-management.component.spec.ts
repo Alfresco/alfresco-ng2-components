@@ -276,6 +276,16 @@ describe('CategoriesManagementComponent', () => {
             expect(existingCategoriesTitle.tagName).toBe('H3');
             expect(existingCategoriesTitle.textContent.trim()).toBe('CATEGORIES_MANAGEMENT.EXISTING_CATEGORIES');
         }));
+
+        it('should render existing categories as list with listitem role', fakeAsync(() => {
+            typeCategory('test');
+
+            const existingCategoriesList: HTMLElement = unitTestingUtils.getByCSS('.adf-categories-management-list').nativeElement;
+            const existingCategories = getExistingCategoriesList();
+
+            expect(existingCategoriesList.getAttribute('role')).toBe('list');
+            expect(existingCategories.every((existingCategory) => existingCategory.getAttribute('role') === 'listitem')).toBeTrue();
+        }));
     });
 
     describe('Assign mode', () => {

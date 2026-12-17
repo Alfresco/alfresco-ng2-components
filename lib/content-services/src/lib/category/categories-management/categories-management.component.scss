@@ -10,7 +10,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        word-break: break-word;
+        overflow-wrap: break-word;
         font: var(--mat-sys-body-medium);
     }
 
@@ -44,6 +44,10 @@
 
     .adf-categories-management-spinner {
         margin: auto;
+    }
+
+    .adf-empty-category {
+        margin: 0;
     }
 }
 
