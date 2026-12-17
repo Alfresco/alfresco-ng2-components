@@ -446,7 +446,7 @@ export class CustomResourcesService {
     getIdFromEntry(node: any, nodeId: string): string {
         if (nodeId === '-sharedlinks-') {
             return node.entry.nodeId;
-        } else if (nodeId === '-sites-' || nodeId === '-mysites-') {
+        } else if (nodeId === '-sites-' || nodeId === '-mysites-' || nodeId === '-favoriteSites-') {
             return node.entry.guid;
         } else if (nodeId === '-favorites-') {
             return node.entry.targetGuid;
