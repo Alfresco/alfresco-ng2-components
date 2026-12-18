@@ -45,6 +45,8 @@ export class LayoutContainerComponent implements OnInit, OnDestroy, OnChanges {
 
     @ViewChild(MatSidenav, { static: true }) sidenav: MatSidenav;
 
+    readonly mainContentId = `adf-main-content-${crypto.randomUUID()}`;
+
     sidenavAnimationState: any;
     contentAnimationState: any;
 
@@ -75,6 +77,10 @@ export class LayoutContainerComponent implements OnInit, OnDestroy, OnChanges {
         if (changes?.direction) {
             this.contentAnimationState = this.toggledContentAnimation;
         }
+    }
+
+    focusMainContent() {
+        document.getElementById(this.mainContentId)?.focus();
     }
 
     toggleMenu(): void {
