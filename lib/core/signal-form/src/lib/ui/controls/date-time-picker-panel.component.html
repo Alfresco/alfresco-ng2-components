@@ -1,0 +1,128 @@
+<div
+    class="adf-date-time-picker-panel"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="'FORM.SIGNAL_FORM.DATE_TIME_PICKER.TITLE' | translate"
+    cdkTrapFocus
+    [cdkTrapFocusAutoCapture]="true"
+>
+    <header class="adf-date-time-picker-header">
+        <button
+            type="button"
+            class="adf-date-time-picker-header-button adf-date-time-picker-header-date"
+            data-automation-id="adf-date-time-picker-date"
+            [class.adf-date-time-picker-active]="view() === 'calendar'"
+            (click)="view.set('calendar')"
+        >
+            {{ dayLabel() }}
+        </button>
+        <div class="adf-date-time-picker-header-time">
+            <button
+                type="button"
+                class="adf-date-time-picker-header-button"
+                data-automation-id="adf-date-time-picker-hours"
+                [class.adf-date-time-picker-active]="view() === 'hours'"
+                [attr.aria-label]="'FORM.SIGNAL_FORM.DATE_TIME_PICKER.HOURS_VALUE' | translate: { value: hourLabel() }"
+                (click)="view.set('hours')"
+            >
+                {{ hourLabel() }}
+            </button>
+            <span aria-hidden="true">:</span>
+            <button
+                type="button"
+                class="adf-date-time-picker-header-button"
+                data-automation-id="adf-date-time-picker-minutes"
+                [class.adf-date-time-picker-active]="view() === 'minutes'"
+                [attr.aria-label]="'FORM.SIGNAL_FORM.DATE_TIME_PICKER.MINUTES_VALUE' | translate: { value: minuteLabel() }"
+                (click)="view.set('minutes')"
+            >
+                {{ minuteLabel() }}
+            </button>
+            @if (twelveHour()) {
+                <span class="adf-date-time-picker-header-period" role="group">
+                    <button
+                        type="button"
+                        class="adf-date-time-picker-header-button"
+                        data-automation-id="adf-date-time-picker-am"
+                        [class.adf-date-time-picker-active]="period() === 'AM'"
+                        [attr.aria-pressed]="period() === 'AM'"
+                        (click)="pickPeriod('AM')"
+                    >
+                        {{ 'FORM.SIGNAL_FORM.DATE_TIME_PICKER.AM' | translate }}
+                    </button>
+                    <button
+                        type="button"
+                        class="adf-date-time-picker-header-button"
+                        data-automation-id="adf-date-time-picker-pm"
+                        [class.adf-date-time-picker-active]="period() === 'PM'"
+                        [attr.aria-pressed]="period() === 'PM'"
+                        (click)="pickPeriod('PM')"
+                    >
+                        {{ 'FORM.SIGNAL_FORM.DATE_TIME_PICKER.PM' | translate }}
+                    </button>
+                </span>
+            }
+        </div>
+    </header>
+    <div class="adf-date-time-picker-body">
+        @switch (view()) {
+            @case ('calendar') {
+                <mat-calendar [selected]="day()" [startAt]="day()" [minDate]="minDate()" [maxDate]="maxDate()" (selectedChange)="pickDay($event)" />
+            }
+            @case ('hours') {
+                <div
+                    class="adf-date-time-picker-options"
+                    role="group"
+                    [attr.aria-label]="'FORM.SIGNAL_FORM.DATE_TIME_PICKER.HOURS' | translate"
+                    (keydown)="moveFocusInOptions($event)"
+                >
+                    @for (option of hourOptions(); track option.value) {
+                        <button
+                            type="button"
+                            mat-button
+                            class="adf-date-time-picker-option"
+                            [class.adf-date-time-picker-selected]="option.value === hour()"
+                            [attr.aria-pressed]="option.value === hour()"
+                            [disabled]="!option.enabled"
+                            [tabIndex]="option.value === tabStopOf(hourOptions(), hour()) ? 0 : -1"
+                            (click)="pickHour(option.value)"
+                        >
+                            {{ option.label }}
+                        </button>
+                    }
+                </div>
+            }
+            @case ('minutes') {
+                <div
+                    class="adf-date-time-picker-options"
+                    role="group"
+                    [attr.aria-label]="'FORM.SIGNAL_FORM.DATE_TIME_PICKER.MINUTES' | translate"
+                    (keydown)="moveFocusInOptions($event)"
+                >
+                    @for (option of minuteOptions(); track option.value) {
+                        <button
+                            type="button"
+                            mat-button
+                            class="adf-date-time-picker-option"
+                            [class.adf-date-time-picker-selected]="option.value === minute()"
+                            [attr.aria-pressed]="option.value === minute()"
+                            [disabled]="!option.enabled"
+                            [tabIndex]="option.value === tabStopOf(minuteOptions(), minute()) ? 0 : -1"
+                            (click)="pickMinute(option.value)"
+                        >
+                            {{ option.label }}
+                        </button>
+                    }
+                </div>
+            }
+        }
+    </div>
+    <footer class="adf-date-time-picker-actions">
+        <button type="button" mat-button data-automation-id="adf-date-time-picker-cancel" (click)="cancel()">
+            {{ 'FORM.SIGNAL_FORM.DATE_TIME_PICKER.CANCEL' | translate }}
+        </button>
+        <button type="button" mat-button data-automation-id="adf-date-time-picker-ok" [disabled]="!pickedValueAllowed()" (click)="apply()">
+            {{ 'FORM.SIGNAL_FORM.DATE_TIME_PICKER.OK' | translate }}
+        </button>
+    </footer>
+</div>

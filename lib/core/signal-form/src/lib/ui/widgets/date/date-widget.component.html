@@ -1,6 +1,7 @@
 <div
     id="data-widget"
     class="adf-date-widget-container"
+    [class]="definition().className"
     [class.adf-invalid]="showError()"
     [class.adf-readonly]="readOnly()"
     [class.adf-signal-form-left-label-field]="leftLabel()"

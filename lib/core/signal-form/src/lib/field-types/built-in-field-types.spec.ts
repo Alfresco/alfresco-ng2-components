@@ -19,7 +19,10 @@ import { FormFieldType } from '../definition/form-field-types';
 import { SignalAmountWidgetComponent } from '../ui/widgets/amount/amount-widget.component';
 import { SignalCheckboxWidgetComponent } from '../ui/widgets/checkbox/checkbox-widget.component';
 import { SignalDateWidgetComponent } from '../ui/widgets/date/date-widget.component';
+import { SignalDateTimeWidgetComponent } from '../ui/widgets/date-time/date-time-widget.component';
+import { SignalDisplayTextWidgetComponent } from '../ui/widgets/display-text/display-text-widget.component';
 import { SignalDropdownWidgetComponent } from '../ui/widgets/dropdown/dropdown-widget.component';
+import { SignalHyperlinkWidgetComponent } from '../ui/widgets/hyperlink/hyperlink-widget.component';
 import { SignalMultilineTextWidgetComponent } from '../ui/widgets/multiline-text/multiline-text-widget.component';
 import { SignalRadioWidgetComponent } from '../ui/widgets/radio/radio-widget.component';
 import { BUILT_IN_FIELD_TYPE_RESOLVER } from './built-in-field-types';
@@ -59,5 +62,23 @@ describe('BUILT_IN_FIELD_TYPES', () => {
         const widget = await BUILT_IN_FIELD_TYPE_RESOLVER.definitionFor(FormFieldType.Date)?.component?.();
 
         expect(widget).toBe(SignalDateWidgetComponent);
+    });
+
+    it('should show a datetime field with the datetime widget', async () => {
+        const widget = await BUILT_IN_FIELD_TYPE_RESOLVER.definitionFor(FormFieldType.DateTime)?.component?.();
+
+        expect(widget).toBe(SignalDateTimeWidgetComponent);
+    });
+
+    it('should show a hyperlink field with the hyperlink widget', async () => {
+        const widget = await BUILT_IN_FIELD_TYPE_RESOLVER.definitionFor(FormFieldType.Hyperlink)?.component?.();
+
+        expect(widget).toBe(SignalHyperlinkWidgetComponent);
+    });
+
+    it('should show a read-only text field with the display text widget', async () => {
+        const widget = await BUILT_IN_FIELD_TYPE_RESOLVER.definitionFor(FormFieldType.ReadonlyText)?.component?.();
+
+        expect(widget).toBe(SignalDisplayTextWidgetComponent);
     });
 });
