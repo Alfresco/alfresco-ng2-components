@@ -93,4 +93,45 @@ describe('SignalHyperlinkWidgetComponent', () => {
 
         expect(anchor.hasAttribute('aria-labelledby')).toBe(false);
     });
+
+    it('should link to the value of the field over the configured address', () => {
+        const form = createFieldsForm([{ id: 'site', type: 'hyperlink', value: 'www.alfresco.com', hyperlinkUrl: 'www.alfresco-test.com' }]);
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'site');
+
+        expect(link(fixture.nativeElement, 'site').getAttribute('href')).toBe('http://www.alfresco.com');
+    });
+
+    it('should show the address as the text when there is no display text', () => {
+        const form = createFieldsForm([{ id: 'site', type: 'hyperlink', hyperlinkUrl: 'https://www.alfresco.com/' }]);
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'site');
+
+        expect(link(fixture.nativeElement, 'site').textContent.trim()).toBe('https://www.alfresco.com/');
+    });
+
+    it('should show no text when there is neither a display text nor an address', () => {
+        const form = createFieldsForm([{ id: 'site', type: 'hyperlink' }]);
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'site');
+
+        expect(link(fixture.nativeElement, 'site').textContent.trim()).toBe('');
+    });
+
+    it('should follow an address that a rule sets after the widget is shown', () => {
+        const form = createFieldsForm([{ id: 'site', type: 'hyperlink', hyperlinkUrl: 'hyland.com' }]);
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'site');
+
+        form.setValue('site', 'https://example.org');
+        fixture.detectChanges();
+
+        expect(link(fixture.nativeElement, 'site').getAttribute('href')).toBe('https://example.org');
+    });
+
+    it('should add the custom classes of the field to its container, keeping its own', () => {
+        const form = createFieldsForm([{ id: 'site', type: 'hyperlink', hyperlinkUrl: 'hyland.com', className: 'custom-one custom-two' }]);
+
+        const fixture = renderWidget(SignalHyperlinkWidgetComponent, form, 'site');
+        const container: HTMLElement = fixture.nativeElement.querySelector('.adf-hyperlink-widget');
+
+        expect(container.classList).toContain('custom-one');
+        expect(container.classList).toContain('custom-two');
+    });
 });

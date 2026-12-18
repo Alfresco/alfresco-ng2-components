@@ -1,1 +1,3 @@
-<div class="adf-display-text-widget" [id]="inputId()" [title]="definition().tooltip ?? ''">{{ text() | translate }}</div>
+<div class="adf-display-text-widget" [class]="definition().className" [id]="inputId()" [title]="definition().tooltip ?? ''">
+    {{ text() | translate }}
+</div>

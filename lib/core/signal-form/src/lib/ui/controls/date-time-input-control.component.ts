@@ -15,56 +15,62 @@
  * limitations under the License.
  */
 
+import { Overlay, OverlayRef } from '@angular/cdk/overlay';
+import { ComponentPortal } from '@angular/cdk/portal';
 import {
-    afterRenderEffect,
     booleanAttribute,
     ChangeDetectionStrategy,
     Component,
     computed,
+    DestroyRef,
     effect,
+    ElementRef,
     inject,
     input,
     model,
     signal,
-    viewChild
+    untracked,
+    viewChild,
+    ViewContainerRef
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormValueControl } from '@angular/forms/signals';
-import { DateAdapter, MAT_DATE_FORMATS, MatDateFormats } from '@angular/material/core';
-import { MatDatepickerInput, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatIconButton } from '@angular/material/button';
+import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatTimepickerModule } from '@angular/material/timepicker';
 import { TranslatePipe } from '@ngx-translate/core';
-import { debounceTime, Subject } from 'rxjs';
-import { ADF_DATE_FORMATS, AdfDateFnsAdapter, DateFnsUtils } from '@alfresco/adf-core';
+import { debounceTime, filter, Subject } from 'rxjs';
+import { ADF_DATE_FORMATS, AdfDateFnsAdapter } from '@alfresco/adf-core';
 import { DateFieldValue } from '../../definition/form-definition.interface';
 import { FieldErrorMessage } from '../widgets/field-error-message';
 import { SignalFieldErrorComponent } from '../widgets/field-error/field-error.component';
-import { DEFAULT_TIME_FORMAT, splitDateTimeFormat } from './date-time-format';
+import { DEFAULT_TIME_FORMAT, splitDateTimeFormat, usesTwelveHourClock } from './date-time-format';
+import { SignalDateTimePickerPanelComponent } from './date-time-picker-panel.component';
+import { DateTimePickerPanelData } from './date-time-picker-panel.interface';
 import { SignalFieldErrorStateDirective } from './field-error-state.directive';
-import { combinedDateTime, isSameDateValue, pickerDate, typedPickerValue } from './picker-values';
+import { isSameDateValue, pickerDate, typedPickerValue } from './picker-values';
 import { TYPING_PAUSE_MS } from './typing-pause';
 
-const createDateTimePickerFormats = (): MatDateFormats => ({
-    parse: { ...ADF_DATE_FORMATS.parse, timeInput: DEFAULT_TIME_FORMAT },
-    display: { ...ADF_DATE_FORMATS.display, timeInput: DEFAULT_TIME_FORMAT, timeOptionLabel: DEFAULT_TIME_FORMAT }
-});
+const DEFAULT_DATE_TIME_FORMAT = `${ADF_DATE_FORMATS.parse.dateInput} ${DEFAULT_TIME_FORMAT}`;
+const MINUTE_STEP = 5;
+const MIN_PANEL_HEIGHT_PX = 240;
+const MIN_PANEL_WIDTH_PX = 296;
 
 @Component({
     selector: 'adf-signal-date-time-input',
     templateUrl: './date-time-input-control.component.html',
-    styleUrl: './date-time-input-control.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
-        { provide: MAT_DATE_FORMATS, useFactory: createDateTimePickerFormats },
+        { provide: MAT_DATE_FORMATS, useValue: ADF_DATE_FORMATS },
         AdfDateFnsAdapter,
         { provide: DateAdapter, useExisting: AdfDateFnsAdapter }
     ],
     imports: [
-        MatDatepickerModule,
-        MatTimepickerModule,
         MatFormFieldModule,
+        MatIconButton,
+        MatIconModule,
         MatInputModule,
         TranslatePipe,
         SignalFieldErrorComponent,
@@ -89,69 +95,103 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
     readonly maxDate = input<Date | null>(null);
 
     private readonly dateAdapter = inject(AdfDateFnsAdapter);
-    private readonly pickerFormats = inject(MAT_DATE_FORMATS);
-    private readonly dayInput = viewChild.required<MatDatepickerInput<Date>>(MatDatepickerInput);
-    private readonly day = signal<Date | null>(null);
+    private readonly overlay = inject(Overlay);
+    private readonly pickerOrigin = viewChild.required('pickerOrigin', { read: ElementRef<HTMLElement> });
+    private pickerOverlay: OverlayRef | null = null;
+    private readonly viewContainerRef = inject(ViewContainerRef);
     private readonly edited = new Subject<void>();
     private lastWrittenValue: DateFieldValue | undefined;
 
-    protected readonly time = signal<Date | null>(null);
-    protected readonly timeInputId = computed(() => `${this.inputId()}-time`);
-    protected readonly timeFormat = computed(() => splitDateTimeFormat(this.displayFormat() ?? '').timeFormat);
-    protected readonly timeInputLabel = computed(() => [this.label(), this.timeFormat()].filter(Boolean).join(' '));
+    protected readonly text = signal('');
+    protected readonly format = computed(() => this.displayFormat() || DEFAULT_DATE_TIME_FORMAT);
     protected readonly locked = computed(() => this.disabled() || this.readonly());
 
     constructor() {
-        this.edited.pipe(debounceTime(TYPING_PAUSE_MS), takeUntilDestroyed()).subscribe(() => this.writeCombinedValue());
-        effect(() => this.applyDisplayFormat());
-        afterRenderEffect({
-            write: () => {
-                const value = this.value();
-                if (value !== this.lastWrittenValue) {
-                    this.lastWrittenValue = value;
-                    const shownDate = pickerDate(value);
-                    this.day.set(shownDate);
-                    this.time.set(shownDate);
-                    this.dayInput().value = shownDate;
-                }
+        inject(DestroyRef).onDestroy(() => this.pickerOverlay?.dispose());
+        this.edited.pipe(debounceTime(TYPING_PAUSE_MS), takeUntilDestroyed()).subscribe(() => this.writeValue(this.typedValue()));
+        effect(() => {
+            const value = this.value();
+            if (value !== this.lastWrittenValue) {
+                this.lastWrittenValue = value;
+                untracked(() => this.text.set(this.textOf(pickerDate(value))));
             }
         });
     }
 
-    protected updateTypedDay(text: string): void {
-        this.day.set(this.parseTypedDay(text));
+    protected updateTypedText(text: string): void {
+        this.text.set(text);
         this.edited.next();
     }
 
-    protected updatePickedDay(pickedDay: Date | null, text: string): void {
-        this.day.set(pickedDay ?? this.parseTypedDay(text));
-        this.writeCombinedValue();
-    }
-
-    protected updateTime(time: Date | null): void {
-        this.time.set(time);
-        this.edited.next();
+    protected openPicker(): void {
+        if (this.locked() || this.pickerOverlay) {
+            return;
+        }
+        const overlayRef = this.overlay.create({
+            positionStrategy: this.overlay
+                .position()
+                .flexibleConnectedTo(this.pickerOrigin())
+                .withPositions([
+                    { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
+                    { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' }
+                ])
+                .withFlexibleDimensions(true)
+                .withViewportMargin(8),
+            scrollStrategy: this.overlay.scrollStrategies.reposition(),
+            width: Math.max(this.pickerOrigin().nativeElement.offsetWidth, MIN_PANEL_WIDTH_PX),
+            minHeight: MIN_PANEL_HEIGHT_PX,
+            hasBackdrop: true,
+            backdropClass: 'cdk-overlay-transparent-backdrop'
+        });
+        const panel = overlayRef.attach(new ComponentPortal(SignalDateTimePickerPanelComponent, this.viewContainerRef));
+        panel.setInput('data', this.createPanelData());
+        panel.instance.picked.subscribe((pickedValue) => this.closePicker(pickedValue));
+        panel.instance.cancelled.subscribe(() => this.closePicker());
+        overlayRef.backdropClick().subscribe(() => this.closePicker());
+        overlayRef
+            .keydownEvents()
+            .pipe(filter((event) => event.key === 'Escape'))
+            .subscribe(() => this.closePicker());
+        this.pickerOverlay = overlayRef;
     }
 
     protected markTouched(): void {
         this.touched.set(true);
     }
 
-    private applyDisplayFormat(): void {
-        const { dateFormat, timeFormat } = splitDateTimeFormat(this.displayFormat() ?? '');
-        const dateFnsTimeFormat = DateFnsUtils.convertMomentToDateFnsFormat(timeFormat);
-        this.dateAdapter.displayFormat = dateFormat;
-        this.pickerFormats.parse.timeInput = dateFnsTimeFormat;
-        this.pickerFormats.display.timeInput = dateFnsTimeFormat;
-        this.pickerFormats.display.timeOptionLabel = dateFnsTimeFormat;
+    private createPanelData(): DateTimePickerPanelData {
+        return {
+            value: pickerDate(this.typedValue()),
+            minDate: this.minDate(),
+            maxDate: this.maxDate(),
+            twelveHour: usesTwelveHourClock(splitDateTimeFormat(this.format()).timeFormat),
+            minuteStep: MINUTE_STEP
+        };
     }
 
-    private parseTypedDay(text: string): Date | null {
-        return typedPickerValue(this.dateAdapter, text, this.pickerFormats.parse.dateInput);
+    private closePicker(pickedValue?: Date): void {
+        this.pickerOverlay?.dispose();
+        this.pickerOverlay = null;
+        this.applyPickedValue(pickedValue);
     }
 
-    private writeCombinedValue(): void {
-        const value = combinedDateTime(this.day(), this.time());
+    private applyPickedValue(pickedValue: Date | undefined): void {
+        this.markTouched();
+        if (pickedValue) {
+            this.text.set(this.textOf(pickedValue));
+            this.writeValue(pickedValue);
+        }
+    }
+
+    private typedValue(): Date | null {
+        return typedPickerValue(this.dateAdapter, this.text(), this.format());
+    }
+
+    private textOf(date: Date | null): string {
+        return date ? this.dateAdapter.format(date, this.format()) : '';
+    }
+
+    private writeValue(value: DateFieldValue): void {
         if (!isSameDateValue(value, this.value())) {
             this.lastWrittenValue = value;
             this.value.set(value);

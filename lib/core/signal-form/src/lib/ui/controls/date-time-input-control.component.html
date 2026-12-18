@@ -1,50 +1,41 @@
-<div class="adf-date-time-widget-inputs">
-    <mat-form-field class="adf-date-time-widget adf-form-field-input" subscriptSizing="dynamic" [floatLabel]="placeholder() ? 'always' : 'auto'">
-        @if (label()) {
-            <mat-label class="adf-label" [attr.data-automation-id]="labelAutomationId()">{{ label() }}</mat-label>
-        }
-        <input
-            #dayText
-            matInput
-            data-automation-id="adf-date-time-widget-day-input"
-            [matDatepicker]="datePicker"
-            [id]="inputId()"
-            [min]="minDate()"
-            [max]="maxDate()"
-            [disabled]="locked()"
-            [required]="required()"
-            [placeholder]="placeholder()"
-            [title]="tooltip()"
-            [adf-signal-field-error-state]="error()"
-            (input)="updateTypedDay(dayText.value)"
-            (dateChange)="updatePickedDay($event.value, dayText.value)"
-            (blur)="markTouched()"
-            (keydown.enter)="datePicker.open()"
-        />
-        <mat-datepicker-toggle matIconSuffix data-automation-id="adf-date-time-widget-picker" [for]="datePicker" />
-        <mat-datepicker #datePicker (closed)="markTouched()" />
-        @if (error(); as message) {
-            <mat-error class="adf-form-field-status-slot">
-                <adf-signal-field-error [message]="message" />
-            </mat-error>
-        }
-    </mat-form-field>
-    <mat-form-field class="adf-date-time-widget-time adf-form-field-input" subscriptSizing="dynamic">
-        <input
-            matInput
-            data-automation-id="adf-date-time-widget-time-input"
-            [placeholder]="timeFormat()"
-            [attr.aria-label]="timeInputLabel()"
-            [title]="tooltip()"
-            [matTimepicker]="timePicker"
-            [id]="timeInputId()"
-            [value]="time()"
-            [disabled]="locked()"
-            [adf-signal-field-error-state]="error()"
-            (valueChange)="updateTime($event)"
-            (blur)="markTouched()"
-        />
-        <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
-        <mat-timepicker #timePicker />
-    </mat-form-field>
-</div>
+<mat-form-field
+    #pickerOrigin
+    class="adf-date-time-widget adf-form-field-input"
+    subscriptSizing="dynamic"
+    [floatLabel]="placeholder() ? 'always' : 'auto'"
+>
+    @if (label()) {
+        <mat-label class="adf-label" [attr.data-automation-id]="labelAutomationId()">{{ label() }}</mat-label>
+    }
+    <input
+        #dateTimeText
+        matInput
+        data-automation-id="adf-date-time-widget-input"
+        [id]="inputId()"
+        [value]="text()"
+        [disabled]="locked()"
+        [required]="required()"
+        [placeholder]="placeholder()"
+        [title]="tooltip()"
+        [adf-signal-field-error-state]="error()"
+        (input)="updateTypedText(dateTimeText.value)"
+        (blur)="markTouched()"
+        (keydown.enter)="openPicker()"
+    />
+    <button
+        matIconSuffix
+        mat-icon-button
+        type="button"
+        data-automation-id="adf-date-time-widget-picker"
+        [disabled]="locked()"
+        [attr.aria-label]="'FORM.SIGNAL_FORM.DATE_TIME_PICKER.OPEN' | translate"
+        (click)="openPicker()"
+    >
+        <mat-icon>event</mat-icon>
+    </button>
+    @if (error(); as message) {
+        <mat-error class="adf-form-field-status-slot">
+            <adf-signal-field-error [message]="message" />
+        </mat-error>
+    }
+</mat-form-field>

@@ -180,4 +180,115 @@ describe('SignalDateWidgetComponent', () => {
         expect(leftLabelText).toContain('Due');
         expect(leftLabelText).toContain('(D-M-YYYY)');
     });
+
+    it('should submit a date typed in the display format of the field', fakeAsync(() => {
+        const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date', dateDisplayFormat: 'DD/MM/YYYY' }]);
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+
+        typeAndSettle(fixture, '15/03/2024');
+        const submittedDate = form.submittedValues()['due'];
+
+        expect(submittedDate).toBe('2024-03-15T00:00:00.000Z');
+    }));
+
+    it('should report a date typed in another format than the one of the field', fakeAsync(() => {
+        const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date', dateDisplayFormat: 'DD/MM/YYYY' }]);
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+
+        typeAndSettle(fixture, '15.03.2024');
+        const shownError = errorText(fixture.nativeElement);
+
+        expect(shownError).toBe('FORM.FIELD.VALIDATOR.INVALID_DATE_FORMAT');
+    }));
+
+    it('should accept an empty date when it is not required', fakeAsync(() => {
+        const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date' }]);
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+
+        typeAndSettle(fixture, '');
+        const valid = form.valid();
+        const shownError = errorText(fixture.nativeElement);
+
+        expect(valid).toBeTrue();
+        expect(shownError).toBeUndefined();
+    }));
+
+    it('should become valid again when the user clears a wrong date of a field that is not required', fakeAsync(() => {
+        const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date' }]);
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+
+        typeAndSettle(fixture, 'Ada');
+        const validWhileWrong = form.valid();
+        typeAndSettle(fixture, '');
+        const validOnceCleared = form.valid();
+        const shownError = errorText(fixture.nativeElement);
+
+        expect(validWhileWrong).toBeFalse();
+        expect(validOnceCleared).toBeTrue();
+        expect(shownError).toBeUndefined();
+    }));
+
+    it('should report a date after its maximum', fakeAsync(() => {
+        const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date', maxValue: '2024-03-15' }]);
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+
+        typeAndSettle(fixture, '16-3-2024');
+        const shownError = errorText(fixture.nativeElement);
+
+        expect(shownError).toBe('FORM.FIELD.VALIDATOR.NOT_GREATER_THAN');
+    }));
+
+    it('should show a date given as an ISO date in the display format of the field', () => {
+        const form = createFieldsForm([{ id: 'due', type: 'date', value: '2024-03-15T00:00:00.000Z', dateDisplayFormat: 'DD/MM/YYYY' }]);
+
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+
+        expect(dateInput(fixture.nativeElement).value).toBe('15/03/2024');
+    });
+
+    it('should show the placeholder of the field', () => {
+        const form = createFieldsForm([{ id: 'due', type: 'date', placeholder: 'Pick a day' }]);
+
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+
+        expect(dateInput(fixture.nativeElement).placeholder).toBe('Pick a day');
+    });
+
+    it('should show the tooltip of the field on the input', () => {
+        const form = createFieldsForm([{ id: 'due', type: 'date', tooltip: 'When it is due' }]);
+
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+
+        expect(dateInput(fixture.nativeElement).title).toBe('When it is due');
+    });
+
+    it('should not show the error of a required date before the user has touched it', () => {
+        const form = createFieldsForm([{ id: 'due', name: 'Due', type: 'date', required: true }]);
+
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+        detectChangesTwice(fixture);
+
+        expect(errorText(fixture.nativeElement)).toBeUndefined();
+        expect(form.valid()).toBeFalse();
+    });
+
+    it('should disable the picker button of a read-only date', () => {
+        const form = createFieldsForm([{ id: 'due', type: 'date', readOnly: true }]);
+
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+        const toggle: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+
+        expect(toggle.disabled).toBeTrue();
+    });
+
+    it('should add the custom classes of the field to its container, keeping its own', () => {
+        const form = createFieldsForm([{ id: 'due', type: 'date', className: 'custom-one custom-two' }]);
+
+        const fixture = renderWidget(SignalDateWidgetComponent, form, 'due');
+        const container: HTMLElement = fixture.nativeElement.querySelector('#data-widget');
+
+        expect(container.classList).toContain('custom-one');
+        expect(container.classList).toContain('custom-two');
+        expect(container.classList).toContain('adf-date-widget-container');
+    });
 });

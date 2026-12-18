@@ -91,4 +91,86 @@ describe('SignalDisplayTextWidgetComponent', () => {
 
         expect(tooltip).toBe('The page title');
     });
+
+    it('should resolve more than one expression in the text', () => {
+        const form = createFieldsForm([
+            { id: 'full', type: 'readonly-text', value: '${field.first} ${field.last}' },
+            { id: 'first', type: 'text', value: 'John' },
+            { id: 'last', type: 'text', value: 'Doe' }
+        ]);
+        const fixture = renderWidget(SignalDisplayTextWidgetComponent, form, 'full');
+
+        expect(shownText(fixture.nativeElement, 'full')).toBe('John Doe');
+    });
+
+    it('should resolve a variable of the form in the text', () => {
+        const form = createFieldsForm([{ id: 'state', type: 'readonly-text', value: 'Status: ${variable.status}' }], {
+            variables: [{ id: 'status', name: 'status', type: 'string', value: 'Active' }]
+        });
+        const fixture = renderWidget(SignalDisplayTextWidgetComponent, form, 'state');
+
+        expect(shownText(fixture.nativeElement, 'state')).toBe('Status: Active');
+    });
+
+    it('should show the number a field holds in the text', () => {
+        const form = createFieldsForm([
+            { id: 'total', type: 'readonly-text', value: 'Count: ${field.count}' },
+            { id: 'count', type: 'integer', value: '42' }
+        ]);
+        const fixture = renderWidget(SignalDisplayTextWidgetComponent, form, 'total');
+
+        expect(shownText(fixture.nativeElement, 'total')).toBe('Count: 42');
+    });
+
+    it('should show nothing for a field the text refers to that does not exist', () => {
+        const form = createFieldsForm([{ id: 'greeting', type: 'readonly-text', value: 'Hello ${field.nonExistent}' }]);
+        const fixture = renderWidget(SignalDisplayTextWidgetComponent, form, 'greeting');
+
+        expect(shownText(fixture.nativeElement, 'greeting')).toBe('Hello');
+    });
+
+    it('should keep the text with its expressions so that it resolves again as values change', () => {
+        const form = createFieldsForm([
+            { id: 'greeting', type: 'readonly-text', value: 'Hello ${field.name}' },
+            { id: 'name', type: 'text', value: 'John' }
+        ]);
+        const fixture = renderWidget(SignalDisplayTextWidgetComponent, form, 'greeting');
+        const first = shownText(fixture.nativeElement, 'greeting');
+
+        form.setValue('name', 'Jane');
+        fixture.detectChanges();
+        form.setValue('name', 'Mary');
+        fixture.detectChanges();
+
+        expect(first).toBe('Hello John');
+        expect(shownText(fixture.nativeElement, 'greeting')).toBe('Hello Mary');
+    });
+
+    it('should keep a long unbroken text within a container that sizes to its content', () => {
+        const containerWidth = 200;
+        const form = createFieldsForm([
+            { id: 'headline', type: 'readonly-text', value: 'DisplaytextaspartoftheformDisplaytextaspartoftheformDisplaytextaspartoftheform' }
+        ]);
+        const fixture = renderWidget(SignalDisplayTextWidgetComponent, form, 'headline');
+        const host: HTMLElement = fixture.nativeElement;
+        host.style.display = 'grid';
+        host.style.width = `${containerWidth}px`;
+        document.body.appendChild(host);
+
+        const width = host.querySelector('#headline').getBoundingClientRect().width;
+        host.remove();
+
+        expect(width).toBeLessThanOrEqual(containerWidth);
+    });
+
+    it('should add the custom classes of the field to its text, keeping its own', () => {
+        const form = createFieldsForm([{ id: 'headline', type: 'readonly-text', value: 'Title', className: 'custom-one custom-two' }]);
+
+        const fixture = renderWidget(SignalDisplayTextWidgetComponent, form, 'headline');
+        const text: HTMLElement = fixture.nativeElement.querySelector('#headline');
+
+        expect(text.classList).toContain('custom-one');
+        expect(text.classList).toContain('custom-two');
+        expect(text.classList).toContain('adf-display-text-widget');
+    });
 });

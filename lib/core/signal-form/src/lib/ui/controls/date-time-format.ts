@@ -27,6 +27,8 @@ export interface DateTimeFormatParts {
 const TIME_TOKENS = new Set(['H', 'h', 'k', 'm', 's', 'S', 'a', 'A']);
 const CLOSING_QUOTES: Record<string, string> = { "'": "'", '[': ']' };
 const SEPARATOR_AT_END = /[\sT,]+$/;
+const QUOTED_TEXT = /'[^']*'|\[[^\]]*\]/g;
+const DAY_PERIOD_TOKEN = /[aA]/;
 
 const timeStartOf = (format: string): number => {
     let closingQuote: string | undefined;
@@ -59,3 +61,11 @@ export const splitDateTimeFormat = (format: string): DateTimeFormatParts => {
         timeFormat: hasTime ? format.slice(timeStart) : DEFAULT_TIME_FORMAT
     };
 };
+
+/**
+ * Tells whether a display format shows the hour on a twelve-hour clock, so it has an AM/PM token outside quoted text.
+ *
+ * @param format the display format of the field
+ * @returns `true` when the format has an AM/PM token
+ */
+export const usesTwelveHourClock = (format: string): boolean => DAY_PERIOD_TOKEN.test(format.replace(QUOTED_TEXT, ''));

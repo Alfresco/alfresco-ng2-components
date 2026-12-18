@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-import { DEFAULT_TIME_FORMAT, splitDateTimeFormat } from './date-time-format';
+import { DEFAULT_TIME_FORMAT, splitDateTimeFormat, usesTwelveHourClock } from './date-time-format';
 
 describe('splitDateTimeFormat', () => {
     it('should split the default datetime format into its date and its time', () => {
@@ -79,5 +79,21 @@ describe('splitDateTimeFormat', () => {
 
         expect(parts.dateFormat).toBe('dd-MM-yyyy');
         expect(parts.timeFormat).toBe(DEFAULT_TIME_FORMAT);
+    });
+});
+
+describe('usesTwelveHourClock', () => {
+    it('should be true for a format with an AM/PM token', () => {
+        expect(usesTwelveHourClock('D-M-YYYY hh:mm A')).toBe(true);
+        expect(usesTwelveHourClock('dd/MM/yyyy h:mm a')).toBe(true);
+    });
+
+    it('should be false for a twenty-four-hour format', () => {
+        expect(usesTwelveHourClock('DD/MM/YYYY HH:mm')).toBe(false);
+    });
+
+    it('should ignore an a or A inside quoted or bracketed text', () => {
+        expect(usesTwelveHourClock("dd-MM-yyyy 'at' HH:mm")).toBe(false);
+        expect(usesTwelveHourClock('DD-MM-YYYY [at] HH:mm')).toBe(false);
     });
 });

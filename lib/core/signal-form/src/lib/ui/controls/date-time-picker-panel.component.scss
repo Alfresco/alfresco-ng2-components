@@ -1,0 +1,97 @@
+.adf-date-time-picker-panel {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: min(296px, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    overflow: hidden;
+    border-radius: var(--mat-sys-corner-medium, 12px);
+    background-color: var(--mat-sys-surface-container-high, #fff);
+    box-shadow: var(--mat-sys-level3, 0 4px 16px rgb(0, 0, 0, 0.24));
+    color: var(--mat-sys-on-surface, inherit);
+}
+
+.adf-date-time-picker-header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-height: 56px;
+    gap: 4px 16px;
+    padding: 8px 16px;
+    background-color: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary);
+
+    .adf-date-time-picker-header-button {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+
+        &.adf-date-time-picker-active {
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+    }
+
+    .adf-date-time-picker-header-date {
+        font-size: var(--mat-sys-title-small-size);
+        line-height: 1;
+        text-align: start;
+    }
+
+    .adf-date-time-picker-header-time {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        line-height: 1;
+        font-size: var(--mat-sys-headline-small-size, 24px);
+    }
+
+    .adf-date-time-picker-header-period {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-inline-start: 8px;
+        line-height: 1.4;
+        font-size: var(--mat-sys-title-small-size);
+    }
+}
+
+.adf-date-time-picker-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 4px 0;
+    overflow-y: auto;
+}
+
+.adf-date-time-picker-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 12px;
+
+    .adf-date-time-picker-option {
+        flex: 0 0 calc(25% - 3px);
+        min-width: 0;
+
+        &.adf-date-time-picker-selected {
+            background-color: var(--mat-sys-primary);
+            color: var(--mat-sys-on-primary);
+        }
+    }
+}
+
+.adf-date-time-picker-actions {
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 4px 8px 8px;
+}
