@@ -1,0 +1,41 @@
+<mat-form-field
+    #pickerOrigin
+    class="adf-date-time-widget adf-form-field-input"
+    subscriptSizing="dynamic"
+    [floatLabel]="placeholder() ? 'always' : 'auto'"
+>
+    @if (label()) {
+        <mat-label class="adf-label" [attr.data-automation-id]="labelAutomationId()">{{ label() }}</mat-label>
+    }
+    <input
+        #dateTimeText
+        matInput
+        data-automation-id="adf-date-time-widget-input"
+        [id]="inputId()"
+        [value]="text()"
+        [disabled]="locked()"
+        [required]="required()"
+        [placeholder]="placeholder()"
+        [title]="tooltip()"
+        [adf-signal-field-error-state]="error()"
+        (input)="updateTypedText(dateTimeText.value)"
+        (blur)="markTouched()"
+        (keydown.enter)="openPicker()"
+    />
+    <button
+        matIconSuffix
+        mat-icon-button
+        type="button"
+        data-automation-id="adf-date-time-widget-picker"
+        [disabled]="locked()"
+        [attr.aria-label]="'FORM.SIGNAL_FORM.DATE_TIME_PICKER.OPEN' | translate"
+        (click)="openPicker()"
+    >
+        <mat-icon>event</mat-icon>
+    </button>
+    @if (error(); as message) {
+        <mat-error class="adf-form-field-status-slot">
+            <adf-signal-field-error [message]="message" />
+        </mat-error>
+    }
+</mat-form-field>

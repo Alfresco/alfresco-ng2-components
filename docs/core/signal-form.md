@@ -18,11 +18,12 @@ both. It is meant to replace them over time, behind feature flags in the applica
 
 ## Contents
 
--   [Basic usage](#basic-usage)
--   [Form definition](#form-definition)
--   [Field types](#field-types)
--   [Adding a field type or a validator](#adding-a-field-type-or-a-validator)
--   [Migrating from the current form](#migrating-from-the-current-form)
+- [Basic usage](#basic-usage)
+- [Form definition](#form-definition)
+- [Field types](#field-types)
+- [Date and datetime display format](#date-and-datetime-display-format)
+- [Adding a field type or a validator](#adding-a-field-type-or-a-validator)
+- [Migrating from the current form](#migrating-from-the-current-form)
 
 ## Basic usage
 
@@ -36,10 +37,10 @@ definition.fields.forEach((field) => console.log(field.id, field.type, field.ini
 
 `readFormDefinition(json, widgets?, values?)` takes:
 
-| Name    | Type                      | Description                                                                                                                                                                                  |
-| ------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| json    | `FormDefinitionJson`      | The form JSON, as saved by the modeler: with a `formRepresentation`, or the `formDefinition` content itself.                                                                                 |
-| widgets | `FormWidgetResolver`      | How each field type handles its value. Defaults to the built-in field types (`BUILT_IN_FORM_WIDGET_RESOLVER`).                                                                               |
+| Name    | Type                      | Description                                                                                                                                                                                 |
+| ------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| json    | `FormDefinitionJson`      | The form JSON, as saved by the modeler: with a `formRepresentation`, or the `formDefinition` content itself.                                                                                |
+| widgets | `FormWidgetResolver`      | How each field type handles its value. Defaults to the built-in field types (`BUILT_IN_FORM_WIDGET_RESOLVER`).                                                                              |
 | values  | `Record<string, unknown>` | Saved values, keyed by field id or by `variables.<name>`, as the current form takes them. Each is read the way the field type reads its value; a repeatable section's value gives its rows. |
 
 It returns a `FormDefinition`, read once and not modified afterwards.
@@ -48,15 +49,15 @@ It returns a `FormDefinition`, read once and not modified afterwards.
 
 `FormDefinition` holds what the form JSON describes:
 
-| Property            | Description                                                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------------ |
-| `fields`            | Every field outside repeatable sections, as `FieldDefinition`s.                                  |
-| `sections`          | The repeatable sections, with their own fields, row limits and saved rows.                       |
-| `tabs`              | The tabs and their visibility conditions.                                                        |
-| `outcomes`          | The outcomes, with the built-in Save outcome and the default Complete when the form defines none. |
-| `layout`            | The containers, groups and sections with their columns, for the renderer.                        |
-| `variables`         | The form and process variables.                                                                  |
-| `theme`, `className`, `leftLabels`, `showTabNavigation`, `stickyTabs` | The form's own display settings.                    |
+| Property                                                              | Description                                                                                       |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `fields`                                                              | Every field outside repeatable sections, as `FieldDefinition`s.                                   |
+| `sections`                                                            | The repeatable sections, with their own fields, row limits and saved rows.                        |
+| `tabs`                                                                | The tabs and their visibility conditions.                                                         |
+| `outcomes`                                                            | The outcomes, with the built-in Save outcome and the default Complete when the form defines none. |
+| `layout`                                                              | The containers, groups and sections with their columns, for the renderer.                         |
+| `variables`                                                           | The form and process variables.                                                                   |
+| `theme`, `className`, `leftLabels`, `showTabNavigation`, `stickyTabs` | The form's own display settings.                                                                  |
 
 A `FieldDefinition` carries the field's settings (validation limits, options, date formats, input mask, read-only
 and required state, visibility condition, and so on) and its `initialValue`. Its `json` property is the field's JSON
@@ -66,20 +67,37 @@ as authored, for widgets that read settings of their own.
 
 Each field type is described by a `FormWidgetDefinition`:
 
-| Property         | Description                                                                                  |
-| ---------------- | -------------------------------------------------------------------------------------------- |
-| `type`           | The field type, as in the form JSON (`text`, `dropdown`, `date`…).                           |
+| Property         | Description                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| `type`           | The field type, as in the form JSON (`text`, `dropdown`, `date`…).                          |
 | `component`      | Loads the component that shows the field. Optional: a type without one shows a placeholder. |
-| `initialValue`   | Reads the field's value from its JSON.                                                       |
-| `submittedValue` | Writes the value the form submits for the field.                                             |
-| `validators`     | The type's validators, run in order; the first error is the one shown.                       |
-| `displayValue`   | Gives the field's value as text, for example an option by its name.                          |
+| `initialValue`   | Reads the field's value from its JSON.                                                      |
+| `submittedValue` | Writes the value the form submits for the field.                                            |
+| `validators`     | The type's validators, run in order; the first error is the one shown.                      |
+| `displayValue`   | Gives the field's value as text, for example an option by its name.                         |
 
 `BUILT_IN_FORM_WIDGETS` lists the field types of the current form with the same value handling. In this step they
 carry no component yet.
 
 A Studio custom widget that no application implements is handled by the built-in type of its value type
 (`fieldWidget`), as the current form does.
+
+## Date and datetime display format
+
+A date field shows and parses its day in the field's `dateDisplayFormat` (default `D-M-YYYY`). A datetime field has one
+input that shows, parses and accepts pasted text in `dateDisplayFormat` (default `D-M-YYYY hh:mm A`), for example
+`15-3-2024 10:30 AM`, and a button that opens a picker. The picker is a popup under the input, with no darkened backdrop, with the day, the time and AM/PM in its
+header and, below, the calendar and then the hours and the minutes (every 5). It is a 12-hour picker when the format has
+an AM/PM token (`a` or `A`, outside `'quoted'` or `[bracketed]` text) and a 24-hour one otherwise.
+
+| `dateDisplayFormat` | Text in the input    |
+| ------------------- | -------------------- |
+| `D-M-YYYY hh:mm A`  | `15-3-2024 10:30 AM` |
+| `DD/MM/YYYY HH:mm`  | `15/03/2024 10:30`   |
+| `D-M-YYYY`          | `15-3-2024`          |
+
+Typing only the day gives that day at midnight. A time without a day, or text that doesn't match the format, makes the
+field invalid. The label shows the format in brackets, as the current form does.
 
 ## Adding a field type or a validator
 

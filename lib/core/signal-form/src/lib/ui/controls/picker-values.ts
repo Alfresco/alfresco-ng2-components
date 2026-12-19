@@ -43,3 +43,14 @@ export const typedPickerValue = (adapter: DateAdapter<Date>, text: string, parse
  * @returns the date to show
  */
 export const pickerDate = (value: DateFieldValue): Date | null => (value instanceof Date && isValid(value) ? value : null);
+
+/**
+ * Tells whether two field values are the same moment, so a value written twice is not a change. Two invalid dates are
+ * the same value.
+ *
+ * @param first the first value
+ * @param second the second value
+ * @returns `true` when both are the same value
+ */
+export const isSameDateValue = (first: DateFieldValue, second: DateFieldValue): boolean =>
+    first === second || (first instanceof Date && second instanceof Date && Object.is(first.getTime(), second.getTime()));

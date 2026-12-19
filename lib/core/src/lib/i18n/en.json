@@ -38,7 +38,19 @@
       "WIDGET_UNSUPPORTED": "This field can't be shown: the field type {{ type }} isn't available.",
       "WIDGET_LOAD_FAILED": "This field can't be shown: the field type {{ type }} failed to load.",
       "EXPAND_GROUP": "Expand {{ name }}",
-      "COLLAPSE_GROUP": "Collapse {{ name }}"
+      "COLLAPSE_GROUP": "Collapse {{ name }}",
+      "DATE_TIME_PICKER": {
+        "OPEN": "Open calendar",
+        "TITLE": "Choose date and time",
+        "HOURS": "Hours",
+        "HOURS_VALUE": "{{ value }} hours",
+        "MINUTES": "Minutes",
+        "MINUTES_VALUE": "{{ value }} minutes",
+        "AM": "AM",
+        "PM": "PM",
+        "OK": "OK",
+        "CANCEL": "Cancel"
+      }
     },
     "START_FORM": {
       "TITLE": "Start Form"

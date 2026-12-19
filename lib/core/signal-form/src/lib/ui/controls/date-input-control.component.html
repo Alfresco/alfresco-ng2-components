@@ -14,7 +14,7 @@
         [required]="required()"
         [placeholder]="placeholder()"
         [title]="tooltip()"
-        [errorStateMatcher]="errorStateMatcher"
+        [adf-signal-field-error-state]="error()"
         (input)="updateTypedDate(dateText.value)"
         (dateChange)="updatePickedDate($event.value, dateText.value)"
         (blur)="markTouched()"
