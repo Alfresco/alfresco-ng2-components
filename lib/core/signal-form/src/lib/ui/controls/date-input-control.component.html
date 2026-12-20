@@ -1,27 +1,27 @@
-<mat-form-field class="adf-date-widget adf-form-field-input" subscriptSizing="dynamic" [floatLabel]="placeholder() ? 'always' : 'auto'">
-    @if (label()) {
-        <mat-label class="adf-label" [attr.data-automation-id]="labelAutomationId()">{{ label() }}</mat-label>
+<mat-form-field class="adf-date-widget adf-form-field-input" subscriptSizing="dynamic" [floatLabel]="fieldInputs.placeholder() ? 'always' : 'auto'">
+    @if (fieldInputs.label()) {
+        <mat-label class="adf-label" [attr.data-automation-id]="fieldInputs.labelAutomationId()">{{ fieldInputs.label() }}</mat-label>
     }
     <input
         #dateText
         matInput
         data-automation-id="adf-date-widget-input"
         [matDatepicker]="datePicker"
-        [id]="inputId()"
+        [id]="fieldInputs.inputId()"
         [min]="minDate()"
         [max]="maxDate()"
-        [disabled]="locked()"
-        [required]="required()"
-        [placeholder]="placeholder()"
-        [title]="tooltip()"
-        [adf-signal-field-error-state]="error()"
+        [disabled]="fieldInputs.locked()"
+        [required]="fieldInputs.required()"
+        [placeholder]="fieldInputs.placeholder()"
+        [title]="fieldInputs.tooltip()"
+        [adf-signal-field-error-state]="fieldInputs.error()"
         (input)="updateTypedDate(dateText.value)"
         (dateChange)="updatePickedDate($event.value, dateText.value)"
-        (blur)="markTouched()"
+        (blur)="touched.set(true)"
     />
     <mat-datepicker-toggle matIconSuffix [for]="datePicker" />
-    <mat-datepicker #datePicker (closed)="markTouched()" />
-    @if (error(); as message) {
+    <mat-datepicker #datePicker (closed)="touched.set(true)" />
+    @if (fieldInputs.error(); as message) {
         <mat-error class="adf-form-field-status-slot">
             <adf-signal-field-error [message]="message" />
         </mat-error>

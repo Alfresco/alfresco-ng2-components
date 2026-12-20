@@ -19,7 +19,15 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, fakeAsync, TestBed } from '@angular/core/testing';
 import { MatCalendarHarness } from '@angular/material/datepicker/testing';
 import { NoopTranslateModule } from '../../../../../../src/lib/testing/noop-translate.module';
-import { createFieldsForm, errorText, letPickerTypingPause, renderWidget, typeInto } from '../../testing/widget-testing.mock';
+import {
+    createFieldsForm,
+    detectChangesTwice,
+    errorText,
+    letPickerTypingPause,
+    renderWidget,
+    typeInto,
+    typeIntoPickerAndLeave
+} from '../../testing/widget-testing.mock';
 import { SignalDateTimeWidgetComponent } from './date-time-widget.component';
 
 describe('SignalDateTimeWidgetComponent', () => {
@@ -28,10 +36,6 @@ describe('SignalDateTimeWidgetComponent', () => {
     const clickInPicker = async (fixture: ComponentFixture<SignalDateTimeWidgetComponent>, automationId: string): Promise<void> => {
         document.querySelector<HTMLElement>(`[data-automation-id="${automationId}"]`).click();
         await fixture.whenStable();
-    };
-    const detectChangesTwice = (fixture: ComponentFixture<SignalDateTimeWidgetComponent>): void => {
-        fixture.detectChanges();
-        fixture.detectChanges();
     };
 
     beforeEach(() => {
@@ -199,12 +203,8 @@ describe('SignalDateTimeWidgetComponent', () => {
         expect(leftLabelText).toContain('Meeting');
     });
 
-    const typeAndSettle = (fixture: ComponentFixture<SignalDateTimeWidgetComponent>, text: string): void => {
-        typeInto(dateTimeInput(fixture.nativeElement), text);
-        letPickerTypingPause(fixture);
-        dateTimeInput(fixture.nativeElement).dispatchEvent(new Event('blur'));
-        detectChangesTwice(fixture);
-    };
+    const typeAndSettle = (fixture: ComponentFixture<SignalDateTimeWidgetComponent>, text: string): void =>
+        typeIntoPickerAndLeave(fixture, dateTimeInput(fixture.nativeElement), text);
 
     it('should report text that is no datetime and submit no datetime', fakeAsync(() => {
         const form = createFieldsForm([{ id: 'meeting', name: 'Meeting', type: 'datetime' }]);

@@ -19,21 +19,21 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, fakeAsync, TestBed } from '@angular/core/testing';
 import { MatDatepickerInputHarness } from '@angular/material/datepicker/testing';
 import { NoopTranslateModule } from '../../../../../../src/lib/testing/noop-translate.module';
-import { createFieldsForm, errorText, letPickerTypingPause, renderWidget, typeInto } from '../../testing/widget-testing.mock';
+import {
+    createFieldsForm,
+    detectChangesTwice,
+    errorText,
+    letPickerTypingPause,
+    renderWidget,
+    typeInto,
+    typeIntoPickerAndLeave
+} from '../../testing/widget-testing.mock';
 import { SignalDateWidgetComponent } from './date-widget.component';
 
 describe('SignalDateWidgetComponent', () => {
     const dateInput = (element: HTMLElement): HTMLInputElement => element.querySelector('[data-automation-id="adf-date-widget-input"]');
-    const detectChangesTwice = (fixture: ComponentFixture<SignalDateWidgetComponent>): void => {
-        fixture.detectChanges();
-        fixture.detectChanges();
-    };
-    const typeAndSettle = (fixture: ComponentFixture<SignalDateWidgetComponent>, text: string): void => {
-        typeInto(dateInput(fixture.nativeElement), text);
-        letPickerTypingPause(fixture);
-        dateInput(fixture.nativeElement).dispatchEvent(new Event('blur'));
-        detectChangesTwice(fixture);
-    };
+    const typeAndSettle = (fixture: ComponentFixture<SignalDateWidgetComponent>, text: string): void =>
+        typeIntoPickerAndLeave(fixture, dateInput(fixture.nativeElement), text);
 
     beforeEach(() => {
         TestBed.configureTestingModule({ imports: [NoopTranslateModule] });

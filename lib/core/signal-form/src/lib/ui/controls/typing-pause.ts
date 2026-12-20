@@ -15,4 +15,17 @@
  * limitations under the License.
  */
 
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { debounceTime, Observable } from 'rxjs';
+
 export const TYPING_PAUSE_MS = 700;
+
+/**
+ * Waits for the user to pause typing before passing on the latest edit. Call it where the component is created, so
+ * the wait ends with the component.
+ *
+ * @param edits what the user typed, one item per edit
+ * @returns the last edit of each burst of typing
+ */
+export const afterTypingPause = <TEdit>(edits: Observable<TEdit>): Observable<TEdit> =>
+    edits.pipe(debounceTime(TYPING_PAUSE_MS), takeUntilDestroyed());

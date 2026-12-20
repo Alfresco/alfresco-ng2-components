@@ -105,3 +105,27 @@ export const letPickerTypingPause = (fixture: ComponentFixture<unknown>): void =
     tick(TYPING_PAUSE_MS);
     fixture.detectChanges();
 };
+
+/**
+ * Runs change detection twice, for what only settles on the second pass: a signal set by an input, and the error text.
+ *
+ * @param fixture the fixture to update
+ */
+export const detectChangesTwice = (fixture: ComponentFixture<unknown>): void => {
+    fixture.detectChanges();
+    fixture.detectChanges();
+};
+
+/**
+ * Types into a picker field, lets the typing pause pass and leaves the field, as a user would. Call it inside `fakeAsync`.
+ *
+ * @param fixture the fixture holding the field
+ * @param input the field's text input
+ * @param text the text to type
+ */
+export const typeIntoPickerAndLeave = (fixture: ComponentFixture<unknown>, input: HTMLInputElement, text: string): void => {
+    typeInto(input, text);
+    letPickerTypingPause(fixture);
+    input.dispatchEvent(new Event('blur'));
+    detectChangesTwice(fixture);
+};
