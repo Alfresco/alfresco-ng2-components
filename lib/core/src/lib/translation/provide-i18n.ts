@@ -53,7 +53,7 @@ export function provideI18N(config?: ProvideI18NConfig): (Provider | Environment
 
     const result: (Provider | EnvironmentProviders)[] = [
         provideTranslateService({
-            loader: provideTranslateLoader(TranslateLoaderService),
+            loader: provideTranslateLoader(() => inject(TranslateLoaderService)),
             fallbackLang: defaultLanguage
         })
     ];

@@ -223,7 +223,7 @@
     },
     "ARIA-LABEL": {
       "VERSION": "Versione file {{ version }}",
-      "DIALOG": "Carica elenco",
+      "DIALOG": "Elenco caricamenti",
       "DIALOG_MAXIMIZE": "Massimizza finestra di caricamento",
       "DIALOG_MINIMIZE": "Minimizza finestra di caricamento",
       "DIALOG_CLOSE": "Chiudi finestra di caricamento",
@@ -246,7 +246,7 @@
     },
     "VERSION": {
       "MESSAGES": {
-        "NO_ACCEPTED_FILE_TYPES": "L'impostazione \"acceptedFilesType\" non influisce sui caricamenti di nuove versioni. Il tipo di file sarà identifico al file originale.",
+        "NO_ACCEPTED_FILE_TYPES": "L'impostazione \"acceptedFilesType\" non influisce sui caricamenti di nuove versioni. Il tipo di file sarà identico al file originale.",
         "INCOMPATIBLE_VERSION": "È possibile caricare solo un file dello stesso tipo come nuova versione."
       }
     },
@@ -254,7 +254,7 @@
       "UPLOAD_CANCELED": "Caricamento annullato",
       "UPLOAD_PROGRESS": "Caricato {{ completed }} / {{ total }}",
       "UPLOAD_ERROR": "Caricamento di {{ total }} non eseguito correttamente",
-      "UPLOAD_ERRORS": "{{ total }} caricamenti eseguiti correttamente",
+      "UPLOAD_ERRORS": "{{ total }} caricamenti non riusciti",
       "PROGRESS": "Caricamento in corso...",
       "FOLDER_ALREADY_EXIST": "Cartella {0} già presente",
       "FOLDER_NOT_SUPPORTED": "Il browser non supporta il caricamento di cartelle, prova con un altro browser",
@@ -274,7 +274,7 @@
       "409": "Esiste già un file con lo stesso nome [409]"
     },
     "ARIA-LABEL": {
-      "ERROR": "Carica errore"
+      "ERROR": "Errore di caricamento"
     }
   },
   "SEARCH": {
@@ -285,7 +285,7 @@
     },
     "INPUT": {
       "LABEL": "Cerca",
-      "PLACEHOLDER": "Cerca richiesta",
+      "PLACEHOLDER": "Query di ricerca",
       "ARIA-LABEL": "Stringa di ricerca"
     },
     "RESULTS": {
@@ -339,7 +339,7 @@
         "BEYOND-MAX-DATETIME": "La data/ora supera il valore massimo consentito."
       },
       "ARIA-LABEL": {
-        "SEARCH_FILTER": "Cerca elenco filtri",
+        "SEARCH_FILTER": "Elenco filtri di ricerca",
         "OPTIONS-SELECTION": "Selezione opzioni"
       },
       "ANY": "Qualsiasi",
@@ -415,16 +415,16 @@
     },
     "LOGICAL_SEARCH": {
       "MATCH_ALL": "TUTTE",
-      "MATCH_ALL_LABEL": "Trova corrispondenza di TUTTE queste frasi",
+      "MATCH_ALL_LABEL": "Trova corrispondenza di TUTTE queste parole",
       "MATCH_ALL_HINT": "I risultati corrisponderanno a tutte le parole inserite qui",
       "MATCH_ANY": "QUALSIASI",
-      "MATCH_ANY_LABEL": "Trova corrispondenza di una QUALSIASI di queste frasi",
+      "MATCH_ANY_LABEL": "Trova corrispondenza di una QUALSIASI di queste parole",
       "MATCH_ANY_HINT": "I risultati corrisponderanno a qualsiasi parola inserita qui",
       "MATCH_EXACT": "ESATTO",
       "MATCH_EXACT_LABEL": "Corrispondenza ESATTA per questa FRASE",
       "MATCH_EXACT_HINT": "I risultati corrisponderanno alla frase intera",
       "EXCLUDE": "ESCLUDI",
-      "EXCLUDE_LABEL": "ESCLUDI queste frasi",
+      "EXCLUDE_LABEL": "ESCLUDI queste parole",
       "EXCLUDE_HINT": "I risultati escluderanno le corrispondenze con queste parole"
     },
     "DATE_RANGE_ADVANCED": {
@@ -506,7 +506,7 @@
       "TAGS": "Tag",
       "NO_TAGS_ADDED": "Al momento non vi sono tag aggiunti",
       "NO_ITEMS_MESSAGE": "Al momento non vi sono {{ groupTitle }} aggiunti",
-      "SAVE_OR_DISCARD_CHANGES": "Salva or ignora modifiche per continuare"
+      "SAVE_OR_DISCARD_CHANGES": "Salva o ignora le modifiche per continuare"
     },
     "SMART_FOLDER": {
       "SELECT_TEMPLATE_DIALOG_TITLE": "Seleziona modello di cartella intelligente",
@@ -551,7 +551,7 @@
     "COPY_BUTTON_LABEL": "Copia link",
     "CONFIRMATION": {
       "DIALOG-TITLE": "Rimuovi link condiviso",
-      "MESSAGE": "Il link verrà eliminato e verrà creato un nuovo link per il prossimo file condiviso",
+      "MESSAGE": "Il link verrà eliminato e alla prossima condivisione di questo file ne verrà creato uno nuovo",
       "CANCEL": "Annulla",
       "REMOVE": "Rimuovi"
     },
@@ -619,7 +619,7 @@
     },
     "ERROR": {
       "NOT-FOUND": "Questo elemento non esiste più o non si dispone delle autorizzazioni per visualizzarlo.",
-      "DUPLICATE-PERMISSION": "Uno o più autorizzazioni impostate sono già presenti: {{list}}",
+      "DUPLICATE-PERMISSION": "Una o più autorizzazioni impostate sono già presenti: {{list}}",
       "NOT-ALLOWED": "Non è consentito modificare le autorizzazioni"
     }
   },
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Gruppo selezionato o icona utente"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Nessun ID nodo specificato.",
+    "MISSING-ID": "Nessun nodeId fornito!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Attiva/Disattiva {{ name }}"
     }
@@ -639,8 +639,8 @@
       "TOOLTIP": "Apri menu azioni"
     },
     "ARIA": {
-      "SELECTED": "{{name}} selezionato",
-      "DESELECTED": "{{name}} deselezionato"
+      "SELECTED": "{{ name }} selezionato",
+      "DESELECTED": "{{ name }} deselezionato"
     }
   },
   "LIBRARY": {
@@ -677,12 +677,12 @@
       "EXISTENT_SITE": "L'ID libreria non è disponibile. Provare con un altro ID libreria.",
       "CONFLICT": "L'ID libreria specificato è già in uso. Verificare il cestino.",
       "ID_TOO_LONG": "Utilizzare 72 caratteri o meno per il nome URL",
-      "DESCRIPTION_TOO_LONG": "Utilizzare 512 o meno per la descrizione",
+      "DESCRIPTION_TOO_LONG": "Utilizzare 512 caratteri o meno per la descrizione",
       "TITLE_TOO_LONG": "Utilizzare 256 caratteri o meno per il titolo",
       "TITLE_TOO_SHORT": "Il titolo deve contenere almeno 2 caratteri",
       "ILLEGAL_CHARACTERS": "Utilizzare solo lettere e numeri",
       "ONLY_SPACES": "Il nome della libreria non può contenere solo spazi",
-      "LIBRARY_UPDATE_ERROR": "Si è verificato un errore di caricamento delle proprietà della libreria",
+      "LIBRARY_UPDATE_ERROR": "Si è verificato un errore durante l'aggiornamento delle proprietà della libreria",
       "NAME_REQUIRED": "Il nome della libreria è obbligatorio",
       "ID_REQUIRED": "L'ID della libreria è obbligatorio"
     },
@@ -692,8 +692,8 @@
   },
   "BREADCRUMB": {
     "ARIA-LABEL": {
-      "BREADCRUMB": "Navigazione breadcrump",
-      "DROPDOWN": "Apri il menu breadcrump per {{folderName}}"
+      "BREADCRUMB": "Navigazione breadcrumb",
+      "DROPDOWN": "Apri il menu breadcrumb per {{folderName}}"
     },
     "HEADER": {
       "SELECTED": "Selezionate ({{ count }})"
@@ -760,7 +760,7 @@
       "NODE_ADDED": "Aggiunto {{ name }} ai preferiti",
       "NODES_ADDED": "Aggiunti {{ number }} elementi ai preferiti",
       "NODE_REMOVED": "Rimosso {{ name }} dai preferiti",
-      "NODES_REMOVED": "Rimosso {{ number }} elementi dai preferiti"
+      "NODES_REMOVED": "Rimossi {{ number }} elementi dai preferiti"
     }
   }
 }

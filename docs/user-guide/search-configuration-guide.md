@@ -75,7 +75,7 @@ This configuration considered for searching in the application.
 
 You can have arrayed config. At any point in the application only one of this configuration will be used for search.
 
-The one with default considered as default configuration and user should be able to switch to other configuration.
+The one with default considered as default configuration and user should be able to switch to other configuration. If no configuration has `default: true`, the first configuration in the list is applied.
 
 ### Supported Layouts
 ADF support two kinds of search layouts.

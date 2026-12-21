@@ -246,7 +246,7 @@
     },
     "VERSION": {
       "MESSAGES": {
-        "NO_ACCEPTED_FILE_TYPES": "De instelling \"Geaccepteerd bestandstype\" heeft geen gevolgen voor nieuwe versie-uploads. Het bestandstype is gelijk aan dat van het originele bestand.",
+        "NO_ACCEPTED_FILE_TYPES": "Houd er rekening mee dat de instelling \"acceptedFilesType\" geen effect heeft op uploads van nieuwe versies. Het bestandstype is hetzelfde als dat van het oorspronkelijke bestand.",
         "INCOMPATIBLE_VERSION": "Alleen een bestand van hetzelfde type kan worden geüpload als een nieuwe versie."
       }
     },
@@ -544,7 +544,7 @@
     "LINK-WITH-EXPIRY-SETTINGS": "Nieuwe koppeling is gegenereerd met verloopinstellingen",
     "EXPIRES": "Verloopt op",
     "LINK-EXPIRY-DATE": "Verloopdatum koppeling",
-    "EXPIRATION-LABEL": "Verloopdatum",
+    "EXPIRATION-LABEL": "Vervaldatum. Voer de datum in met de notatie MM/DD/YYYY",
     "EXPIRATION-PLACEHOLDER": "MM/DD/JJJJ",
     "CLIPBOARD-MESSAGE": "Koppeling gekopieerd naar het klembord",
     "CLOSE": "Sluiten",
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Pictogram van geselecteerde groep of gebruiker"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Geen node-id opgegeven!",
+    "MISSING-ID": "Geen nodeId opgegeven!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "{{ name }} in-/uitschakelen"
     }
@@ -693,7 +693,7 @@
   "BREADCRUMB": {
     "ARIA-LABEL": {
       "BREADCRUMB": "Navigatiepad",
-      "DROPDOWN": "Dropdown"
+      "DROPDOWN": "Kruimelpadmenu openen voor {{folderName}}"
     },
     "HEADER": {
       "SELECTED": "Geselecteerd ({{ count }})"

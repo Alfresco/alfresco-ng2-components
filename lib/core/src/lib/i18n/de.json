@@ -14,7 +14,7 @@
       "SITEMANAGER": "Site-Manager"
     }
   },
-  "SAVE": "SPEICHEN",
+  "SAVE": "SPEICHERN",
   "COMPLETE": "ABSCHLIEßEN",
   "CANCEL": "ABBRECHEN",
   "CLAIM": "BEANSPRUCHEN",
@@ -86,13 +86,13 @@
     },
     "FORM_RENDERER": {
       "NAMELESS_TASK": "Namenlose Aufgabe",
-      "ROW_LABEL": "Seite {{ number }}",
+      "ROW_LABEL": "Zeile {{ number }}",
       "DELETE_ROW": "Zeile löschen",
       "TAB_VALIDATION_ERRORS_LABEL": "{{ tabTitle }} enthält Validierungsfehler",
       "TAB_VALIDATION_ERRORS_TOOLTIP": "Dieser Tab enthält Validierungsfehler",
       "REMOVE_ROW_DIALOG": {
         "TITLE": "Zeile löschen",
-        "MESSAGE": "Sind Sie sicher, dass Sie diese Zeile löschen möchten?",
+        "MESSAGE": "Möchten Sie diese Zeile wirklich löschen?",
         "YES_LABEL": "Zeile löschen",
         "NO_LABEL": "Abbrechen"
       }
@@ -108,7 +108,7 @@
       "FONT_WEIGHT": "Schriftgewicht",
       "FONT_COLOR": "Schriftfarbe",
       "FONT_WEIGHTS": {
-        "REGULAR": "regelmäßig",
+        "REGULAR": "regulär",
         "BOLD": "fettgedruckt"
       },
       "COLORS": {
@@ -141,7 +141,7 @@
           "STRONG": "stark",
           "HEADING": "Überschrift",
           "TITLE": "Titel",
-          "ANNOTATION": "kommentieren"
+          "ANNOTATION": "Anmerkung"
         }
       }
     }
@@ -156,13 +156,13 @@
     "FILE_SIZE": {
       "BYTES": "Bytes",
       "KB": "KB",
-      "MB": "MN",
-      "GB": "SF",
+      "MB": "MB",
+      "GB": "GB",
       "TB": "TB",
       "PB": "PB",
-      "EB": "TB",
+      "EB": "EB",
       "ZB": "ZB",
-      "YB": "JB"
+      "YB": "YB"
     },
     "PAGINATION": {
       "ARIA": {
@@ -376,7 +376,7 @@
     }
   },
   "LOGIN": {
-    "LOGO": "Alfresco, make business flow",
+    "LOGO": "Alfresco, Geschäftsprozesse optimieren",
     "LABEL": {
       "LOGIN": "Anmelden",
       "USERNAME": "Benutzername",
@@ -473,7 +473,7 @@
   "USER_PROFILE": {
     "LABELS": {
       "ECM": {
-        "JOB_TITLE": "Jobtitel"
+        "JOB_TITLE": "Berufsbezeichnung"
       },
       "BPM": {
         "TENANT": "Mandant"
@@ -522,8 +522,8 @@
       "OF": "von",
       "PAGE_SELECTOR_LABEL": "Seitenwähler"
     },
-    "LOADING": "Laden",
-    "UNKNOWN_FORMAT": "Vorschau konnte nicht geladen werden",
+    "LOADING": "Wird geladen",
+    "UNKNOWN_FORMAT": "Die Vorschau konnte nicht geladen werden. Der Dateityp wird nicht unterstützt, oder es ist ein Ladefehler aufgetreten. Bitte versuchen Sie, die Seite zu aktualisieren.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Seite {{ pageNum }}"
@@ -574,7 +574,7 @@
     },
     "500": {
       "TITLE": "Es ist ein Fehler aufgetreten.",
-      "DESCRIPTION": "Interner Serverfehler. Versuchen Sie es noch einmal oder wenden Sie sich an den IT-Support. [500]",
+      "DESCRIPTION": "Interner Serverfehler. Versuchen Sie es noch einmal oder wenden Sie sich an den IT-Support [500].",
       "SECONDARY_BUTTON": {
         "TEXT": ""
       },
@@ -584,7 +584,7 @@
     },
     "502": {
       "TITLE": "Es ist ein Fehler aufgetreten.",
-      "DESCRIPTION": "Ungültiges Gateway. Versuchen Sie es noch einmal oder wenden Sie sich an den IT-Support. [502]",
+      "DESCRIPTION": "Ungültiges Gateway. Versuchen Sie es noch einmal oder wenden Sie sich an den IT-Support [502].",
       "SECONDARY_BUTTON": {
         "TEXT": ""
       },
@@ -604,7 +604,7 @@
     },
     "504": {
       "TITLE": "Es ist ein Fehler aufgetreten.",
-      "DESCRIPTION": "Server-Timeout. Versuchen Sie es noch einmal oder wenden Sie sich an den IT-Support. [504]",
+      "DESCRIPTION": "Server-Timeout. Versuchen Sie es noch einmal oder wenden Sie sich an den IT-Support [504].",
       "SECONDARY_BUTTON": {
         "TEXT": ""
       },
@@ -675,7 +675,7 @@
     }
   },
   "ADF_DROPDOWN": {
-    "LOADING": "Es wird geladen...",
+    "LOADING": "Wird geladen...",
     "SELECTION_ARIA_LABEL": "{{placeholder}} Kombinationsfeld {{selectedOption}}"
   },
   "INFO_DRAWER": {

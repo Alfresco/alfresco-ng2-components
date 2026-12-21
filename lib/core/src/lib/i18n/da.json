@@ -41,7 +41,7 @@
       "COLLAPSE_GROUP": "Skjul {{ name }}"
     },
     "START_FORM": {
-      "TITLE": "Åbn formular"
+      "TITLE": "Startformular"
     },
     "PREVIEW": {
       "IMAGE_NOT_AVAILABLE": "Forhåndsvisning er ikke tilgængelig",
@@ -219,7 +219,7 @@
         "LABEL": "Navn",
         "ERRORS": {
           "REQUIRED": "Du skal angive et mappenavn",
-          "SPECIAL_CHARACTERS": "Mappenavnet må ikke indeholde følgende tegn: * \" < >  / ? : |",
+          "SPECIAL_CHARACTERS": "Mappenavnet må ikke indeholde følgende tegn: * \" < > \\ / ? : |",
           "ENDING_DOT": "Mappenavnet må ikke slutte med et punktum.",
           "ONLY_SPACES": "Mappenavnet skal indeholde andet end mellemrum"
         }
@@ -326,7 +326,7 @@
         "SELECT_TEMPLATE": "Klik for at vælge skabelonen"
       },
       "ACCESSIBILITY": {
-        "EDIT": "Redigér knap",
+        "EDIT": "Rediger {{ sectionName }}",
         "DATEPICKER": "Brug piletasterne til at navigere mellem datoer. Pil op og pil ned bruges til at gå til den næste eller forrige uge, på den samme dag. Brug venstre og højre pil til at gå til næste eller forrige dag. Tryk på Enter eller Return for at vælge en dato.",
         "COPY_TO_CLIPBOARD_MESSAGE": "Værdien er kopieret til udklipsholderen",
         "EDIT_ASPECTS": "Rediger aspekt",
@@ -394,7 +394,7 @@
       "LOGIN-ERROR-CREDENTIALS": "Du har skrevet et ukendt brugernavn eller en ukendt adgangskode",
       "LOGIN-ERROR-PROVIDERS": "Der skal angives en definition for udbydere",
       "LOGIN-ERROR-CORS": "CORS-undtagelse. Kontrollér din serverkonfiguration",
-      "LOGIN-ERROR-CSRF": "Undtagelse i CSRF. Indstil \"disableCSRF\": sand i app.config.json",
+      "LOGIN-ERROR-CSRF": "Undtagelse i CSRF. Indstil \"disableCSRF\": true i app.config.json",
       "LOGIN-ECM-LICENSE": "Alfresco Content Services-lageret er i skrivebeskyttet tilstand",
       "SSO-WRONG-CONFIGURATION": "Der kan ikke oprettes forbindelse til SSO-godkendelsesserveren"
     },
@@ -460,7 +460,7 @@
       "MISCELLANEOUS": "Diverse"
     },
     "COLUMNS_SELECTOR": {
-      "COLUMNS": "Kolonner",
+      "COLUMNS": "Vælg synlige kolonner",
       "SEARCH": "Søg",
       "APPLY": "Anvend",
       "COLUMNS_VISIBILITY": "Vælg kolonner, der skal vises"
@@ -523,7 +523,7 @@
       "PAGE_SELECTOR_LABEL": "Sidevælger"
     },
     "LOADING": "Indlæser",
-    "UNKNOWN_FORMAT": "Forhåndsvisningen kunne ikke indlæses. Ukendt format.",
+    "UNKNOWN_FORMAT": "Forhåndsvisningen kunne ikke indlæses. Filtypen understøttes ikke, eller der opstod en indlæsningsfejl. Prøv at opdatere siden.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Side {{ pageNum }}"
@@ -554,7 +554,7 @@
     },
     "403": {
       "TITLE": "Du har ikke tilladelse til at få adgang til serveren.",
-      "DESCRIPTION": "Du har ikke tilladt adgang til denne ressource på serveren.",
+      "DESCRIPTION": "Du har ikke tilladelse til at få adgang til denne ressource på serveren.",
       "SECONDARY_BUTTON": {
         "TEXT": "Rapportér problem"
       },

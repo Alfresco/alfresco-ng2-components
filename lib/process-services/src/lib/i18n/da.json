@@ -29,7 +29,7 @@
       "THUMBNAIL": "Miniaturevisning",
       "DURATION": "Varighed",
       "PARENT_TASK_ID": "Id for overordnet opgave",
-      "NAME": "Navn",
+      "NAME": "Opgavenavn",
       "ASSIGNEE": "Modtager",
       "ASSIGNEE_DEFAULT": "Ingen modtager",
       "PRIORITY": "Prioritet",
@@ -98,7 +98,7 @@
         "DIALOG": {
           "TITLE": "Nyt tjek",
           "CANCEL-BUTTON": "Annuller",
-          "ADD-BUTTON": "Tilføj kontrolliste",
+          "ADD-BUTTON": "Tilføj tjekliste",
           "PLACEHOLDER": "Navn"
         }
       },
@@ -226,7 +226,7 @@
         "STARTED": "Startet",
         "ENDED": "Sluttet",
         "COMMENTS": "Kommentarer",
-        "START_FORM": "Åbn formular",
+        "START_FORM": "Startformular",
         "TASKS_ACTIVE": "Aktive opgaver",
         "TASKS_COMPLETED": "Fuldførte opgaver",
         "TASK_SUBTITLE": "Tildelt til {{user}}, oprettet {{created}}",
@@ -342,7 +342,7 @@
       "LOGIN": "Log ind",
       "CANCEL": "Annuller",
       "CHOOSE": "Vælg",
-      "CHOOSE_ITEM": "Vælg indhold der skal  vedhæftes fra '{{ name }}'"
+      "CHOOSE_ITEM": "Vælg indhold, der skal vedhæftes fra '{{ name }}'"
     }
   },
   "ADF_TASK_FORM": {

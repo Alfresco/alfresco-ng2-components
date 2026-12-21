@@ -29,7 +29,7 @@
       "THUMBNAIL": "Miniaturansicht",
       "DURATION": "Dauer",
       "PARENT_TASK_ID": "Übergeordnete Aufgaben-ID",
-      "NAME": "Name",
+      "NAME": "Aufgabenname",
       "ASSIGNEE": "Zugewiesener Benutzer",
       "ASSIGNEE_DEFAULT": "Kein zugewiesener Benutzer",
       "PRIORITY": "Priorität",
@@ -140,7 +140,7 @@
         "ERROR": {
           "REQUIRED": "Feld erforderlich",
           "DATE": "Datumsformat TT.MM.JJJJ",
-          "MAXIMUM_LENGTH": "Max. Länge überschritten, max. {{characters}} Zeichen",
+          "MAXIMUM_LENGTH": "Max. Länge überschritten, max. {{characters}} Zeichen.",
           "MESSAGE": "Geben Sie einen anderen Wert ein"
         }
       }
@@ -148,8 +148,8 @@
     "PEOPLE": {
       "ASSIGNEE": "Zugewiesener Benutzer",
       "DIALOG_CLOSE": "SCHLIEßEN",
-      "ADD_USER": "Hinzufügen",
-      "ADD_ASSIGNEE": "Zuweisen",
+      "ADD_USER": "HINZUFÜGEN",
+      "ADD_ASSIGNEE": "ZUWEISEN",
       "SEARCH_USER": "Benutzer suchen",
       "SEARCH": {
         "NO_USERS": "Niemand gefunden, der beteiligt werden kann"
@@ -259,7 +259,7 @@
         "ADD_DIALOG": {
           "TITLE": "Neuer Kommentar",
           "LABEL": {
-            "MESSAGE": "Fehlermeldung"
+            "MESSAGE": "Nachricht"
           },
           "BUTTON": {
             "ADD": "Kommentar hinzufügen",
@@ -306,7 +306,7 @@
         "START": "Neue Prozessinstanz konnte nicht gestartet werden. Überprüfen Sie, ob Sie über die nötigen Zugriffsrechte verfügen.",
         "MAXIMUM_LENGTH": "Max. Länge überschritten, max. {{characters}} Zeichen.",
         "SPACE_VALIDATOR": "Darf nicht mit einem Leerzeichen beginnen oder enden.",
-        "PROCESS_NAME_REQUIRED": "Prozessname ist erforderlich"
+        "PROCESS_NAME_REQUIRED": "Prozessname ist erforderlich."
       }
     },
     "PROCESS-ATTACHMENT": {
@@ -330,7 +330,7 @@
     "DIALOG": {
       "START": "Weiter",
       "TITLE": "Eine Prozess-App auswählen",
-      "LIST": "Prozess-App Liste",
+      "LIST": "Prozess-App-Liste",
       "ERROR": "Bei der Verbindung zum Prozess-Dienst ist ein Fehler aufgetreten"
     }
   },
@@ -351,7 +351,7 @@
       "COMPLETE-TASK-MESSAGE": "Aufgabe {{taskName}} abgeschlossen",
       "COMPLETE-TASK-SUB-MESSAGE": "Keine Formulare, die hinzugefügt werden können",
       "BUTTONS": {
-        "COMPLETE": "ABGESCHLOSSEN",
+        "COMPLETE": "ABSCHLIEßEN",
         "CANCEL": "ABBRECHEN",
         "CLAIM": "BEANSPRUCHEN",
         "UNCLAIM": "FREIGEBEN"

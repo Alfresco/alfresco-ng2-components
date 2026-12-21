@@ -14,7 +14,7 @@
       "UPLOAD": {
         "TITLE": "Odeslat novou verzi",
         "TOOLTIP": "Omezení: Pokud chcete vytvořit novou verzi souboru, musíte nahrát soubor se stejným názvem",
-        "MAJOR": "hlavní změny ({{version}})",
+        "MAJOR": "větší změny ({{version}})",
         "MINOR": "vedlejší změny ({{version}})",
         "COMMENT": "Vložit komentář",
         "ADD": "Přidat novou verzi",
@@ -53,7 +53,7 @@
     "EMPTY": {
       "HEADER": "Tato složka je prázdná"
     },
-    "NO_PERMISSION": "Nemáte potřebná oprávněni pro zobrazení tohoto souboru nebo složky.",
+    "NO_PERMISSION": "Nemáte potřebná oprávnění pro zobrazení tohoto souboru nebo složky.",
     "LAYOUT": {
       "CREATED": "Vytvořeno",
       "CREATED_BY": "Vytvořil(a)",
@@ -71,7 +71,7 @@
     },
     "MENU_ACTIONS": {
       "VIEW": "Zobrazit",
-      "REMOVE": "Odstranit",
+      "REMOVE": "Odebrat",
       "DOWNLOAD": "Stáhnout"
     },
     "LOADER_LABEL": "Loader seznamu dokumentů",
@@ -158,7 +158,7 @@
         "EXISTING_TAG": "Tag již existuje",
         "ALREADY_ADDED_TAG": "Tag je již přidán",
         "EMPTY_TAG": "Název tagu nemůže obsahovat pouze mezery",
-        "FETCH_TAGS": "Chyba při načítání úloh",
+        "FETCH_TAGS": "Chyba při načítání tagů",
         "CREATE_TAGS": "Vyskytla se chyba při vytváření tagů",
         "SPECIAL_CHARACTERS": "Název tagu nesmí obsahovat zakázané znaky"
       },
@@ -218,12 +218,12 @@
       },
       "MESSAGE": {
         "TITLE": "Zrušit odeslání",
-        "TEXT": "Zastavit a zrušit odesílání a odebrat již odeslané soubory."
+        "TEXT": "Zastavit a zrušit všechna probíhající a čekající odesílání."
       }
     },
     "ARIA-LABEL": {
       "VERSION": "Verze souboru {{ version }}",
-      "DIALOG": "Odeslat seznam",
+      "DIALOG": "Seznam odesílání",
       "DIALOG_MAXIMIZE": "Maximalizovat dialog pro odeslání",
       "DIALOG_MINIMIZE": "Minimalizovat dialog pro odeslání",
       "DIALOG_CLOSE": "Zavřít dialog pro odeslání",
@@ -257,7 +257,7 @@
       "UPLOAD_ERRORS": "Některé položky ({{ total }}) se nepodařilo odeslat",
       "PROGRESS": "Probíhá odesílání...",
       "FOLDER_ALREADY_EXIST": "Složka „{0}“ již existuje",
-      "FOLDER_NOT_SUPPORTED": "Váš prohlížeč nepodporuje odeslání souboru. Zkuste použít jiný prohlížeč.",
+      "FOLDER_NOT_SUPPORTED": "Váš prohlížeč nepodporuje odeslání složky. Zkuste použít jiný prohlížeč.",
       "REMOVE_FILE_ERROR": "Soubor „{{ fileName }}“ se nepodařilo odebrat. Zkuste to znovu nebo se obraťte na oddělení IT.",
       "REMOVE_FILES_ERROR": "Některé soubory ({{ total }}) se nepodařilo odebrat. Zkuste to znovu nebo se obraťte na oddělení IT.",
       "EXCEED_MAX_FILE_SIZE": "Velikost souboru „{{ fileName }}“ překračuje povolený limit"
@@ -289,7 +289,7 @@
       "ARIA-LABEL": "Zadání hledaného výrazu"
     },
     "RESULTS": {
-      "SUMMARY": "Nalezeno několik výsledků ({{numResults}}) pro hledaný výraz „{{searchTerm}}“",
+      "SUMMARY": "Nalezeno výsledků: {{numResults}} pro hledaný výraz „{{searchTerm}}“",
       "NONE": "Nenalezeny žádné výsledky pro hledaný výraz „{{searchTerm}}“",
       "ERROR": "Během hledání došlo k problému. Zkuste to znovu.",
       "WILL_CONTAIN": "Výsledky budou obsahovat '{{searchTerm}}'",
@@ -312,7 +312,7 @@
       "BUTTONS": {
         "CLOSE": "Zavřít",
         "CLEAR": "Vymazat",
-        "REMOVE": "Odstranit",
+        "REMOVE": "Odebrat",
         "APPLY": "Použít",
         "CLEAR-ALL": {
           "LABEL": "Vymazat vše",
@@ -334,7 +334,7 @@
         "NO-DAYS": "Nejsou určeny žádné dny.",
         "INVALID-FORMAT": "Neplatný formát",
         "INVALID-DATE": "Neplatné datum. Datum musí být ve formátu '{{ requiredFormat }}'.",
-        "BEYOND-MAX-DATE": "Datum nesplňuje limit pro nejvzdálenější datum.",
+        "BEYOND-MAX-DATE": "Datum překračuje maximální datum.",
         "INVALID-DATETIME": "Neplatné datum a čas. Datum a čas musí být ve formátu '{{ requiredFormat }}'.",
         "BEYOND-MAX-DATETIME": "Datum a čas překračuje maximální datum a čas."
       },
@@ -342,7 +342,7 @@
         "SEARCH_FILTER": "Seznam filtrů vyhledávání",
         "OPTIONS-SELECTION": "Výběr možností"
       },
-      "ANY": "Jakákoli",
+      "ANY": "Libovolný",
       "PEOPLE": "Osoby"
     },
     "FACET_FIELDS": {
@@ -415,16 +415,16 @@
     },
     "LOGICAL_SEARCH": {
       "MATCH_ALL": "VŠECHNY",
-      "MATCH_ALL_LABEL": "Odpovídá VŠEM těmto frázím",
+      "MATCH_ALL_LABEL": "Odpovídá VŠEM těmto slovům",
       "MATCH_ALL_HINT": "Výsledky budou odpovídat všem zde zadaným slovům",
       "MATCH_ANY": "LIBOVOLNÉ",
-      "MATCH_ANY_LABEL": "Odpovídá LIBOVOLNÝM z těchto frází",
+      "MATCH_ANY_LABEL": "Odpovídá LIBOVOLNÝM z těchto slov",
       "MATCH_ANY_HINT": "Výsledky budou odpovídat libovolným zde zadaným slovům",
       "MATCH_EXACT": "PŘESNĚ",
       "MATCH_EXACT_LABEL": "Odpovídá této PŘESNÉ FRÁZI",
       "MATCH_EXACT_HINT": "Výsledky budou odpovídat celé této frázi",
       "EXCLUDE": "VYLOUČIT",
-      "EXCLUDE_LABEL": "VYLOUČIT tyto fráze",
+      "EXCLUDE_LABEL": "VYLOUČIT tato slova",
       "EXCLUDE_HINT": "Výsledky vyloučí shody s těmito slovy"
     },
     "DATE_RANGE_ADVANCED": {
@@ -498,12 +498,12 @@
       "AUTHOR": "Autor",
       "MIMETYPE": "Typ MIME",
       "SIZE": "Velikost",
-      "CREATOR": "Autor",
+      "CREATOR": "Tvůrce",
       "CREATED_DATE": "Datum vytvoření",
-      "MODIFIER": "Upravující",
+      "MODIFIER": "Upravil(a)",
       "MODIFIED_DATE": "Datum úpravy",
       "CONTENT_TYPE": "Typ obsahu",
-      "TAGS": "Tag",
+      "TAGS": "Tagy",
       "NO_TAGS_ADDED": "Momentálně nejsou přidány žádné tagy",
       "NO_ITEMS_MESSAGE": "Momentálně nejsou přidány žádné {{ groupTitle }}",
       "SAVE_OR_DISCARD_CHANGES": "Uložte nebo zrušte změny pro pokračování"
@@ -544,7 +544,7 @@
     "LINK-WITH-EXPIRY-SETTINGS": "Byl vygenerován nový odkaz s nastavením vypršení platnosti",
     "EXPIRES": "Platnost vyprší k",
     "LINK-EXPIRY-DATE": "Datum vypršení platnosti odkazu",
-    "EXPIRATION-LABEL": "Datum vypršení platnosti",
+    "EXPIRATION-LABEL": "Datum vypršení platnosti. Zadejte datum ve formátu MM/DD/RRRR",
     "EXPIRATION-PLACEHOLDER": "MM/DD/RRRR",
     "CLIPBOARD-MESSAGE": "Odkaz zkopírován do schránky",
     "CLOSE": "Zavřít",
@@ -553,7 +553,7 @@
       "DIALOG-TITLE": "Odebrat tento sdílený odkaz",
       "MESSAGE": "Tento odkaz se odstraní a při dalším sdílení tohoto souboru se vytvoří odkaz nový",
       "CANCEL": "Zrušit",
-      "REMOVE": "Odstranit"
+      "REMOVE": "Odebrat"
     },
     "UNSHARE_ERROR": "Chyba při rušení sdílení tohoto souboru",
     "UNSHARE_PERMISSION_ERROR": "Nemáte potřebná oprávnění pro zrušení sdílení tohoto souboru",
@@ -561,10 +561,10 @@
   },
   "PERMISSION_MANAGER": {
     "PERMISSION_DISPLAY": {
-      "INHERITED": "S dědičností",
+      "INHERITED": "Zděděno",
       "AUTHORITY_ID": "ID autority",
       "ROLE": "Role",
-      "LOCALLY_SET": "Místní nastavení",
+      "LOCALLY_SET": "Nastaveno lokálně",
       "NO_PERMISSIONS": "Bez oprávnění"
     },
     "ADD-PERMISSION": {
@@ -579,7 +579,7 @@
       "BASE_DIALOG_SCREEN_READER_TITLE": "Přidat oprávnění uživatele nebo skupiny",
       "EVERYONE": "Každý",
       "USER-GROUP-LIST": "Seznam uživatelů nebo skupin",
-      "REMOVE_USER_GROUP": "Odstranit"
+      "REMOVE_USER_GROUP": "Odebrat"
     },
     "COLUMN": {
       "NAME": "Uživatelé a skupiny ({{ count }})",
@@ -595,7 +595,7 @@
       "INHERITED-PERMISSIONS": "Zděděné oprávnění",
       "INHERITED-SUBTITLE": "Uživatelé nebo skupiny ({{count}}) dědí oprávnění z nadřazené složky",
       "SELECT-ROLE": "Vybrat roli",
-      "INHERITED_PERMISSION_TOGGLE": "Zapnout povolení zdědění"
+      "INHERITED_PERMISSION_TOGGLE": "Přepnout zděděné oprávnění"
     },
     "MESSAGE": {
       "EMPTY-PERMISSION": "Žádní uživatelé/skupiny",
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Ikona vybrané skupiny nebo uživatele"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Nebylo zadáno ID uzlu!",
+    "MISSING-ID": "Nebylo zadáno nodeId!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Přepnout {{ name }}"
     }
@@ -678,7 +678,7 @@
       "CONFLICT": "ID knihovny se již používá. Prohlédněte si obsah koše.",
       "ID_TOO_LONG": "Název URL může obsahovat maximálně 72 znaků",
       "DESCRIPTION_TOO_LONG": "Popis může obsahovat maximálně 512 znaků",
-      "TITLE_TOO_LONG": "Označení může obsahovat maximálně 256 znaků",
+      "TITLE_TOO_LONG": "Označení může obsahovat maximálně 256 znaků",
       "TITLE_TOO_SHORT": "Označení musí obsahovat alespoň 2 znaky",
       "ILLEGAL_CHARACTERS": "Používejte pouze písmena a čísla",
       "ONLY_SPACES": "Název knihovny nemůže obsahovat pouze mezery",
@@ -692,8 +692,8 @@
   },
   "BREADCRUMB": {
     "ARIA-LABEL": {
-      "BREADCRUMB": "Popis cesty",
-      "DROPDOWN": "Rozevírací seznam"
+      "BREADCRUMB": "Drobečková navigace",
+      "DROPDOWN": "Otevřít nabídku drobečkové navigace pro {{folderName}}"
     },
     "HEADER": {
       "SELECTED": "Vybrané ({{ count }})"

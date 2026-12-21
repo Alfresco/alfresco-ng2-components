@@ -21,7 +21,7 @@
       "LAST_MODIFIED": "Zuletzt geändert",
       "PROCESS_NAME": "Prozessname",
       "PROCESS_DEFINITION_NAME": "Name der Prozessdefinition",
-      "PARENT_TASK_ID": "ID der übergeordneten Aufgabe",
+      "PARENT_TASK_ID": "Übergeordnete Aufgaben-ID",
       "PROCESS_DEF_ID": "Prozessdefinitions-ID",
       "PROCESS_DEF_KEY": "Prozessdefinitionsschlüssel",
       "APP_VERSION": "App-Version"
@@ -174,74 +174,74 @@
       "DELETE": "Filter löschen"
     },
     "LABEL": {
-      "APP_NAME": "Anwendungsname",
+      "APP_NAME": "ApplicationName",
       "TASK_ID": "Aufgaben-ID",
-      "PROCESS_DEF_NAME": "Name der Prozessdefinition",
-      "PROCESS_DEF_ID": "Prozessdefinitions-ID",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
       "STATUS": "Status",
       "ASSIGNMENT": "Zugewiesener Benutzer",
       "DIRECTION": "Richtung",
-      "PROCESS_INSTANCE_ID": "Prozessinstanz-ID",
-      "TASK_NAME": "Aufgabenname",
-      "PARENT_TASK_ID": "Übergeordnete Aufgaben-ID",
+      "PROCESS_INSTANCE_ID": "ProcessInstanceId",
+      "TASK_NAME": "TaskName",
+      "PARENT_TASK_ID": "ParentTaskId",
       "PRIORITY": "Priorität",
       "STAND_ALONE": "Eigenständig",
-      "LAST_MODIFIED_FROM": "Zuletzt bearbeitet von",
-      "LAST_MODIFIED_TO": "Zuletzt bearbeitet zu",
+      "LAST_MODIFIED_FROM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "OWNER": "Besitzer",
-      "DUE_DATE": "Fällig bis",
+      "DUE_DATE": "DueDate",
       "SORT": "Sortieren",
-      "START_DATE": "Startdatum",
+      "START_DATE": "StartDate",
       "COMPLETED_BY": "Abgeschlossen von",
-      "COMPLETED_DATE": "Abschlussdatum",
-      "CREATED_DATE": "Datum der Erstellung",
-      "CANDIDATE_GROUPS": "Kandidatengruppen"
+      "COMPLETED_DATE": "CompletedDate",
+      "CREATED_DATE": "CreatedDate",
+      "CANDIDATE_GROUPS": "CandidateGroups"
     },
     "DIALOG": {
       "TITLE": "Filter speichern als",
-      "SAVE": "Speichern",
+      "SAVE": "SPEICHERN",
       "CANCEL": "ABBRECHEN"
     }
   },
   "ADF_CLOUD_EDIT_SERVICE_TASK_FILTER": {
     "LABEL": {
-      "APP_NAME": "Anwendungsname",
-      "SERVICE_TASK_ID": "Dienst-Aufgaben-ID",
-      "SERVICE_NAME": "Dienstname",
-      "ELEMENT_ID": "Element-ID",
-      "PROCESS_DEF_NAME": "Name der Prozessdefinition",
-      "PROCESS_DEF_ID": "Prozessdefinitions-ID",
-      "PROCESS_INSTANCE_ID": "Prozessinstanz-ID",
+      "APP_NAME": "ApplicationName",
+      "SERVICE_TASK_ID": "ServiceTaskId",
+      "SERVICE_NAME": "ServiceName",
+      "ELEMENT_ID": "ElementId",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
+      "PROCESS_INSTANCE_ID": "ProcessInstanceId",
       "STATUS": "Status",
       "DIRECTION": "Richtung",
-      "ACTIVITY_NAME": "Aktivitätsname",
-      "ACTIVITY_TYPE": "Aktivitätstyp",
+      "ACTIVITY_NAME": "ActivityName",
+      "ACTIVITY_TYPE": "ActivityType",
       "SORT": "Sortieren",
-      "STARTED_DATE": "Startdatum",
-      "COMPLETED_DATE": "Abschlussdatum"
+      "STARTED_DATE": "StartedDate",
+      "COMPLETED_DATE": "CompletedDate"
     }
   },
   "ADF_CLOUD_EDIT_PROCESS_FILTER": {
     "TITLE": "Filter anpassen",
     "FILTER_NAME": "Filtername",
     "LABEL": {
-      "APP_NAME": "Anwendungsname",
-      "PROCESS_INS_ID": "Prozessinstanz-ID",
+      "APP_NAME": "ApplicationName",
+      "PROCESS_INS_ID": "ProcessInstanceId",
       "STATUS": "Status",
       "INITIATOR": "Initiator",
       "ASSIGNMENT": "Zugewiesener Benutzer",
       "SORT": "Sortieren",
       "DIRECTION": "Richtung",
-      "PROCESS_DEF_ID": "Prozessdefinitions-ID",
-      "PROCESS_DEF_NAME": "Name der Prozessdefinition",
-      "PROCESS_DEF_KEY": "Prozessdefinitionsschlüssel",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_KEY": "ProcessDefinitionKey",
       "LAST_MODIFIED": "Zuletzt geändert",
-      "LAST_MODIFIED_DATE_FORM": "Zuletzt bearbeitet von",
-      "LAST_MODIFIED_TO": "Zuletzt bearbeitet zu",
+      "LAST_MODIFIED_DATE_FORM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "PROCESS_NAME": "Prozessname",
-      "APP_VERSION": "App-Version",
+      "APP_VERSION": "AppVersion",
       "STARTED_DATE": "Startdatum",
-      "SUSPENDED_DATE": "Sperrdatum",
+      "SUSPENDED_DATE": "Anhaltedatum",
       "STARTED_BY": "Gestartet von",
       "COMPLETED_DATE": "Abschlussdatum",
       "MAIN_PROCESS_ID": "Hauptprozess-Id",
@@ -264,8 +264,8 @@
     },
     "ERROR": {
       "DATE": "Datumsformat TT.MM.JJJJ",
-      "INDALID_START_DATE": "Startdatum unzulässig",
-      "INDALID_END_DATE": "Enddatum unzulässig",
+      "INDALID_START_DATE": "Startdatum ungültig",
+      "INDALID_END_DATE": "Enddatum ungültig",
       "INVALID_DATE_FILTER": "Datumsfilter-Option nicht unterstützt"
     },
     "TOOL_TIP": {
@@ -276,8 +276,8 @@
     },
     "DIALOG": {
       "TITLE": "Filter speichern als",
-      "SAVE": "Speichern",
-      "CANCEL": "Abbrechen"
+      "SAVE": "SPEICHERN",
+      "CANCEL": "ABBRECHEN"
     }
   },
   "ADF_CLOUD_GROUPS": {
@@ -361,14 +361,14 @@
       "TITLE": "Kein Formular verfügbar",
       "SUBTITLE": "Hängen Sie ein Formular an, das später angesehen werden kann",
       "BUTTONS": {
-        "COMPLETE": "ABGESCHLOSSEN",
+        "COMPLETE": "ABSCHLIEßEN",
         "CANCEL": "ABBRECHEN",
         "CLAIM": "BEANSPRUCHEN",
         "UNCLAIM": "FREIGEBEN"
       }
     },
     "ERROR": {
-      "INVALID_DESTINATION_FOLDER_PATH": "Unzulässiger Pfad für Zielordner",
+      "INVALID_DESTINATION_FOLDER_PATH": "Ungültiger Pfad für Zielordner",
       "DESTINATION_FOLDER_PATH_ERROR": "Der Zielpfad ist falsch oder nicht vorhanden. Rollback auf -meinen- Speicherort."
     }
   },

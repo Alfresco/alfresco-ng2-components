@@ -51,6 +51,7 @@ export function provideTranslations(id: string, path: string) {
 })
 export class TranslationService {
     translate = inject(TranslateService);
+    private readonly translateLoader = inject(TranslateLoaderService);
     private readonly userPreferencesService = inject(UserPreferencesService);
     private readonly providers = inject<TranslationProvider[]>(TRANSLATION_PROVIDER, { optional: true }) ?? [];
 
@@ -59,7 +60,7 @@ export class TranslationService {
     customLoader: TranslateLoaderService;
 
     constructor() {
-        this.customLoader = this.translate.currentLoader as TranslateLoaderService;
+        this.customLoader = this.translateLoader;
 
         this.defaultLang = 'en';
         this.translate.setFallbackLang(this.defaultLang);
@@ -115,7 +116,7 @@ export class TranslationService {
      * @param fallback Language code to fall back to if the first one was unavailable
      */
     loadTranslation(lang: string, fallback?: string) {
-        this.translate.currentLoader.getTranslation(lang).subscribe(
+        this.translateLoader.getTranslation(lang).subscribe(
             () => {
                 this.translate.use(lang);
                 this.onTranslationChanged(lang);

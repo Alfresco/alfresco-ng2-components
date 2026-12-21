@@ -326,7 +326,7 @@
         "SELECT_TEMPLATE": "Klikk for å velge malen"
       },
       "ACCESSIBILITY": {
-        "EDIT": "Redigeringsknapp",
+        "EDIT": "Rediger {{ sectionName }}",
         "DATEPICKER": "Bruk piltastene for å navigere mellom datoer. Med pil opp og pil ned går du til samme dag i neste eller forrige uke. Med venstre og høyre pil går du én dag frem eller tilbake. Trykk på Enter eller Retur for å velge en dato.",
         "COPY_TO_CLIPBOARD_MESSAGE": "Verdi kopiert til utklippstavle",
         "EDIT_ASPECTS": "Rediger aspekt",
@@ -523,7 +523,7 @@
       "PAGE_SELECTOR_LABEL": "Sidevelger"
     },
     "LOADING": "Laster",
-    "UNKNOWN_FORMAT": "Kan ikke laste forhåndsvisning. Ukjent format.",
+    "UNKNOWN_FORMAT": "Kunne ikke laste inn forhåndsvisningen. Filtypen støttes ikke, eller det oppstod en lastefeil. Prøv å oppdatere siden.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Side {{ pageNum }}"

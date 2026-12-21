@@ -55,7 +55,7 @@
     },
     "NO_PERMISSION": "您没有查看该文件或文件夹的权限。",
     "LAYOUT": {
-      "CREATED": "已创建",
+      "CREATED": "创建时间",
       "CREATED_BY": "创建者",
       "THUMBNAIL": "缩略图",
       "NAME": "名称",
@@ -335,7 +335,7 @@
         "INVALID-FORMAT": "格式无效",
         "INVALID-DATE": "日期无效。日期的格式必须为 '{{ requiredFormat }}'",
         "BEYOND-MAX-DATE": "日期超过最大日期。",
-        "INVALID-DATETIME": "无效的日期时间。日期时间的格式必须为“{{requiredFormat}}”",
+        "INVALID-DATETIME": "日期时间无效。日期时间必须采用“{{ requiredFormat }}”格式",
         "BEYOND-MAX-DATETIME": "日期时间超过了最大日期时间。"
       },
       "ARIA-LABEL": {
@@ -366,7 +366,7 @@
       "COLUMNS": {
         "DISPLAY_NAME": "显示名称",
         "CREATED_BY": "创建者",
-        "CREATED_ON": "已创建"
+        "CREATED_ON": "创建时间"
       },
       "ACTIONS": {
         "FOLDER": {
@@ -544,7 +544,7 @@
     "LINK-WITH-EXPIRY-SETTINGS": "已生成具有到期设置的新链接",
     "EXPIRES": "到期日期",
     "LINK-EXPIRY-DATE": "链接到期日期",
-    "EXPIRATION-LABEL": "截止日期",
+    "EXPIRATION-LABEL": "截止日期。请按 MM/DD/YYYY 格式输入日期",
     "EXPIRATION-PLACEHOLDER": "YYYY/MM/DD",
     "CLIPBOARD-MESSAGE": "已复制到剪贴板的链接",
     "CLOSE": "关闭",
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "选定的组或用户图标"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "未提供节点 ID！",
+    "MISSING-ID": "未提供 nodeId！",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "切换 {{ name }}"
     }
@@ -693,7 +693,7 @@
   "BREADCRUMB": {
     "ARIA-LABEL": {
       "BREADCRUMB": "面包屑",
-      "DROPDOWN": "下拉列表"
+      "DROPDOWN": "打开 {{folderName}} 的面包屑菜单"
     },
     "HEADER": {
       "SELECTED": "已选择 ({{ count }})"

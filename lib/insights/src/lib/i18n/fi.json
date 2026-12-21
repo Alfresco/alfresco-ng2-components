@@ -25,7 +25,7 @@
   "REPORTING": {
     "DEFAULT-REPORTS": {
       "PROCESS-HEAT-MAP": {
-        "TYPE-FILTERING": "Sisällytä läpikulkuvaiheet, kuten aloitustapahtumat ja portit"
+        "TYPE-FILTERING": "Sisällytä läpikulkuvaiheet, kuten aloitustapahtumat ja yhdyskäytävät"
       },
       "PROCESS-INSTANCES-OVERVIEW": {
         "PROCESS-DEFINITION": "Prosessimääritelmä",

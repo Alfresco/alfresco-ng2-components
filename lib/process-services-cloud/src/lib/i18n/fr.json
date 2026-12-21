@@ -11,7 +11,7 @@
       "STATUS": "Statut",
       "START_DATE": "Date de début",
       "COMPLETED_DATE": "Date de fin",
-      "COMPLETED_BY": "Terminé le",
+      "COMPLETED_BY": "Terminé par",
       "ID": "ID",
       "INITIATOR": "Initiateur",
       "STARTED_BY": "Démarré par",
@@ -19,7 +19,7 @@
       "BUSINESS_KEY": "Clé de processus métier",
       "DESCRIPTION": "Description",
       "LAST_MODIFIED": "Dernière modification",
-      "PROCESS_NAME": "Nom de processus",
+      "PROCESS_NAME": "Nom du processus",
       "PROCESS_DEFINITION_NAME": "Nom de la définition de processus",
       "PARENT_TASK_ID": "ID de la tâche parent",
       "PROCESS_DEF_ID": "ID de la définition de processus",
@@ -33,7 +33,7 @@
         "TITLE": "Démarrer le processus",
         "LABEL": {
           "TYPE": "Sélectionner un processus",
-          "NAME": "Nom de processus"
+          "NAME": "Nom du processus"
         },
         "TYPE_PLACEHOLDER": "Choisissez une valeur...",
         "ACTION": {
@@ -84,7 +84,7 @@
       "DUE_DATE": "Date d'échéance",
       "CREATED": "Créé",
       "JSON_CELL": "Json",
-      "COMPLETED_BY": "Terminé le",
+      "COMPLETED_BY": "Terminé par",
       "PRIORITY_VALUES": {
         "NONE": "Aucune",
         "LOW": "Basse",
@@ -174,28 +174,28 @@
       "DELETE": "Supprimer le filtre"
     },
     "LABEL": {
-      "APP_NAME": "Nom de l'application",
+      "APP_NAME": "ApplicationName",
       "TASK_ID": "ID de la tâche",
-      "PROCESS_DEF_NAME": "Nom de la définition de processus",
-      "PROCESS_DEF_ID": "ID de la définition du processus",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
       "STATUS": "Statut",
       "ASSIGNMENT": "Personne assignée",
       "DIRECTION": "Direction",
-      "PROCESS_INSTANCE_ID": "ID de l'instance de processus",
-      "TASK_NAME": "Nom de la tâche",
-      "PARENT_TASK_ID": "ID de la tâche parent",
+      "PROCESS_INSTANCE_ID": "ProcessInstanceId",
+      "TASK_NAME": "TaskName",
+      "PARENT_TASK_ID": "ParentTaskId",
       "PRIORITY": "Priorité",
       "STAND_ALONE": "Autonome",
-      "LAST_MODIFIED_FROM": "Date de dernière modification à partir du",
-      "LAST_MODIFIED_TO": "Date de dernière modification jusqu'au",
+      "LAST_MODIFIED_FROM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "OWNER": "Propriétaire",
-      "DUE_DATE": "Date d'échéance",
+      "DUE_DATE": "DueDate",
       "SORT": "Trier",
-      "START_DATE": "Date de début",
-      "COMPLETED_BY": "Terminé le",
-      "COMPLETED_DATE": "Date de fin",
-      "CREATED_DATE": "Date de création",
-      "CANDIDATE_GROUPS": "Groupes candidats"
+      "START_DATE": "StartDate",
+      "COMPLETED_BY": "Terminé par",
+      "COMPLETED_DATE": "CompletedDate",
+      "CREATED_DATE": "CreatedDate",
+      "CANDIDATE_GROUPS": "CandidateGroups"
     },
     "DIALOG": {
       "TITLE": "Enregistrer le filtre sous",
@@ -205,41 +205,41 @@
   },
   "ADF_CLOUD_EDIT_SERVICE_TASK_FILTER": {
     "LABEL": {
-      "APP_NAME": "Nom de l'application",
-      "SERVICE_TASK_ID": "ID de la tâche de service",
-      "SERVICE_NAME": "Nom du service",
-      "ELEMENT_ID": "ID de l'élément",
-      "PROCESS_DEF_NAME": "Nom de la définition de processus",
-      "PROCESS_DEF_ID": "ID de la définition du processus",
-      "PROCESS_INSTANCE_ID": "ID de l'instance de processus",
+      "APP_NAME": "ApplicationName",
+      "SERVICE_TASK_ID": "ServiceTaskId",
+      "SERVICE_NAME": "ServiceName",
+      "ELEMENT_ID": "ElementId",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
+      "PROCESS_INSTANCE_ID": "ProcessInstanceId",
       "STATUS": "Statut",
       "DIRECTION": "Direction",
-      "ACTIVITY_NAME": "Nom de l'activité",
-      "ACTIVITY_TYPE": "Type d'activité",
+      "ACTIVITY_NAME": "ActivityName",
+      "ACTIVITY_TYPE": "ActivityType",
       "SORT": "Trier",
-      "STARTED_DATE": "Date de début",
-      "COMPLETED_DATE": "Date de fin"
+      "STARTED_DATE": "StartedDate",
+      "COMPLETED_DATE": "CompletedDate"
     }
   },
   "ADF_CLOUD_EDIT_PROCESS_FILTER": {
     "TITLE": "Personnaliser votre filtre",
     "FILTER_NAME": "Nom du filtre",
     "LABEL": {
-      "APP_NAME": "Nom de l'application",
-      "PROCESS_INS_ID": "ID de l'instance de processus",
+      "APP_NAME": "ApplicationName",
+      "PROCESS_INS_ID": "ProcessInstanceId",
       "STATUS": "Statut",
       "INITIATOR": "Initiateur",
       "ASSIGNMENT": "Personne assignée",
       "SORT": "Trier",
       "DIRECTION": "Direction",
-      "PROCESS_DEF_ID": "ID de la définition du processus",
-      "PROCESS_DEF_NAME": "Nom de la définition de processus",
-      "PROCESS_DEF_KEY": "Clé de définition de processus",
+      "PROCESS_DEF_ID": "ProcessDefinitionId",
+      "PROCESS_DEF_NAME": "ProcessDefinitionName",
+      "PROCESS_DEF_KEY": "ProcessDefinitionKey",
       "LAST_MODIFIED": "Dernière modification",
-      "LAST_MODIFIED_DATE_FORM": "Date de dernière modification à partir du",
-      "LAST_MODIFIED_TO": "Date de dernière modification jusqu'au",
+      "LAST_MODIFIED_DATE_FORM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "PROCESS_NAME": "Nom du processus",
-      "APP_VERSION": "Version de l'application",
+      "APP_VERSION": "AppVersion",
       "STARTED_DATE": "Date de début",
       "SUSPENDED_DATE": "Date de suspension",
       "STARTED_BY": "Démarré par",
@@ -295,7 +295,7 @@
   "ADF_CLOUD_PEOPLE_GROUPS": {
     "ERROR": {
       "INVALID_PATTERN": "Doit correspondre au modèle {{pattern}}",
-      "INVALID_MIN_LENGTH": "Doit comporter {{requiredLength}} cacactères min.",
+      "INVALID_MIN_LENGTH": "Doit comporter {{requiredLength}} caractères min.",
       "INVALID_MAX_LENGTH": "Longueur dépassée, {{requiredLength}} caractères max.",
       "REQUIRED": "Champ obligatoire"
     }
@@ -369,7 +369,7 @@
     },
     "ERROR": {
       "INVALID_DESTINATION_FOLDER_PATH": "Chemin d'accès au dossier de destination non valide",
-      "DESTINATION_FOLDER_PATH_ERROR": "Le chemin de destination est incorrect ou n'existe pas. Revenir à 'mon emplacement'"
+      "DESTINATION_FOLDER_PATH_ERROR": "Le chemin de destination est incorrect ou n'existe pas. Revenir à l'emplacement -my-"
     }
   },
   "ADF_CLOUD_FORM_COMPONENT": {

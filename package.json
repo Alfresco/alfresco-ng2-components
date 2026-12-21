@@ -54,7 +54,7 @@
     "@apollo/client": "4.3.8",
     "@cspell/eslint-plugin": "10.0.1",
     "@mat-datetimepicker/core": "17.1.0",
-    "@ngx-translate/core": "17.0.0",
+    "@ngx-translate/core": "18.1.0",
     "angular-oauth2-oidc": "21.0.3",
     "apollo-angular": "14.2.0",
     "chart.js": "4.5.1",
@@ -113,7 +113,7 @@
     "eslint-plugin-license-header": "0.9.0",
     "eslint-plugin-prettier": "5.5.6",
     "eslint-plugin-rxjs": "5.0.3",
-    "eslint-plugin-storybook": "10.6.5",
+    "eslint-plugin-storybook": "11.0.5",
     "eslint-plugin-unicorn": "80.0.0",
     "graphql": "16.15.0",
     "husky": "9.1.7",
@@ -133,7 +133,7 @@
     "react-dom": "19.2.6",
     "rimraf": "6.1.4",
     "sass-loader": "17.0.1",
-    "semver": "7.8.5",
+    "semver": "7.8.6",
     "sinon": "22.1.0",
     "spdx-license-list": "6.12.0",
     "storybook": "10.6.6",
@@ -146,7 +146,7 @@
   },
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=24.14.0"
+    "node": ">=26.15.1"
   },
   "packageManager": "pnpm@11.17.0+sha512.cca3cea332ad254bb84145f966d19f4879615210346fc92c79a047f23a0d7b3cca3c3792f0076ba1f1831d277efbcf0a9119b31a9a60eca7fb3d6231f331ef72",
   "module": "./index.js",

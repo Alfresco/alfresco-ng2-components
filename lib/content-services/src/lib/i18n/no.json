@@ -544,7 +544,7 @@
     "LINK-WITH-EXPIRY-SETTINGS": "Ny lenke er opprettet med utløpsinnstillinger",
     "EXPIRES": "Utløper den",
     "LINK-EXPIRY-DATE": "Utløpsdato for lenke",
-    "EXPIRATION-LABEL": "Utløpsdato",
+    "EXPIRATION-LABEL": "Utløpsdato. Skriv inn datoen i formatet MM/DD/YYYY",
     "EXPIRATION-PLACEHOLDER": "DD/MM/ÅÅÅÅ",
     "CLIPBOARD-MESSAGE": "Kobling kopiert til utklippstavlen",
     "CLOSE": "Lukk",
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Valgt gruppe- eller brukerikon"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "Ingen node-ID oppgitt!",
+    "MISSING-ID": "Ingen nodeId oppgitt!",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Bytt {{ name }}"
     }

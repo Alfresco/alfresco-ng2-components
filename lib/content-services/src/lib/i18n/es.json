@@ -335,7 +335,7 @@
         "INVALID-FORMAT": "Formato no válido",
         "INVALID-DATE": "Fecha no válida. La fecha debe tener el formato '{{ requiredFormat }}'",
         "BEYOND-MAX-DATE": "La fecha es posterior a la fecha máxima.",
-        "INVALID-DATETIME": "Fecha y hora no válidas. La fecha y hora deben tener el formato '{{requiredFormat}}'",
+        "INVALID-DATETIME": "Fecha y hora no válidas. La fecha y la hora deben tener el formato '{{ requiredFormat }}'",
         "BEYOND-MAX-DATETIME": "La fecha y hora son posteriores a la fecha y hora máximas."
       },
       "ARIA-LABEL": {
@@ -628,7 +628,7 @@
     "GROUP_USER_SELECTED_ALT": "Icono de grupo o usuario seleccionado"
   },
   "ADF-TREE-VIEW": {
-    "MISSING-ID": "No se ha especificado un ID de nodo.",
+    "MISSING-ID": "No se ha proporcionado ningún nodeId.",
     "ACCESSIBILITY": {
       "ARIA_LABEL": "Cambiar {{ name }}"
     }
@@ -639,8 +639,8 @@
       "TOOLTIP": "Abrir menú de acciones"
     },
     "ARIA": {
-      "SELECTED": "{{name}} seleccionado",
-      "DESELECTED": "{{name}} deseleccionado"
+      "SELECTED": "{{ name }} seleccionado",
+      "DESELECTED": "{{ name }} deseleccionado"
     }
   },
   "LIBRARY": {

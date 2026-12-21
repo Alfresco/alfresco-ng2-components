@@ -63,7 +63,7 @@
           "DESCRIPTION": "Kuvaus",
           "ATTACHFORM": "Liitä lomake",
           "ASSIGNEE": "Vastuuhenkilö",
-          "CANDIDATE_GROUP": "Kandidaattiryhmä",
+          "CANDIDATE_GROUP": "Potentiaalinen ryhmä",
           "DATE": "Valitse päivämäärä",
           "PRIORITY": "Prioriteetti"
         },
@@ -174,7 +174,7 @@
       "DELETE": "Poista suodatin"
     },
     "LABEL": {
-      "APP_NAME": "Sovelluksen nimi",
+      "APP_NAME": "ApplicationName",
       "TASK_ID": "Tehtävätunnus",
       "PROCESS_DEF_NAME": "ProcessDefinitionName",
       "PROCESS_DEF_ID": "ProcessDefinitionId",
@@ -182,15 +182,15 @@
       "ASSIGNMENT": "Vastuuhenkilö",
       "DIRECTION": "Suunta",
       "PROCESS_INSTANCE_ID": "ProcessInstanceId",
-      "TASK_NAME": "Tehtävän nimi",
-      "PARENT_TASK_ID": "Ylätason tehtävän tunnus",
+      "TASK_NAME": "TaskName",
+      "PARENT_TASK_ID": "ParentTaskId",
       "PRIORITY": "Prioriteetti",
       "STAND_ALONE": "Erillinen",
-      "LAST_MODIFIED_FROM": "Muokattu viimeksi kohteesta",
-      "LAST_MODIFIED_TO": "Muokattu viimeksi kohteeseen",
+      "LAST_MODIFIED_FROM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "OWNER": "Omistaja",
-      "DUE_DATE": "Määräpäivä",
-      "SORT": "Lajittele",
+      "DUE_DATE": "DueDate",
+      "SORT": "Järjestä",
       "START_DATE": "StartDate",
       "COMPLETED_BY": "Suorittaja",
       "COMPLETED_DATE": "CompletedDate",
@@ -205,18 +205,18 @@
   },
   "ADF_CLOUD_EDIT_SERVICE_TASK_FILTER": {
     "LABEL": {
-      "APP_NAME": "Sovelluksen nimi",
+      "APP_NAME": "ApplicationName",
       "SERVICE_TASK_ID": "ServiceTaskId",
-      "SERVICE_NAME": "Palvelun nimi",
-      "ELEMENT_ID": "Elementin tunnus",
+      "SERVICE_NAME": "ServiceName",
+      "ELEMENT_ID": "ElementId",
       "PROCESS_DEF_NAME": "ProcessDefinitionName",
       "PROCESS_DEF_ID": "ProcessDefinitionId",
       "PROCESS_INSTANCE_ID": "ProcessInstanceId",
       "STATUS": "Tila",
       "DIRECTION": "Suunta",
-      "ACTIVITY_NAME": "Toiminnon nimi",
-      "ACTIVITY_TYPE": "Toiminnon tyyppi",
-      "SORT": "Lajittele",
+      "ACTIVITY_NAME": "ActivityName",
+      "ACTIVITY_TYPE": "ActivityType",
+      "SORT": "Järjestä",
       "STARTED_DATE": "StartedDate",
       "COMPLETED_DATE": "CompletedDate"
     }
@@ -225,24 +225,24 @@
     "TITLE": "Muokkaa suodatinta",
     "FILTER_NAME": "Suodattimen nimi",
     "LABEL": {
-      "APP_NAME": "Sovelluksen nimi",
+      "APP_NAME": "ApplicationName",
       "PROCESS_INS_ID": "ProcessInstanceId",
       "STATUS": "Tila",
       "INITIATOR": "Käynnistäjä",
       "ASSIGNMENT": "Vastuuhenkilö",
-      "SORT": "Lajittele",
+      "SORT": "Järjestä",
       "DIRECTION": "Suunta",
       "PROCESS_DEF_ID": "ProcessDefinitionId",
       "PROCESS_DEF_NAME": "ProcessDefinitionName",
       "PROCESS_DEF_KEY": "ProcessDefinitionKey",
       "LAST_MODIFIED": "Muokattu viimeksi",
-      "LAST_MODIFIED_DATE_FORM": "Muokattu viimeksi kohteesta",
-      "LAST_MODIFIED_TO": "Muokattu viimeksi kohteeseen",
+      "LAST_MODIFIED_DATE_FORM": "LastModifiedFrom",
+      "LAST_MODIFIED_TO": "LastModifiedTo",
       "PROCESS_NAME": "Prosessin nimi",
       "APP_VERSION": "AppVersion",
       "STARTED_DATE": "Alkamispäivä",
       "SUSPENDED_DATE": "Keskeytyspäivä",
-      "STARTED_BY": "Aloittaja:",
+      "STARTED_BY": "Aloittaja",
       "COMPLETED_DATE": "Suorituspäivä",
       "MAIN_PROCESS_ID": "Pääprosessin tunnus",
       "DATE_RANGE": {
@@ -321,7 +321,7 @@
       "CATEGORY_DEFAULT": "Ei luokkaa",
       "PARENT_NAME": "Ylätason nimi",
       "PARENT_NAME_DEFAULT": "Ei ylätasoa",
-      "CREATED_BY": "Tekijä:",
+      "CREATED_BY": "Tekijä",
       "CREATED": "Luotu",
       "END_DATE": "Päättymispäivä",
       "ID": "Tunnus",
@@ -369,7 +369,7 @@
     },
     "ERROR": {
       "INVALID_DESTINATION_FOLDER_PATH": "Virheellinen kohdekansion polku",
-      "DESTINATION_FOLDER_PATH_ERROR": "Kohdepolku on virheellinen tai se ei ole olemassa. Palaa -omat-sijaintiin"
+      "DESTINATION_FOLDER_PATH_ERROR": "Kohdepolku on virheellinen tai se ei ole olemassa. Palaa sijaintiin -my-"
     }
   },
   "ADF_CLOUD_FORM_COMPONENT": {
@@ -378,9 +378,9 @@
   "ADF_CLOUD_TASK_ASSIGNMENT_FILTER": {
     "ASSIGNED_TO": "Määritetty käyttäjälle",
     "CURRENT_USER": "Määritetty minulle",
-    "UNASSIGNED": "Määrittämätön",
+    "UNASSIGNED": "Osoittamatta",
     "NONE": "Ei mitään",
-    "CANDIDATE_GROUPS": "Kandidaattiryhmien lista",
+    "CANDIDATE_GROUPS": "Potentiaalisten ryhmien lista",
     "ASSIGNEE": "Vastuuhenkilö",
     "ASSIGNMENT_TYPE": "Määrityksen tyyppi"
   }
