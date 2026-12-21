@@ -57,82 +57,81 @@
             <adf-search-panel />
         }
         <div class="adf-content-node-selector-document-list-container">
-            <adf-toolbar>
-                <adf-toolbar-title>
-                    @if (!showBreadcrumbs()) {
-                        <h2 class="adf-search-results-label">{{ 'NODE_SELECTOR.SEARCH_RESULTS' | translate }}</h2>
-                    } @else {
-                        <adf-dropdown-breadcrumb
-                            class="adf-content-node-selector-content-breadcrumb"
-                            (navigate)="clearSearch()"
-                            [target]="documentList"
-                            [rootId]="breadcrumbRootId"
-                            [transform]="breadcrumbTransformForSite"
-                            [folderNode]="breadcrumbFolderNode"
-                            [root]="breadcrumbFolderTitle"
-                            data-automation-id="content-node-selector-content-breadcrumb"
-                        />
-                    }
-                    @if (showNodeCounter) {
-                        <ng-container [adf-node-counter]="getSelectedCount()" />
-                    }
-                </adf-toolbar-title>
-            </adf-toolbar>
+    <adf-toolbar>
+        <adf-toolbar-title>
+            @if (!showBreadcrumbs()) {
+                <h2 class="adf-search-results-label">{{ 'NODE_SELECTOR.SEARCH_RESULTS' | translate }}</h2>
+            } @else {
+                <adf-dropdown-breadcrumb
+                    class="adf-content-node-selector-content-breadcrumb"
+                    (navigate)="clearSearch()"
+                    [target]="documentList"
+                    [rootId]="breadcrumbRootId"
+                    [transform]="breadcrumbTransformForSite"
+                    [folderNode]="breadcrumbFolderNode"
+                    [root]="breadcrumbFolderTitle"
+                    data-automation-id="content-node-selector-content-breadcrumb" />
+            }
+            @if (showNodeCounter) {
+                <ng-container [adf-node-counter]="getSelectedCount()" />
+            }
+        </adf-toolbar-title>
+    </adf-toolbar>
 
-            <div
-                class="adf-content-node-selector-content-list"
-                [class.adf-content-node-selector-content-list-searchLayout]="showingSearchResults"
+    <div
+        class="adf-content-node-selector-content-list"
+        [class.adf-content-node-selector-content-list-searchLayout]="showingSearchResults"
         data-automation-id="content-node-selector-content-list">
-                <adf-document-list
-                    #documentList
-                    [adf-highlight]="searchTerm"
-                    adf-highlight-selector=".adf-name-location-cell-name"
-                    [showHeader]="showHeader"
-                    [node]="nodePaging"
-                    [preselectNodes]="preselectedNodes"
-                    [maxItems]="pageSize"
-                    [rowFilter]="_rowFilter"
-                    [imageResolver]="imageResolver"
-                    [currentFolderId]="folderIdToShow"
-                    [selectionMode]="selectionMode"
-                    [contextMenuActions]="false"
-                    [contentActions]="false"
-                    [allowDropFiles]="false"
-                    [sorting]="sorting"
-                    sortingMode="server"
-                    [where]="where"
-                    (folderChange)="onFolderChange($event)"
-                    (ready)="onFolderLoaded($event)"
-                    (nodeSelected)="onCurrentSelection($event)"
-                    [class.adf-content-node-selector-content-list-empty]="emptyList"
+        <adf-document-list
+            #documentList
+            [adf-highlight]="searchTerm"
+            adf-highlight-selector=".adf-name-location-cell-name"
+            [showHeader]="showHeader"
+            [node]="nodePaging"
+            [preselectNodes]="preselectedNodes"
+            [maxItems]="pageSize"
+            [rowFilter]="_rowFilter"
+            [imageResolver]="imageResolver"
+            [currentFolderId]="folderIdToShow"
+            [selectionMode]="selectionMode"
+            [contextMenuActions]="false"
+            [contentActions]="false"
+            [allowDropFiles]="false"
+            [sorting]="sorting"
+            sortingMode="server"
+            [where]="where"
+            (folderChange)="onFolderChange($event)"
+            (ready)="onFolderLoaded($event)"
+            (nodeSelected)="onCurrentSelection($event)"
+            [class.adf-content-node-selector-content-list-empty]="emptyList"
             data-automation-id="content-node-selector-document-list">
 
-                    <adf-custom-empty-content-template>
-                        <div aria-live="polite">{{ 'NODE_SELECTOR.NO_RESULTS' | translate }}</div>
-                    </adf-custom-empty-content-template>
+            <adf-custom-empty-content-template>
+                <div aria-live="polite">{{ 'NODE_SELECTOR.NO_RESULTS' | translate }}</div>
+            </adf-custom-empty-content-template>
 
-                    <data-columns>
-                        <data-column key="$thumbnail" type="image" />
-                        <data-column key="name" type="text" title="ADF-DOCUMENT-LIST.LAYOUT.NAME" class="adf-full-width adf-ellipsis-cell">
-                            <ng-template let-context>
-                                <adf-name-location-cell [row]="context.row" />
-                            </ng-template>
-                        </data-column>
+            <data-columns>
+                <data-column key="$thumbnail" type="image" />
+                <data-column key="name" type="text" title="ADF-DOCUMENT-LIST.LAYOUT.NAME" class="adf-full-width adf-ellipsis-cell">
+                    <ng-template let-context>
+                        <adf-name-location-cell [row]="context.row" />
+                    </ng-template>
+                </data-column>
                 <data-column key="modifiedAt" type="date" title="ADF-DOCUMENT-LIST.LAYOUT.MODIFIED_ON" format="timeAgo" class="adf-content-selector-modified-cell" />
                 <data-column key="createdByUser.displayName" type="text" title="ADF-DOCUMENT-LIST.LAYOUT.CREATED_BY" class="adf-content-selector-modifier-cell" />
                 <data-column key="visibility" type="text" title="ADF-DOCUMENT-LIST.LAYOUT.STATUS" class="adf-content-selector-visibility-cell" />
-                    </data-columns>
+            </data-columns>
 
-                </adf-document-list>
+        </adf-document-list>
 
-                <adf-infinite-pagination
-                    [target]="target"
-                    [loading]="loadingSearchResults"
-                    (loadMore)="getNextPageOfSearch($event)"
+        <adf-infinite-pagination
+            [target]="target"
+            [loading]="loadingSearchResults"
+            (loadMore)="getNextPageOfSearch($event)"
             data-automation-id="content-node-selector-search-pagination">
-                    {{ 'ADF-DOCUMENT-LIST.LAYOUT.LOAD_MORE' | translate }}
-                </adf-infinite-pagination>
-            </div>
+            {{ 'ADF-DOCUMENT-LIST.LAYOUT.LOAD_MORE' | translate }}
+        </adf-infinite-pagination>
+    </div>
         </div>
     </div>
 </div>
