@@ -346,6 +346,9 @@ describe('ContentNodeSelectorPanelComponent', () => {
                     name: 'trans-node-name',
                     path: { elements: [{ id: 'testId', name: 'testName' }] }
                 };
+                fixture = TestBed.createComponent(ContentNodeSelectorPanelComponent);
+                component = fixture.componentInstance;
+                component.currentFolderId = 'cat-girl-nuku-nuku';
                 component.breadcrumbTransform = () => transformedFolderNode;
 
                 fixture.detectChanges();
@@ -356,6 +359,46 @@ describe('ContentNodeSelectorPanelComponent', () => {
                 const breadcrumb = fixture.debugElement.query(By.directive(DropdownBreadcrumbComponent));
                 expect(breadcrumb.componentInstance.route[0].name).toBe('testName');
                 expect(breadcrumb.componentInstance.route[0].id).toBe('testId');
+            });
+
+            describe('breadcrumbTransform site argument', () => {
+                const chosenSite = new Site({ id: 'fake-site-id', guid: 'fake-site-guid', title: 'Fake Site' });
+                let receivedSite: Site | undefined;
+
+                const selectSiteInDropdown = (site: Site): void => {
+                    const sitesDropdown = fixture.debugElement.query(By.directive(DropdownSitesComponent));
+                    sitesDropdown.componentInstance.selectedSite({ value: new SiteEntry({ entry: site }) });
+                    fixture.detectChanges();
+                };
+
+                beforeEach(async () => {
+                    receivedSite = undefined;
+                    component.breadcrumbTransform = (node: Node, site?: Site): Node => {
+                        receivedSite = site;
+                        return node;
+                    };
+                    fixture.detectChanges();
+                    await fixture.whenStable();
+                });
+
+                it('should call breadcrumbTransform without a site before any site is chosen', () => {
+                    expect(receivedSite).toBeUndefined();
+                });
+
+                it('should call breadcrumbTransform with the site chosen in the dropdown', () => {
+                    selectSiteInDropdown(chosenSite);
+
+                    expect(receivedSite).toEqual(chosenSite);
+                });
+
+                it('should call breadcrumbTransform with the latest site when the dropdown selection changes', () => {
+                    const otherSite = new Site({ id: 'other-site-id', guid: 'other-site-guid', title: 'Other Site' });
+
+                    selectSiteInDropdown(chosenSite);
+                    selectSiteInDropdown(otherSite);
+
+                    expect(receivedSite).toEqual(otherSite);
+                });
             });
         });
 

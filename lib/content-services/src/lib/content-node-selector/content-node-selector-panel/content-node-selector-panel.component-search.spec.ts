@@ -77,6 +77,12 @@ describe('ContentNodeSelectorPanelComponent', () => {
 
     const getSearchIcon = (type: string): DebugElement => testingUtils.getByCSS(`[data-automation-id="content-node-selector-search-${type}"]`);
 
+    const clickClearIconAndTriggerDebounce = (): void => {
+        getSearchIcon('clear').nativeElement.click();
+        tick(debounceSearch);
+        fixture.detectChanges();
+    };
+
     const triggerSearchResults = (searchResults: ResultSetPaging): void => {
         const service = fixture.debugElement.injector.get(SearchQueryBuilderService);
         service.executed.next(searchResults);
@@ -207,21 +213,16 @@ describe('ContentNodeSelectorPanelComponent', () => {
                 expect(component.clearSearch).toHaveBeenCalled();
             }));
 
-            it('should reset the search term when clicking the clear icon', async () => {
-                component.searchTerm = 'search-term';
-                searchQueryBuilderService.userQuery = 'search-term';
-                spyOn(component, 'clear').and.callThrough();
+            it('should empty the search input and show the search icon when clicking the clear icon', fakeAsync(() => {
+                searchAndTriggerDebounce('search-term');
 
-                fixture.detectChanges();
-                const clearIcon = getSearchIcon('clear');
-                clearIcon.nativeElement.click();
+                clickClearIconAndTriggerDebounce();
 
-                fixture.detectChanges();
-
-                expect(searchQueryBuilderService.userQuery).toEqual('');
+                expect(component.searchInput.value).toEqual('');
                 expect(component.searchTerm).toEqual('');
-                expect(component.clear).toHaveBeenCalled();
-            });
+                expect(getSearchIcon('clear')).toBeNull();
+                expect(getSearchIcon('icon')).not.toBeNull();
+            }));
 
             it('should load the results by calling the search api on search change', fakeAsync(() => {
                 searchAndTriggerDebounce('search-term');
@@ -432,24 +433,25 @@ describe('ContentNodeSelectorPanelComponent', () => {
                 expect(component.clear).toHaveBeenCalled();
             }));
 
-            it('should reset the search term and user query when clearing the search', async () => {
+            it('should reset the search term, results and chosen node without running a new search when clearing the search', fakeAsync(() => {
+                searchAndTriggerDebounce('piccolo');
                 component.chosenNode = [entry];
-
                 component.nodePaging = {
                     list: {
                         entries: [{ entry }]
                     }
                 };
-                component.searchTerm = 'piccolo';
-                searchQueryBuilderService.userQuery = 'piccolo';
-                component.showingSearchResults = true;
+                searchSpy.calls.reset();
 
                 component.clear();
+                tick(debounceSearch);
 
                 expect(component.searchTerm).toBe('');
-                expect(searchQueryBuilderService.userQuery).toBe('');
-                expect(searchSpy).toHaveBeenCalledWith(false);
-            });
+                expect(component.nodePaging).toBeNull();
+                expect(component.chosenNode).toBeNull();
+                expect(component.showingSearchResults).toBe(false);
+                expect(searchSpy).not.toHaveBeenCalled();
+            }));
 
             it('should the query restrict the search to the currentFolderId in case is defined', fakeAsync(() => {
                 spyOn(searchQueryBuilderService, 'addFilterQuery').and.callThrough();
@@ -489,24 +491,6 @@ describe('ContentNodeSelectorPanelComponent', () => {
                 expect(component.showingSearchResults).toBe(false);
                 expect(showingSearchSpy).toHaveBeenCalledWith(false);
             }));
-
-            it('should re-run the query with an empty user query when clicking on the X (clear) icon', async () => {
-                component.chosenNode = [entry];
-
-                component.nodePaging = {
-                    list: {
-                        entries: [{ entry }]
-                    }
-                };
-                component.searchTerm = 'piccolo';
-                searchQueryBuilderService.userQuery = 'piccolo';
-
-                component.clear();
-
-                expect(component.searchTerm).toBe('');
-                expect(searchQueryBuilderService.userQuery).toBe('');
-                expect(searchSpy).toHaveBeenCalledWith(false);
-            });
 
             it('should emit showingResults event with false if search api fails', async () => {
                 getCorrespondingNodeIdsSpy.and.throwError('Failed');
@@ -709,27 +693,20 @@ describe('ContentNodeSelectorPanelComponent', () => {
                 }, 300);
             });
 
-            it('should reset the search term and re-run an empty query when the clear button is clicked', (done) => {
-                typeToSearchBox();
+            it('should return to the folder content without running a new search when the clear button is clicked while results are shown', fakeAsync(() => {
+                searchAndTriggerDebounce();
+                triggerSearchResults(fakeResultSetPaging);
+                fixture.detectChanges();
+                searchSpy.calls.reset();
 
-                setTimeout(() => {
-                    triggerSearchResults(fakeResultSetPaging);
-                    fixture.detectChanges();
+                clickClearIconAndTriggerDebounce();
 
-                    fixture.whenStable().then(() => {
-                        const clearButton = getSearchIcon('clear');
-                        expect(clearButton).not.toBeNull();
-                        searchSpy.calls.reset();
-                        clearButton.triggerEventHandler('click', {});
-                        fixture.detectChanges();
-
-                        expect(component.searchTerm).toBe('');
-                        expect(searchQueryBuilderService.userQuery).toBe('');
-                        expect(searchSpy).toHaveBeenCalledWith(false);
-                        done();
-                    });
-                }, 300);
-            });
+                expect(component.searchTerm).toBe('');
+                expect(component.showingSearchResults).toBe(false);
+                expect(component.folderIdToShow).toBe('cat-girl-nuku-nuku');
+                expect(searchSpy).not.toHaveBeenCalled();
+                flush();
+            }));
 
             it('should reload the original folderId when clearing the search input', fakeAsync(() => {
                 typeToSearchBox('search-term');

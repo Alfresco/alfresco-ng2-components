@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-import { Node, SitePaging } from '@alfresco/js-api';
+import { Node, Site, SitePaging } from '@alfresco/js-api';
 import { Subject } from 'rxjs';
 import { NodeAction } from '../document-list/models/node-action.enum';
 
@@ -31,7 +31,7 @@ export interface ContentNodeSelectorComponentData {
     imageResolver?: any;
     selectionMode?: 'multiple' | 'single';
     isSelectionValid?: (entry: Node) => boolean;
-    breadcrumbTransform?: (node) => any;
+    breadcrumbTransform?: (node: Node, site?: Site) => any;
     excludeSiteContent?: string[];
     select: Subject<Node[]>;
     showSearch?: boolean;

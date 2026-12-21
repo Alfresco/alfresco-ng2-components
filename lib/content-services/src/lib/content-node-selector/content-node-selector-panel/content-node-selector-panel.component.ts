@@ -33,7 +33,7 @@ import {
 } from '@alfresco/adf-core';
 import { FileUploadCompleteEvent, FileUploadDeleteEvent, NodesApiService, SitesService, UploadService } from '../../common';
 import { ReactiveFormsModule, UntypedFormControl } from '@angular/forms';
-import { Node, NodeEntry, NodePaging, Pagination, RequestScope, SiteEntry, SitePaging } from '@alfresco/js-api';
+import { Node, NodeEntry, NodePaging, Pagination, RequestScope, Site, SiteEntry, SitePaging } from '@alfresco/js-api';
 import { DocumentListComponent } from '../../document-list/components/document-list.component';
 import { RowFilter } from '../../document-list/data/row-filter.model';
 import { ImageResolver } from '../../document-list/data/image-resolver.model';
@@ -204,9 +204,10 @@ export class ContentNodeSelectorPanelComponent implements OnInit {
      * breadcrumb UI. Can be useful when custom formatting is needed for the breadcrumb.
      * You can change the path elements from the node that are used to build the
      * breadcrumb using this function.
+     * The second argument is the site currently selected in the sites dropdown, if any.
      */
     @Input()
-    breadcrumbTransform: (node) => any;
+    breadcrumbTransform: (node: Node, site?: Site) => any;
 
     /** Toggle search input rendering */
     @Input()
@@ -292,6 +293,7 @@ export class ContentNodeSelectorPanelComponent implements OnInit {
     selectionWithoutValidation: Node[] = null;
     folderIdToShow: string | null = null;
     breadcrumbFolderTitle: string | null = null;
+    breadcrumbTransformForSite: (node: Node) => Node;
     startSiteGuid: string | null = null;
     showHeader = ShowHeaderMode.Never;
 
@@ -363,6 +365,7 @@ export class ContentNodeSelectorPanelComponent implements OnInit {
         }
 
         this.breadcrumbTransform = this.breadcrumbTransform ? this.breadcrumbTransform : null;
+        this.breadcrumbTransformForSite = this.createBreadcrumbTransform();
         this.isSelectionValid = this.isSelectionValid ? this.isSelectionValid : defaultValidation;
         this.onFileUploadEvent();
         this.onFileUploadDeletedEvent();
@@ -415,6 +418,10 @@ export class ContentNodeSelectorPanelComponent implements OnInit {
         });
     }
 
+    private createBreadcrumbTransform(site?: Site): (node: Node) => Node {
+        return (node: Node) => (this.breadcrumbTransform ? this.breadcrumbTransform(node, site) : node);
+    }
+
     private createRowFilter(filter?: RowFilter) {
         if (!filter) {
             filter = () => true;
@@ -439,6 +446,7 @@ export class ContentNodeSelectorPanelComponent implements OnInit {
      */
     siteChanged(chosenSite: SiteEntry): void {
         this.siteId = chosenSite.entry.guid;
+        this.breadcrumbTransformForSite = this.createBreadcrumbTransform(chosenSite.entry);
         this.setTitleIfCustomSite(chosenSite);
         this.siteChange.emit(chosenSite.entry.title);
         if (this.searchTerm) {
@@ -480,9 +488,7 @@ export class ContentNodeSelectorPanelComponent implements OnInit {
      * Clear the search input and reset to last folder node in which search was performed
      */
     clear(): void {
-        this.searchTerm = '';
-        this.queryBuilderService.userQuery = '';
-        this.executeSearch(this.searchTerm);
+        this.searchInput.setValue('');
     }
 
     /**

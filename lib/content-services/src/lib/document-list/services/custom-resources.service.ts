@@ -286,31 +286,6 @@ export class CustomResourcesService {
     }
 
     /**
-     * Gets favorite sites for the current user.
-     *
-     * @param pagination Specifies how to paginate the results
-     * @returns List of favorite sites
-     */
-    loadFavoriteSites(pagination: PaginationModel): Observable<SitePaging> {
-        const options = {
-            maxItems: pagination.maxItems,
-            skipCount: pagination.skipCount
-        };
-
-        return from(this.favoritesApi.listFavoriteSitesForPerson('-me-', options)).pipe(
-            map(
-                (result: SitePaging): SitePaging =>
-                    new SitePaging({
-                        list: {
-                            entries: result.list.entries.map(({ entry: site }) => ({ entry: { ...site, name: site.title } })),
-                            pagination: result.list.pagination
-                        }
-                    })
-            )
-        );
-    }
-
-    /**
      * Gets all items currently in the trash.
      *
      * @param pagination Specifies how to paginate the results
@@ -468,6 +443,25 @@ export class CustomResourcesService {
     private getIncludesFields(includeFields: string[]): string[] {
         return ['path', 'properties', 'allowableOperations', 'permissions', 'aspectNames', ...includeFields].filter(
             (element, index, array) => index === array.indexOf(element)
+        );
+    }
+
+    private loadFavoriteSites(pagination: PaginationModel): Observable<SitePaging> {
+        const options = {
+            maxItems: pagination.maxItems,
+            skipCount: pagination.skipCount
+        };
+
+        return from(this.favoritesApi.listFavoriteSitesForPerson('-me-', options)).pipe(
+            map(
+                (result: SitePaging): SitePaging =>
+                    new SitePaging({
+                        list: {
+                            entries: result.list.entries.map(({ entry: site }) => ({ entry: { ...site, name: site.title } })),
+                            pagination: result.list.pagination
+                        }
+                    })
+            )
         );
     }
 }
