@@ -62,7 +62,7 @@
                 }
             }
         </output>
-        <ng-container *ngIf="!existingCategoriesLoading && existingCategories">
+        <ng-container *ngIf="!existingCategoriesLoading && existingCategories && categoryNameControl.value">
             <h3 class="adf-existing-categories-label">
                 {{ existingCategoriesMsg | translate }}
             </h3>
@@ -78,12 +78,14 @@
                         {{ category.name }}
                 </mat-list-item>
             </mat-list>
-            <p
-                class="adf-empty-category"
-                *ngIf="!existingCategories?.length && !existingCategoriesLoading"
-                data-automation-id="no-categories-message">
-                {{ 'CATEGORIES_MANAGEMENT.NO_EXISTING_CATEGORIES' | translate }}
-            </p>
+            @if (existingCategories?.length === 0 && !existingCategoriesLoading) {
+                <p
+                    class="adf-no-existing-categories"
+                    *ngIf="existingCategories?.length === 0 && !existingCategoriesLoading"
+                    data-automation-id="no-categories-message">
+                    {{ 'CATEGORIES_MANAGEMENT.NO_EXISTING_CATEGORIES' | translate }}
+                </p>
+            }
         </ng-container>
         <mat-spinner
             *ngIf="existingCategoriesLoading"
