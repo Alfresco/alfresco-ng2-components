@@ -67,7 +67,9 @@
                     {{ tagRow.entry.tag }}
             </mat-list-item>
         </mat-list>
-        <p class="adf-empty-tag" *ngIf="!existingTags?.length">{{ 'TAG.TAGS_CREATOR.NO_EXISTING_TAGS' | translate }}</p>
+        @if (existingTags?.length === 0 && tagNameControl.value) {
+            <p class="adf-no-existing-tags">{{ 'TAG.TAGS_CREATOR.NO_EXISTING_TAGS' | translate }}</p>
+        }
         <mat-spinner
             *ngIf="spinnerVisible"
             class="adf-tags-creator-spinner"
