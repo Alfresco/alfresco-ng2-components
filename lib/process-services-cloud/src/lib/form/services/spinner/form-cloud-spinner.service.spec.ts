@@ -20,7 +20,7 @@ import { FormCloudSpinnerService } from './form-cloud-spinner.service';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { FormService, FormSpinnerEvent } from '@alfresco/adf-core';
 import { Subject } from 'rxjs';
-import { provideTranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { FormSpinnerComponent } from '../../components/spinner/form-spinner.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -50,10 +50,9 @@ describe('FormCloudSpinnerService', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [OverlayModule, PortalModule, MatProgressSpinnerModule, FormSpinnerComponent],
+            imports: [OverlayModule, PortalModule, MatProgressSpinnerModule, TranslateModule.forRoot(), FormSpinnerComponent],
             declarations: [SpinnerTestComponent],
             providers: [
-                provideTranslateService(),
                 FormCloudSpinnerService,
                 {
                     provide: FormService,
