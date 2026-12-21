@@ -224,6 +224,15 @@ describe('ContentNodeSelectorPanelComponent', () => {
                 expect(getSearchIcon('icon')).not.toBeNull();
             }));
 
+            it('should reset the user query when clicking the clear icon', fakeAsync(() => {
+                searchAndTriggerDebounce('search-term');
+                expect(searchQueryBuilderService.userQuery).toEqual('(search-term*)');
+
+                clickClearIconAndTriggerDebounce();
+
+                expect(searchQueryBuilderService.userQuery).toEqual('');
+            }));
+
             it('should load the results by calling the search api on search change', fakeAsync(() => {
                 searchAndTriggerDebounce('search-term');
 

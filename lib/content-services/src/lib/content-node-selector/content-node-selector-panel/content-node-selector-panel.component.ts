@@ -488,6 +488,7 @@ export class ContentNodeSelectorPanelComponent implements OnInit {
      * Clear the search input and reset to last folder node in which search was performed
      */
     clear(): void {
+        this.queryBuilderService.userQuery = '';
         this.searchInput.setValue('');
     }
 

@@ -30,7 +30,7 @@ Opens a [Content Node Selector](content-node-selector.component.md)  in its own 
 
 | Name                          | Type                     | Default value     | Description                                                                                                                                                                                                                                                              |
 |-------------------------------|--------------------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| breadcrumbTransform           | `Function`               |                   | Transformation to be performed on the chosen/folder node before building the breadcrumb UI. Can be useful when custom formatting is needed for the breadcrumb. You can change the path elements from the node that are used to build the breadcrumb using this function. |
+| breadcrumbTransform           | `(node: Node, site?: Site) => any` |                   | Transformation to be performed on the chosen/folder node before building the breadcrumb UI. Can be useful when custom formatting is needed for the breadcrumb. You can change the path elements from the node that are used to build the breadcrumb using this function. The optional second argument is the site currently selected in the sites dropdown (`undefined` until one is selected). |
 | currentFolderId               | `string`                 | null              | Node ID of the folder currently listed.                                                                                                                                                                                                                                  |
 | dropdownHideMyFiles           | `boolean`                | false             | Hide the "My Files" option added to the site list by default. See the [Sites Dropdown component](sites-dropdown.component.md) for more information.                                                                                                                      |
 | dropdownSiteList              | `SitePaging`             | null              | Custom site for site dropdown. This is the same as the `siteList`. property of the Sites Dropdown component (see its doc page for more information).                                                                                                                     |
@@ -73,6 +73,8 @@ finer control over the behavior of the dialog.
 The `breadcrumbTransform` property lets you modify the `Node` object that is used to generate the
 list of breadcrumbs. You can use this, for example, to remove path elements that are not
 relevant to the use case. 
+
+The function receives the node as its first argument and, as an optional second argument, the site currently selected in the sites dropdown. The site is `undefined` until the user picks an entry from the dropdown, and it is updated each time the selection changes.
 
 See the [Breadcrumb component](breadcrumb.component.md) page for an
 example of how to use this function.
