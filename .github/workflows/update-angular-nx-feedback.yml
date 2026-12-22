@@ -36,7 +36,9 @@ jobs:
       - name: Checkout the scripts of the default branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          sparse-checkout: scripts/update-angular
+          sparse-checkout: |
+            scripts/update-angular
+            .github/actions/update-angular
           persist-credentials: false
       - name: Acknowledge the comment
         run: gh api -X POST "repos/$REPOSITORY/issues/comments/$COMMENT_ID/reactions" -f content=eyes > /dev/null
@@ -53,16 +55,17 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Handle the command
         id: handle
-        env:
-          COMMENT_BODY: ${{ github.event.comment.body }}
-          COMMENTER_ROLE: ${{ steps.load.outputs.role }}
-          PR_STATE: ${{ steps.load.outputs.state }}
-          PR_HEAD_REF: ${{ steps.load.outputs.head-ref }}
-          PR_HEAD_SHA: ${{ steps.load.outputs.head-sha }}
-          PR_HEAD_REPOSITORY: ${{ steps.load.outputs.head-repository }}
-        run: |
-          VERDICT=$(node scripts/update-angular/handle-feedback-comment.mjs "$RUNNER_TEMP/feedback-reply.md")
-          echo "verdict=$VERDICT" >> "$GITHUB_OUTPUT"
+        uses: ./.github/actions/update-angular/handle-feedback-comment
+        with:
+          comment-body: ${{ github.event.comment.body }}
+          comment-id: ${{ github.event.comment.id }}
+          commenter: ${{ github.event.comment.user.login }}
+          commenter-role: ${{ steps.load.outputs.role }}
+          pr-state: ${{ steps.load.outputs.state }}
+          pr-head-ref: ${{ steps.load.outputs.head-ref }}
+          pr-head-sha: ${{ steps.load.outputs.head-sha }}
+          pr-head-repository: ${{ steps.load.outputs.head-repository }}
+          reply-file: ${{ runner.temp }}/feedback-reply.md
       - name: Post the reply
         if: ${{ steps.handle.outputs.verdict != 'ignored' }}
         run: gh api -X POST "repos/$REPOSITORY/issues/$PR_NUMBER/comments" -F body=@"$RUNNER_TEMP/feedback-reply.md" > /dev/null

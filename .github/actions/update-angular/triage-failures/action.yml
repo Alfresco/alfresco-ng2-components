@@ -8,6 +8,10 @@ inputs:
   head-sha:
     description: "Current head commit of the migration branch"
     required: true
+  config-file:
+    description: "Triage configuration file, empty to use the triage-config.json next to the scripts"
+    required: false
+    default: ""
 outputs:
   status:
     description: "`completed`, or `aborted` when the escalation budget was exceeded"
@@ -40,9 +44,10 @@ runs:
       env:
         ESCALATION_BUDGET: ${{ inputs.escalation-budget }}
         HEAD_SHA: ${{ inputs.head-sha }}
+        CONFIG_FILE: ${{ inputs.config-file }}
       run: |
         OUT="$RUNNER_TEMP/triage"
-        STATUS=$(node scripts/update-angular/triage-failures.mjs "$RUNNER_TEMP/validation" "$RUNNER_TEMP/full-logs" "$OUT" "$ESCALATION_BUDGET" "$HEAD_SHA")
+        STATUS=$(node "$GITHUB_ACTION_PATH/../../../../scripts/update-angular/triage-failures.mjs" "$RUNNER_TEMP/validation" "$RUNNER_TEMP/full-logs" "$OUT" "$ESCALATION_BUDGET" "$HEAD_SHA" "$CONFIG_FILE")
         {
           echo "status=$STATUS"
           echo "matrix=$(cat "$OUT/matrix.json")"

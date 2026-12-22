@@ -4,14 +4,16 @@
 # Usage: update-angular-packages.sh <angular-major> <resolved-angular-version>
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 TARGET_MAJOR="${1:?Target Angular major is required}"
 VERSION="${2:?Resolved Angular version is required}"
 
 TEMP_DIR="${RUNNER_TEMP:?RUNNER_TEMP is required}"
 MIGRATIONS_DIR="$TEMP_DIR/migrations"
-MERGE_MIGRATIONS="node scripts/update-angular/merge-migrations.mjs"
+MERGE_MIGRATIONS=(node "$SCRIPT_DIR/merge-migrations.mjs")
 
-PLAN=$(node scripts/update-angular/plan-angular-packages.mjs "$TARGET_MAJOR" "$TEMP_DIR/missing-releases.log")
+PLAN=$(node "$SCRIPT_DIR/plan-angular-packages.mjs" "$TARGET_MAJOR" "$TEMP_DIR/missing-releases.log")
 echo "$PLAN"
 
 mkdir -p "$MIGRATIONS_DIR" "$TEMP_DIR/reported"
@@ -30,13 +32,13 @@ while read -r spec; do
     mv migrations.json "$MIGRATIONS_DIR/$COUNT.json"
     MIGRATION_FILES+=("$MIGRATIONS_DIR/$COUNT.json")
   fi
-  $MERGE_MIGRATIONS migrations.json "${MIGRATION_FILES[@]}"
+  "${MERGE_MIGRATIONS[@]}" migrations.json "${MIGRATION_FILES[@]}"
   COUNT=$((COUNT+1))
 done <<< "$PLAN"
 
-$MERGE_MIGRATIONS migrations.json "${MIGRATION_FILES[@]}"
+"${MERGE_MIGRATIONS[@]}" migrations.json "${MIGRATION_FILES[@]}"
 pnpm install --no-frozen-lockfile
-node scripts/update-angular/verify-versions.mjs "$TARGET_MAJOR"
+node "$SCRIPT_DIR/verify-versions.mjs" "$TARGET_MAJOR"
 cp migrations.json "$TEMP_DIR/reported/angular.json"
 
 git add -A
