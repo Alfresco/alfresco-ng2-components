@@ -23,6 +23,7 @@ both. It is meant to replace them over time, behind feature flags in the applica
 - [Field types](#field-types)
 - [Date and datetime display format](#date-and-datetime-display-format)
 - [Adding a field type or a validator](#adding-a-field-type-or-a-validator)
+- [Storybook](#storybook)
 - [Migrating from the current form](#migrating-from-the-current-form)
 
 ## Basic usage
@@ -115,6 +116,10 @@ const definition = readFormDefinition(formJson, widgets);
 
 A validator returns an error kind: one of ADF's (`FieldErrorKind`), or a translation key for a message of its own.
 Validators an application adds to every field type come with the form options in the next step.
+
+## Storybook
+
+Every widget that renders today has stories under **Core / Signal Form**: text, integer, decimal, amount, multi-line text, checkbox, dropdown, radio buttons, date, datetime, hyperlink and read-only text. Each story renders the widget from the JSON a modeler saves, with the form state below it, so you can see what the form would submit. Most stories have a `play` function that types, clicks or checks the result when you open the story (the Interactions panel shows it). Storybook does not run them automatically; the Karma specs are the automated tests.
 
 ## Migrating from the current form
 
