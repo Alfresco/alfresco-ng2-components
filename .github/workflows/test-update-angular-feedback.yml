@@ -1,6 +1,11 @@
 name: "TEMP test update-angular feedback action"
 
 on:
+  push:
+    branches:
+      - AAE-59442-prepare-update-angular-workflow-for-reuse
+    paths:
+      - .github/workflows/test-update-angular-feedback.yml
   workflow_dispatch:
 
 permissions:
