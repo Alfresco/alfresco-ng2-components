@@ -36,7 +36,7 @@ const UPDATE_STAGES = [
     'clean-overrides'
 ];
 const HEAD_BOUND_CHECKS = /^(?:build|lint|test-.+|format-check|lockfile|peers)$/;
-const CONFIG_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'triage-config.json');
+const DEFAULT_CONFIG_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'triage-config.json');
 const SOURCE_CONTEXT_LINES = 2;
 
 /**
@@ -103,10 +103,11 @@ function readSteps(validationDir, fullLogsDir, headSha) {
 /**
  * Reads the triage configuration, with the escalation budget optionally overridden for this run.
  * @param budgetOverride escalation budget given to the workflow, empty to keep the configured one
+ * @param configFile triage configuration to read, empty to read the default one
  * @returns configuration
  */
-function readConfig(budgetOverride) {
-    const config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
+function readConfig(budgetOverride, configFile) {
+    const config = JSON.parse(fs.readFileSync(configFile || DEFAULT_CONFIG_FILE, 'utf8'));
     if (budgetOverride !== undefined && budgetOverride !== '') {
         const budget = Number(budgetOverride);
         if (!Number.isInteger(budget) || budget < 0) {
@@ -170,13 +171,14 @@ function writeBatches(outDir, result, batches, headSha) {
  * @param outDir directory to write triage.json, triage-report.md, matrix.json and batches/
  * @param budgetOverride escalation budget for this run, empty to keep the configured one
  * @param headSha current head commit of the migration branch
+ * @param configFile triage configuration to use, empty to use the triage-config.json next to the scripts
  */
-function triageFailures(validationDir, fullLogsDir, outDir, budgetOverride, headSha) {
+function triageFailures(validationDir, fullLogsDir, outDir, budgetOverride, headSha, configFile) {
     if (!/^[0-9a-f]{40}$/i.test(headSha ?? '')) {
         throw new Error(`The current migration branch head must be a full commit SHA, got "${headSha}".`);
     }
     const workspaceRoot = process.env.GITHUB_WORKSPACE ?? process.cwd();
-    const config = readConfig(budgetOverride);
+    const config = readConfig(budgetOverride, configFile);
     const result = triage(readSteps(validationDir, fullLogsDir, headSha), config, { workspaceRoot });
     const batches = result.status === 'aborted' ? { dispatched: [], deferred: [] } : createBatches(result, config);
 

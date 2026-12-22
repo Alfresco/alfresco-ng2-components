@@ -1,0 +1,9 @@
+name: "Save peer baseline"
+description: "Save the unmet peer dependencies of the installed dependencies, to tell later which ones the update introduced"
+runs:
+  using: "composite"
+  steps:
+    - name: Save original peer baseline
+      shell: bash
+      run: |
+        node "$GITHUB_ACTION_PATH/../../../../scripts/update-angular/save-peer-baseline.mjs" "$RUNNER_TEMP/peers-baseline.json"

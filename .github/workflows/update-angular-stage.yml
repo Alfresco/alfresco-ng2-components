@@ -61,8 +61,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Save original peer baseline
         if: ${{ inputs.stage == 'align-peers' || inputs.stage == 'format-and-check' }}
-        shell: bash
-        run: node scripts/update-angular/save-peer-baseline.mjs "$RUNNER_TEMP/peers-baseline.json"
+        uses: ./.github/actions/update-angular/save-peer-baseline
       - name: Configure git identity
         uses: ./.github/actions/update-angular/configure-git-identity
         with:

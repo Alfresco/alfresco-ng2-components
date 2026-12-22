@@ -66,8 +66,8 @@ steps:
       BRANCH: ${{ inputs.branch }}
       HEAD_SHA: ${{ inputs.head-sha }}
     run: |
-      RUN_WORKFLOW=$(gh run view "$RUN_ID" --json workflowName --jq '.workflowName')
-      [ "$RUN_WORKFLOW" = "🚀 Update Angular and Nx" ] || { echo "::error::Run $RUN_ID is not an Update Angular and Nx run"; exit 1; }
+      RUN_WORKFLOW=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID" --jq '.path | split("@")[0]')
+      [ "$RUN_WORKFLOW" = ".github/workflows/update-angular-nx.yml" ] || { echo "::error::Run $RUN_ID is not an Update Angular and Nx run"; exit 1; }
       PR_HEAD=$(gh pr view "$PR_NUMBER" --json headRefName,headRefOid --jq '.headRefName + " " + .headRefOid')
       [ "$PR_HEAD" = "$BRANCH $HEAD_SHA" ] || { echo "::error::Pull request $PR_NUMBER does not point to $BRANCH at $HEAD_SHA"; exit 1; }
   - name: Checkout migration branch

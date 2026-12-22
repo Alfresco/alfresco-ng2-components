@@ -1,0 +1,37 @@
+name: "Dispatch triage agents"
+description: "Dispatch one bounded agent invocation per triage batch, skipping the batches already commented for the head commit"
+inputs:
+  github-token:
+    description: "Token allowed to read the pull request comments and to dispatch workflows"
+    required: true
+  matrix:
+    description: "JSON list of the batches to analyse, as output by the triage"
+    required: true
+  pull-request:
+    description: "Number of the pull request"
+    required: true
+  branch:
+    description: "Branch with the update"
+    required: true
+  head-sha:
+    description: "Head commit that the triage was run against"
+    required: true
+  ref:
+    description: "Ref the agent workflows are dispatched on"
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: Dispatch one bounded agent invocation per batch
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        GH_REPO: ${{ github.repository }}
+        MATRIX: ${{ inputs.matrix }}
+        PR_NUMBER: ${{ inputs.pull-request }}
+        BRANCH: ${{ inputs.branch }}
+        HEAD_SHA: ${{ inputs.head-sha }}
+        REF: ${{ inputs.ref }}
+        RUN_ID: ${{ github.run_id }}
+      run: |
+        "$GITHUB_ACTION_PATH/../../../../scripts/update-angular/dispatch-triage-agents.sh"
