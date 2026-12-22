@@ -86,6 +86,57 @@ describe('TooltipCardDirective', () => {
         expect(div.innerHTML).toEqual('this is the <b>html</b> raw code');
     });
 
+    it('should position tooltip-card above the host, aligned to its left edge, with a gap by default', async () => {
+        fixture.detectChanges();
+        const span = fixture.debugElement.query(By.css('span.test-component'));
+        span.nativeElement.style.cssText = 'display: inline-block; width: 50px; height: 20px; margin: 300px 20px';
+
+        span.triggerEventHandler('mouseenter', {});
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const hostRect = span.nativeElement.getBoundingClientRect();
+        const cardRect = overlay.querySelector<HTMLElement>('.cdk-overlay-pane').getBoundingClientRect();
+
+        expect(cardRect.left).toBeCloseTo(hostRect.left, 0);
+        expect(cardRect.bottom).toBeCloseTo(hostRect.top - 8, 0);
+    });
+
+    it('should not cover the host when it is close to the top-right corner of the viewport', async () => {
+        fixture.detectChanges();
+        const span = fixture.debugElement.query(By.css('span.test-component'));
+        span.nativeElement.style.cssText = 'position: fixed; top: 10px; right: 10px; width: 50px; height: 20px';
+
+        span.triggerEventHandler('mouseenter', {});
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const hostRect = span.nativeElement.getBoundingClientRect();
+        const cardRect = overlay.querySelector<HTMLElement>('.cdk-overlay-pane').getBoundingClientRect();
+        const overlaps =
+            cardRect.left < hostRect.right && cardRect.right > hostRect.left && cardRect.top < hostRect.bottom && cardRect.bottom > hostRect.top;
+
+        expect(overlaps).toBe(false);
+    });
+
+    it('should not cover the host when the card does not fit above or below it', async () => {
+        fixture.detectChanges();
+        fixture.componentInstance.directive.htmlContent = '<p>line</p>'.repeat(60);
+        const span = fixture.debugElement.query(By.css('span.test-component'));
+        span.nativeElement.style.cssText = 'position: fixed; top: 300px; left: 20px; width: 50px; height: 20px';
+
+        span.triggerEventHandler('mouseenter', {});
+        fixture.detectChanges();
+        await fixture.whenStable();
+
+        const hostRect = span.nativeElement.getBoundingClientRect();
+        const cardRect = overlay.querySelector<HTMLElement>('.cdk-overlay-pane').getBoundingClientRect();
+        const overlaps =
+            cardRect.left < hostRect.right && cardRect.right > hostRect.left && cardRect.top < hostRect.bottom && cardRect.bottom > hostRect.top;
+
+        expect(overlaps).toBe(false);
+    });
+
     it('should hide tooltip-card on mouse leave', () => {
         fixture.detectChanges();
         const span = fixture.debugElement.query(By.css('span.test-component'));
