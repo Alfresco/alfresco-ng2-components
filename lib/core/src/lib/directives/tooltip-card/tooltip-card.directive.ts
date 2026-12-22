@@ -16,9 +16,12 @@
  */
 
 import { ComponentRef, Directive, ElementRef, HostListener, Input, OnDestroy, OnInit, inject } from '@angular/core';
-import { Overlay, OverlayPositionBuilder, OverlayRef } from '@angular/cdk/overlay';
+import { ConnectedPosition, HorizontalConnectionPos, Overlay, OverlayPositionBuilder, OverlayRef, VerticalConnectionPos } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { TooltipCardComponent } from './tooltip-card.component';
+
+const OPPOSITE_HORIZONTAL: Record<HorizontalConnectionPos, HorizontalConnectionPos> = { start: 'end', center: 'center', end: 'start' };
+const OPPOSITE_VERTICAL: Record<VerticalConnectionPos, VerticalConnectionPos> = { top: 'bottom', center: 'center', bottom: 'top' };
 
 @Directive({
     selector: '[adf-tooltip-card]'
@@ -48,16 +51,24 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
-        const positionStrategy = this.overlayPositionBuilder.flexibleConnectedTo(this.elementRef).withPositions([
-            {
-                originX: this.originX,
-                originY: this.originY,
-                overlayX: this.overlayX,
-                overlayY: this.overlayY,
-                offsetY: this.offsetY,
-                offsetX: this.offsetX
-            }
-        ]);
+        const preferred: ConnectedPosition = {
+            originX: this.originX,
+            originY: this.originY,
+            overlayX: this.overlayX,
+            overlayY: this.overlayY,
+            offsetY: this.offsetY,
+            offsetX: this.offsetX
+        };
+
+        const positionStrategy = this.overlayPositionBuilder
+            .flexibleConnectedTo(this.elementRef)
+            .withPositions([
+                preferred,
+                this.flipVertically(preferred),
+                this.flipHorizontally(preferred),
+                this.flipHorizontally(this.flipVertically(preferred))
+            ])
+            .withPush(false);
 
         this.overlayRef = this.overlay.create({ positionStrategy });
     }
@@ -75,5 +86,23 @@ export class TooltipCardDirective implements OnInit, OnDestroy {
     @HostListener('click')
     hide() {
         this.overlayRef?.detach();
+    }
+
+    private flipHorizontally(position: ConnectedPosition): ConnectedPosition {
+        return {
+            ...position,
+            originX: OPPOSITE_HORIZONTAL[position.originX],
+            overlayX: OPPOSITE_HORIZONTAL[position.overlayX],
+            offsetX: -position.offsetX
+        };
+    }
+
+    private flipVertically(position: ConnectedPosition): ConnectedPosition {
+        return {
+            ...position,
+            originY: OPPOSITE_VERTICAL[position.originY],
+            overlayY: OPPOSITE_VERTICAL[position.overlayY],
+            offsetY: -position.offsetY
+        };
     }
 }
