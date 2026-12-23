@@ -19,23 +19,25 @@ import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { valueAsText } from '../../../display/field-display-value';
 import { TYPED_VALUE_FORMATTING } from '../../../state/field-metadata';
-import { SignalFormWidget } from '../signal-form-widget';
+import { SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE, injectSignalWidgetField } from '../signal-widget-field.directive';
 
 @Component({
     selector: 'adf-signal-display-text-widget',
     templateUrl: './display-text-widget.component.html',
     styleUrl: './display-text-widget.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE],
     imports: [TranslatePipe]
 })
-export class SignalDisplayTextWidgetComponent extends SignalFormWidget {
+export class SignalDisplayTextWidgetComponent {
+    protected readonly widget = injectSignalWidgetField();
     protected readonly text = computed(() => {
-        const state = this.field()();
+        const state = this.widget.field()();
         const value = state.value();
         const formatValues = state.metadata(TYPED_VALUE_FORMATTING)?.() ?? false;
         if (typeof value === 'string') {
-            return this.form().resolveText(value, { formatValues });
+            return this.widget.form().resolveText(value, { formatValues });
         }
-        return formatValues ? this.form().displayValue(this.definition(), value) : valueAsText(value);
+        return formatValues ? this.widget.form().displayValue(this.widget.definition(), value) : valueAsText(value);
     });
 }

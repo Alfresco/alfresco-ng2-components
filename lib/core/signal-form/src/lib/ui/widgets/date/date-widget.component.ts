@@ -22,15 +22,17 @@ import { DateFieldValue } from '../../../definition/form-definition.interface';
 import { dateFieldRange } from '../../../validation/field-validators';
 import { SignalDateInputControlComponent } from '../../controls/date-input-control.component';
 import { SignalLeftLabelComponent } from '../left-label/left-label.component';
-import { SignalFormWidget } from '../signal-form-widget';
+import { SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE, injectSignalWidgetField } from '../signal-widget-field.directive';
 
 @Component({
     selector: 'adf-signal-date-widget',
     templateUrl: './date-widget.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE],
     imports: [FormField, TranslatePipe, SignalDateInputControlComponent, SignalLeftLabelComponent]
 })
-export class SignalDateWidgetComponent extends SignalFormWidget<DateFieldValue> {
-    protected readonly range = computed(() => dateFieldRange(this.definition()));
-    protected readonly displayFormatSuffix = computed(() => ` (${this.definition().dateDisplayFormat})`);
+export class SignalDateWidgetComponent {
+    protected readonly widget = injectSignalWidgetField<DateFieldValue>();
+    protected readonly range = computed(() => dateFieldRange(this.widget.definition()));
+    protected readonly displayFormatSuffix = computed(() => ` (${this.widget.definition().dateDisplayFormat})`);
 }

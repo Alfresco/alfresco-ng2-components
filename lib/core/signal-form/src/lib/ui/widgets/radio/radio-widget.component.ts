@@ -20,13 +20,16 @@ import { FormField } from '@angular/forms/signals';
 import { MatRadioModule } from '@angular/material/radio';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SignalFieldErrorComponent } from '../field-error/field-error.component';
-import { SignalFormWidget } from '../signal-form-widget';
+import { SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE, injectSignalWidgetField } from '../signal-widget-field.directive';
 
 @Component({
     selector: 'adf-signal-radio-widget',
     templateUrl: './radio-widget.component.html',
     styleUrl: './radio-widget.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE],
     imports: [FormField, MatRadioModule, TranslatePipe, SignalFieldErrorComponent]
 })
-export class SignalRadioWidgetComponent extends SignalFormWidget {}
+export class SignalRadioWidgetComponent {
+    protected readonly widget = injectSignalWidgetField();
+}

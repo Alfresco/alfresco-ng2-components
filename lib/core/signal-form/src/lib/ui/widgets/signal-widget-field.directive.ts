@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-import { computed, Directive, input } from '@angular/core';
+import { computed, Directive, inject, input } from '@angular/core';
 import { FieldTree } from '@angular/forms/signals';
 import { ErrorStateMatcher } from '@angular/material/core';
 import type { FieldDefinition, FieldValue } from '../../definition/form-definition.interface';
@@ -25,20 +25,20 @@ import { FieldErrorMessage, fieldErrorMessage } from './field-error-message';
 const MISSING_VALUE_ERRORS: ReadonlySet<string> = new Set(['required', 'dropdown']);
 
 @Directive()
-export abstract class SignalFormWidget<TValue extends FieldValue = FieldValue> {
+export class SignalWidgetFieldDirective<TValue extends FieldValue = FieldValue> {
     readonly form = input.required<SignalForm>();
     readonly field = input.required<FieldTree<TValue>>();
     readonly definition = input.required<FieldDefinition>();
     readonly elementId = input<string>();
     readonly row = input<RowAddress>();
 
-    protected readonly inputId = computed(() => this.elementId() ?? this.definition().id);
-    protected readonly readOnly = computed(() => this.field()().readonly());
-    protected readonly leftLabel = computed(() => this.form().definition.leftLabels);
-    protected readonly fieldRequired = computed(() => this.field()().required());
-    protected readonly showsFloatingLabel = computed(() => !this.leftLabel() && (!!this.definition().name || this.fieldRequired()));
+    readonly inputId = computed(() => this.elementId() ?? this.definition().id);
+    readonly readOnly = computed(() => this.field()().readonly());
+    readonly leftLabel = computed(() => this.form().definition.leftLabels);
+    readonly fieldRequired = computed(() => this.field()().required());
+    readonly showsFloatingLabel = computed(() => !this.leftLabel() && (!!this.definition().name || this.fieldRequired()));
 
-    protected readonly showError = computed(() => {
+    readonly showError = computed(() => {
         const state = this.field()();
         if (!state.invalid()) {
             return false;
@@ -46,7 +46,7 @@ export abstract class SignalFormWidget<TValue extends FieldValue = FieldValue> {
         return state.touched() || this.form().allErrorsShown() || state.errors().some(({ kind }) => !MISSING_VALUE_ERRORS.has(kind));
     });
 
-    protected readonly error = computed((): FieldErrorMessage | null => {
+    readonly error = computed((): FieldErrorMessage | null => {
         const [first] = this.field()().errors();
         if (!first) {
             return null;
@@ -54,7 +54,21 @@ export abstract class SignalFormWidget<TValue extends FieldValue = FieldValue> {
         return first.message ? { key: first.message } : fieldErrorMessage(first.kind, this.definition());
     });
 
-    protected readonly shownError = computed(() => (this.showError() ? this.error() : null));
+    readonly shownError = computed(() => (this.showError() ? this.error() : null));
 
-    protected readonly errorStateMatcher: ErrorStateMatcher = { isErrorState: () => this.shownError() !== null };
+    readonly errorStateMatcher: ErrorStateMatcher = { isErrorState: () => this.shownError() !== null };
+}
+
+export const SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE = {
+    directive: SignalWidgetFieldDirective,
+    inputs: ['form', 'field', 'definition', 'elementId', 'row']
+};
+
+/**
+ * Injects the widget field directive of the host, typed for the value the widget edits.
+ *
+ * @returns the widget field directive of the host component
+ */
+export function injectSignalWidgetField<TValue extends FieldValue = FieldValue>(): SignalWidgetFieldDirective<TValue> {
+    return inject(SignalWidgetFieldDirective) as SignalWidgetFieldDirective<TValue>;
 }

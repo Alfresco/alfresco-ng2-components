@@ -1,18 +1,18 @@
-<div class="adf-checkbox-widget-container" [class.adf-invalid]="showError()" [class.adf-readonly]="readOnly()">
+<div class="adf-checkbox-widget-container" [class.adf-invalid]="widget.showError()" [class.adf-readonly]="widget.readOnly()">
     <mat-checkbox
         class="adf-checkbox"
         data-automation-id="adf-checkbox-widget"
-        [id]="inputId()"
-        [formField]="field()"
-        [title]="definition().tooltip ?? ''"
-        (change)="field()().markAsTouched()"
+        [id]="widget.inputId()"
+        [formField]="widget.field()"
+        [title]="widget.definition().tooltip ?? ''"
+        (change)="widget.field()().markAsTouched()"
     >
-        {{ definition().name | translate }}
-        @if (fieldRequired()) {
+        {{ widget.definition().name | translate }}
+        @if (widget.fieldRequired()) {
             <span class="adf-asterisk" data-automation-id="adf-checkbox-widget-asterisk">*</span>
         }
     </mat-checkbox>
-    @if (shownError(); as message) {
+    @if (widget.shownError(); as message) {
         <div class="adf-error-messages-container">
             <adf-signal-field-error [message]="message" />
         </div>

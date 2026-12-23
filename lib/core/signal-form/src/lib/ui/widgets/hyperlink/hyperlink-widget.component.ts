@@ -17,7 +17,7 @@
 
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { SignalFormWidget } from '../signal-form-widget';
+import { SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE, injectSignalWidgetField } from '../signal-widget-field.directive';
 
 const DEFAULT_URL = '#';
 const DEFAULT_SCHEME = 'http://';
@@ -27,20 +27,24 @@ const WEB_SCHEME = /^https?:\/\//i;
     selector: 'adf-signal-hyperlink-widget',
     templateUrl: './hyperlink-widget.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE],
     imports: [TranslatePipe]
 })
-export class SignalHyperlinkWidgetComponent extends SignalFormWidget<string | null> {
-    protected readonly labelId = computed(() => `${this.inputId()}-label`);
+export class SignalHyperlinkWidgetComponent {
+    protected readonly widget = injectSignalWidgetField<string | null>();
+    protected readonly labelId = computed(() => `${this.widget.inputId()}-label`);
 
-    protected readonly linkNameIds = computed(() => (this.definition().name ? `${this.labelId()} ${this.inputId()}` : null));
+    protected readonly linkNameIds = computed(() => (this.widget.definition().name ? `${this.labelId()} ${this.widget.inputId()}` : null));
 
     protected readonly url = computed(() => {
-        const target = this.field()().value() || this.definition().hyperlinkUrl;
+        const target = this.widget.field()().value() || this.widget.definition().hyperlinkUrl;
         if (!target) {
             return DEFAULT_URL;
         }
         return WEB_SCHEME.test(target) ? target : `${DEFAULT_SCHEME}${target}`;
     });
 
-    protected readonly text = computed(() => this.definition().displayText || this.definition().hyperlinkUrl || this.field()().value());
+    protected readonly text = computed(
+        () => this.widget.definition().displayText || this.widget.definition().hyperlinkUrl || this.widget.field()().value()
+    );
 }
