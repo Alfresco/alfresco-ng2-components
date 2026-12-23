@@ -23,7 +23,7 @@ runs:
       env:
         TARGET_MAJOR: ${{ inputs.angular-major }}
       run: |
-        VERSION=$(node scripts/update-angular/resolve-angular-version.mjs "$TARGET_MAJOR")
+        VERSION=$(node "$GITHUB_ACTION_PATH/../../../../scripts/update-angular/resolve-angular-version.mjs" "$TARGET_MAJOR")
         echo "Resolved @angular/core $VERSION"
         echo "version=$VERSION" >> "$GITHUB_OUTPUT"
     - name: Create branch
@@ -33,4 +33,4 @@ runs:
         VERSION: ${{ steps.version.outputs.version }}
         RUN_ID: ${{ github.run_id }}
       run: |
-        node scripts/update-angular/prepare-branch.mjs "$VERSION" "$RUN_ID" >> "$GITHUB_OUTPUT"
+        node "$GITHUB_ACTION_PATH/../../../../scripts/update-angular/prepare-branch.mjs" "$VERSION" "$RUN_ID" >> "$GITHUB_OUTPUT"

@@ -39,4 +39,5 @@ runs:
         JOB_RESULTS: ${{ inputs.job-results }}
         BASE_BRANCH: ${{ inputs.base-branch }}
         RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      run: scripts/update-angular/create-pull-request.sh
+      run: |
+        "$GITHUB_ACTION_PATH/../../../../scripts/update-angular/create-pull-request.sh"

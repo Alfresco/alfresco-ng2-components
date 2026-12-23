@@ -33,7 +33,8 @@ runs:
         BRANCH: ${{ inputs.branch }}
         BASE_BRANCH: ${{ inputs.base-branch }}
         GPG_KEY: ${{ inputs.gpg-private-key }}
-      run: scripts/update-angular/sign-commits.sh
+      run: |
+        "$GITHUB_ACTION_PATH/../../../../scripts/update-angular/sign-commits.sh"
     - name: Push
       shell: bash
       env:

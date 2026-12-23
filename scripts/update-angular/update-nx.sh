@@ -4,12 +4,14 @@
 # Usage: update-nx.sh <angular-major>
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 TARGET_MAJOR="${1:?Target Angular major is required}"
 TEMP_DIR="${RUNNER_TEMP:?RUNNER_TEMP is required}"
 
 mkdir -p "$TEMP_DIR/reported"
 
-NX_SPEC=$(node scripts/update-angular/plan-nx.mjs "$TARGET_MAJOR")
+NX_SPEC=$(node "$SCRIPT_DIR/plan-nx.mjs" "$TARGET_MAJOR")
 if [ -z "$NX_SPEC" ]; then
   echo "Installed Nx already supports Angular $TARGET_MAJOR"
 else
@@ -22,7 +24,7 @@ fi
 if [ -f migrations.json ]; then
   cp migrations.json "$TEMP_DIR/reported/nx.json"
   PENDING_FILE="$TEMP_DIR/pending-migrations.json"
-  PENDING=$(node scripts/update-angular/pending-migrations.mjs migrations.json "$PENDING_FILE")
+  PENDING=$(node "$SCRIPT_DIR/pending-migrations.mjs" migrations.json "$PENDING_FILE")
   if [ "$PENDING" != "0" ]; then
     pnpm nx migrate --run-migrations="$(realpath --relative-to=. "$PENDING_FILE")" --create-commits
   fi

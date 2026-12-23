@@ -3,10 +3,12 @@
 # then removes the migrations file and refreshes the lockfile.
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 TEMP_DIR="${RUNNER_TEMP:?RUNNER_TEMP is required}"
 PENDING_FILE="$TEMP_DIR/pending-migrations.json"
 
-PENDING=$(node scripts/update-angular/pending-migrations.mjs migrations.json "$PENDING_FILE")
+PENDING=$(node "$SCRIPT_DIR/pending-migrations.mjs" migrations.json "$PENDING_FILE")
 if [ "$PENDING" != "0" ]; then
   pnpm nx migrate --run-migrations="$(realpath --relative-to=. "$PENDING_FILE")" --create-commits
 fi

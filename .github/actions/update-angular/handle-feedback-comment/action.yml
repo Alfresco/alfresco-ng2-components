@@ -1,0 +1,64 @@
+name: "Handle feedback comment"
+description: "Decide whether a pull request comment holds an authorized `/update-angular` command and write the reply to post"
+inputs:
+  comment-body:
+    description: "Text of the comment"
+    required: true
+  comment-id:
+    description: "Id of the comment"
+    required: true
+  commenter:
+    description: "Login of the commenter"
+    required: true
+  commenter-role:
+    description: "Permission of the commenter on the repository"
+    required: true
+  pr-state:
+    description: "State of the pull request"
+    required: true
+  pr-head-ref:
+    description: "Head branch of the pull request"
+    required: true
+  pr-head-sha:
+    description: "Head commit of the pull request"
+    required: true
+  pr-head-repository:
+    description: "Repository of the head branch of the pull request"
+    required: true
+  reply-file:
+    description: "File receiving the reply markdown, not written when the comment is ignored"
+    required: true
+  repository:
+    description: "Repository of the pull request"
+    required: false
+    default: ${{ github.repository }}
+outputs:
+  verdict:
+    description: "`accepted`, `rejected` or `ignored`"
+    value: ${{ steps.handle.outputs.verdict }}
+  batch:
+    description: "Triage batch the approval is about, set when the verdict is `accepted`"
+    value: ${{ steps.handle.outputs.batch }}
+  targets:
+    description: "Space separated parts of the triage comment the approval is about, set when the verdict is `accepted`"
+    value: ${{ steps.handle.outputs.targets }}
+runs:
+  using: "composite"
+  steps:
+    - name: Handle the command
+      id: handle
+      shell: bash
+      env:
+        COMMENT_BODY: ${{ inputs.comment-body }}
+        COMMENT_ID: ${{ inputs.comment-id }}
+        COMMENTER: ${{ inputs.commenter }}
+        COMMENTER_ROLE: ${{ inputs.commenter-role }}
+        PR_STATE: ${{ inputs.pr-state }}
+        PR_HEAD_REF: ${{ inputs.pr-head-ref }}
+        PR_HEAD_SHA: ${{ inputs.pr-head-sha }}
+        PR_HEAD_REPOSITORY: ${{ inputs.pr-head-repository }}
+        REPOSITORY: ${{ inputs.repository }}
+        REPLY_FILE: ${{ inputs.reply-file }}
+      run: |
+        VERDICT=$(node "$GITHUB_ACTION_PATH/../../../../scripts/update-angular/handle-feedback-comment.mjs" "$REPLY_FILE")
+        echo "verdict=$VERDICT" >> "$GITHUB_OUTPUT"

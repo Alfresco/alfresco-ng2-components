@@ -8,7 +8,8 @@ runs:
       shell: bash
       env:
         VALIDATION_LOG: ${{ runner.temp }}/validation.log
-      run: scripts/update-angular/clean-overrides.sh 2>&1 | tee "$VALIDATION_LOG"
+      run: |
+        "$GITHUB_ACTION_PATH/../../../../scripts/update-angular/clean-overrides.sh" 2>&1 | tee "$VALIDATION_LOG"
     - name: Record result
       if: ${{ always() }}
       uses: ./.github/actions/update-angular/record-validation-result

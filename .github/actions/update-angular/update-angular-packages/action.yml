@@ -16,7 +16,8 @@ runs:
       env:
         TARGET_MAJOR: ${{ inputs.angular-major }}
         VERSION: ${{ inputs.version }}
-      run: scripts/update-angular/update-angular-packages.sh "$TARGET_MAJOR" "$VERSION" 2>&1 | tee "$RUNNER_TEMP/validation.log"
+      run: |
+        "$GITHUB_ACTION_PATH/../../../../scripts/update-angular/update-angular-packages.sh" "$TARGET_MAJOR" "$VERSION" 2>&1 | tee "$RUNNER_TEMP/validation.log"
     - name: Record result
       if: ${{ always() }}
       uses: ./.github/actions/update-angular/record-validation-result
