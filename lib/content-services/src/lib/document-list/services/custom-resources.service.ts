@@ -333,7 +333,7 @@ export class CustomResourcesService {
      */
     isCustomSource(folderId: string): boolean {
         let isCustomSources = false;
-        const sources = ['-trashcan-', '-sharedlinks-', '-sites-', '-mysites-', '-favorites-', '-recent-'];
+        const sources = ['-trashcan-', '-sharedlinks-', '-sites-', '-mysites-', '-favorites-', '-recent-', '-favoriteSites-'];
 
         if (sources.indexOf(folderId) > -1) {
             isCustomSources = true;
@@ -380,6 +380,8 @@ export class CustomResourcesService {
             return this.loadMemberSites(pagination, where);
         } else if (nodeId === '-favorites-') {
             return this.loadFavorites(pagination, includeFields, where);
+        } else if (nodeId === '-favoriteSites-') {
+            return this.loadFavoriteSites(pagination);
         } else if (nodeId === '-recent-') {
             return this.getRecentFiles('-me-', pagination, filters, includeFields);
         } else {
@@ -419,7 +421,7 @@ export class CustomResourcesService {
     getIdFromEntry(node: any, nodeId: string): string {
         if (nodeId === '-sharedlinks-') {
             return node.entry.nodeId;
-        } else if (nodeId === '-sites-' || nodeId === '-mysites-') {
+        } else if (nodeId === '-sites-' || nodeId === '-mysites-' || nodeId === '-favoriteSites-') {
             return node.entry.guid;
         } else if (nodeId === '-favorites-') {
             return node.entry.targetGuid;
@@ -441,6 +443,25 @@ export class CustomResourcesService {
     private getIncludesFields(includeFields: string[]): string[] {
         return ['path', 'properties', 'allowableOperations', 'permissions', 'aspectNames', ...includeFields].filter(
             (element, index, array) => index === array.indexOf(element)
+        );
+    }
+
+    private loadFavoriteSites(pagination: PaginationModel): Observable<SitePaging> {
+        const options = {
+            maxItems: pagination.maxItems,
+            skipCount: pagination.skipCount
+        };
+
+        return from(this.favoritesApi.listFavoriteSitesForPerson('-me-', options)).pipe(
+            map(
+                (result: SitePaging): SitePaging =>
+                    new SitePaging({
+                        list: {
+                            entries: result.list.entries.map(({ entry: site }) => ({ entry: { ...site, name: site.title } })),
+                            pagination: result.list.pagination
+                        }
+                    })
+            )
         );
     }
 }

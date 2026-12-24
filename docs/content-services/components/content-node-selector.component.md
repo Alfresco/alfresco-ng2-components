@@ -41,7 +41,7 @@ export interface ContentNodeSelectorComponentData {
     imageResolver?: any;
     selectionMode?: 'multiple' | 'single';
     isSelectionValid?: (entry: Node) => boolean;
-    breadcrumbTransform?: (node) => any;
+    breadcrumbTransform?: (node: Node, site?: Site) => any;
     excludeSiteContent?: string[];
     select: Subject<Node[]>;
     showSearch?: boolean;
@@ -66,7 +66,7 @@ The properties are described in the table below:
 | imageResolver        | `ImageResolver`      | `null`              | Custom image resolver function. See the [Image Resolver Model](../models/image-resolver.model.md) page for more information.                                                                                                                                             |
 | pageSize             | `number`             |                     | Number of items shown per page in the list.                                                                                                                                                                                                                              |
 | isSelectionValid     | `ValidationFunction` | `defaultValidation` | Function used to decide if the selected node has permission to be selected. Default value is a function that always returns true.                                                                                                                                        |
-| breadcrumbTransform  | `(node: any) => any` |                     | Transformation to be performed on the chosen/folder node before building the breadcrumb UI. Can be useful when custom formatting is needed for the breadcrumb. You can change the path elements from the node that are used to build the breadcrumb using this function. |
+| breadcrumbTransform  | `(node: Node, site?: Site) => any` |                     | Transformation to be performed on the chosen/folder node before building the breadcrumb UI. Can be useful when custom formatting is needed for the breadcrumb. You can change the path elements from the node that are used to build the breadcrumb using this function. The optional second argument is the site currently selected in the sites dropdown (`undefined` until one is selected). |
 | select               | `Subject<Node>`      |                     | Event emitted with the current node selection when the dialog closes                                                                                                                                                                                                     |
 | showSearch           | `boolean`            | `true`              | Render search input                                                                                                                                                                                                                                                      |
 | showDropdownSiteList | `boolean`            | `true`              | Render sites list dropdown menu                                                                                                                                                                                                                                          |
@@ -139,6 +139,8 @@ See the [Row Filter Model](../models/row-filter.model.md) and [Image Resolver Mo
 
 The `breadcrumbTransform` property of `ContentNodeSelectorComponentData` lets you modify
 the `Node` object that is used to generate the list of breadcrumbs. 
+
+The function receives the node as its first argument and, as an optional second argument, the site currently selected in the sites dropdown. The site is `undefined` until the user picks an entry from the dropdown, and it is updated each time the selection changes.
 
 You can use this, for example, to remove path elements that are not relevant to the use case. 
 See the [Breadcrumb component](breadcrumb.component.md) page for an example of how to use this function.

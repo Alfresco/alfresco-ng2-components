@@ -346,6 +346,9 @@ describe('ContentNodeSelectorPanelComponent', () => {
                     name: 'trans-node-name',
                     path: { elements: [{ id: 'testId', name: 'testName' }] }
                 };
+                fixture = TestBed.createComponent(ContentNodeSelectorPanelComponent);
+                component = fixture.componentInstance;
+                component.currentFolderId = 'cat-girl-nuku-nuku';
                 component.breadcrumbTransform = () => transformedFolderNode;
 
                 fixture.detectChanges();
@@ -356,6 +359,46 @@ describe('ContentNodeSelectorPanelComponent', () => {
                 const breadcrumb = fixture.debugElement.query(By.directive(DropdownBreadcrumbComponent));
                 expect(breadcrumb.componentInstance.route[0].name).toBe('testName');
                 expect(breadcrumb.componentInstance.route[0].id).toBe('testId');
+            });
+
+            describe('breadcrumbTransform site argument', () => {
+                const chosenSite = new Site({ id: 'fake-site-id', guid: 'fake-site-guid', title: 'Fake Site' });
+                let receivedSite: Site | undefined;
+
+                const selectSiteInDropdown = (site: Site): void => {
+                    const sitesDropdown = fixture.debugElement.query(By.directive(DropdownSitesComponent));
+                    sitesDropdown.componentInstance.selectedSite({ value: new SiteEntry({ entry: site }) });
+                    fixture.detectChanges();
+                };
+
+                beforeEach(async () => {
+                    receivedSite = undefined;
+                    component.breadcrumbTransform = (node: Node, site?: Site): Node => {
+                        receivedSite = site;
+                        return node;
+                    };
+                    fixture.detectChanges();
+                    await fixture.whenStable();
+                });
+
+                it('should call breadcrumbTransform without a site before any site is chosen', () => {
+                    expect(receivedSite).toBeUndefined();
+                });
+
+                it('should call breadcrumbTransform with the site chosen in the dropdown', () => {
+                    selectSiteInDropdown(chosenSite);
+
+                    expect(receivedSite).toEqual(chosenSite);
+                });
+
+                it('should call breadcrumbTransform with the latest site when the dropdown selection changes', () => {
+                    const otherSite = new Site({ id: 'other-site-id', guid: 'other-site-guid', title: 'Other Site' });
+
+                    selectSiteInDropdown(chosenSite);
+                    selectSiteInDropdown(otherSite);
+
+                    expect(receivedSite).toEqual(otherSite);
+                });
             });
         });
 
@@ -431,17 +474,19 @@ describe('ContentNodeSelectorPanelComponent', () => {
                 expect(fakeNodePage.list.pagination.hasMoreItems).toBe(false);
             });
 
-            it('should not update chosen node if currently selected location is within the DISABLE_ACTION_FOLDER_LIST property', () => {
-                const fakeNode = new Node({
-                    id: 'fake-node',
-                    path: { elements: [{ nodeType: 'st:site', name: 'fake-site' }] }
+            ['-mysites-', '-favorites-', '-favoriteSites-', '-sites-'].forEach((disabledFolderId) => {
+                it(`should not update chosen node when currently selected location is the ${disabledFolderId} folder`, () => {
+                    const fakeNode = new Node({
+                        id: 'fake-node',
+                        path: { elements: [{ nodeType: 'st:site', name: 'fake-site' }] }
+                    });
+                    component.chosenNode = [fakeNode];
+                    component.documentList.currentFolderId = disabledFolderId;
+                    component.documentList.folderNode = fakeFolderNode;
+                    component.onFolderLoaded(nodePage);
+                    expect(component.chosenNode).not.toEqual([fakeFolderNode]);
+                    expect(component.chosenNode).toEqual([fakeNode]);
                 });
-                component.chosenNode = [fakeNode];
-                component.documentList.currentFolderId = '-mysites-';
-                component.documentList.folderNode = fakeFolderNode;
-                component.onFolderLoaded(nodePage);
-                expect(component.chosenNode).not.toEqual([fakeFolderNode]);
-                expect(component.chosenNode).toEqual([fakeNode]);
             });
 
             describe('in the case when isSelectionValid is a custom function for checking permissions,', () => {
