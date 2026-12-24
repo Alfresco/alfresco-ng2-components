@@ -17,15 +17,17 @@
 
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { textMaxLength } from '../../../validation/field-validators';
-import { SignalFormWidget } from '../signal-form-widget';
+import { SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE, injectSignalWidgetField } from '../signal-widget-field.directive';
 import { SignalTextFieldComponent } from '../text-field/text-field.component';
 
 @Component({
     selector: 'adf-signal-text-widget',
     templateUrl: './text-widget.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE],
     imports: [SignalTextFieldComponent]
 })
-export class SignalTextWidgetComponent extends SignalFormWidget<string> {
-    protected readonly pasteLimit = computed(() => textMaxLength(this.definition()));
+export class SignalTextWidgetComponent {
+    protected readonly widget = injectSignalWidgetField<string>();
+    protected readonly pasteLimit = computed(() => textMaxLength(this.widget.definition()));
 }

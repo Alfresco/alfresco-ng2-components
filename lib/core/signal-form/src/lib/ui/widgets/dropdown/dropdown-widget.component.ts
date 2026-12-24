@@ -23,7 +23,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { FieldOption } from '../../../definition/form-definition.interface';
 import { SignalFieldErrorComponent } from '../field-error/field-error.component';
 import { SignalLeftLabelComponent } from '../left-label/left-label.component';
-import { SignalFormWidget } from '../signal-form-widget';
+import { SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE, injectSignalWidgetField } from '../signal-widget-field.directive';
 
 const optionId = (value: FieldOption | string | null): string | null => {
     if (typeof value === 'string') {
@@ -36,10 +36,12 @@ const optionId = (value: FieldOption | string | null): string | null => {
     selector: 'adf-signal-dropdown-widget',
     templateUrl: './dropdown-widget.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE],
     imports: [FormField, MatFormFieldModule, MatSelectModule, TranslatePipe, SignalLeftLabelComponent, SignalFieldErrorComponent]
 })
-export class SignalDropdownWidgetComponent extends SignalFormWidget {
-    protected readonly options = computed(() => this.definition().options.map((option) => ({ ...option })));
+export class SignalDropdownWidgetComponent {
+    protected readonly widget = injectSignalWidgetField();
+    protected readonly options = computed(() => this.widget.definition().options.map((option) => ({ ...option })));
     protected readonly sameOption = (left: FieldOption | string | null, right: FieldOption | string | null): boolean =>
         optionId(left) === optionId(right);
 }

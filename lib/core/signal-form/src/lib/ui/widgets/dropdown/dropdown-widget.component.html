@@ -1,25 +1,25 @@
 <div
     class="adf-dropdown-widget"
-    [class.adf-invalid]="showError()"
-    [class.adf-readonly]="readOnly()"
-    [class.adf-signal-form-left-label-field]="leftLabel()"
+    [class.adf-invalid]="widget.showError()"
+    [class.adf-readonly]="widget.readOnly()"
+    [class.adf-signal-form-left-label-field]="widget.leftLabel()"
 >
-    @if (leftLabel()) {
-        <adf-signal-left-label [target]="inputId()" [text]="definition().name ?? '' | translate" [required]="fieldRequired()" />
+    @if (widget.leftLabel()) {
+        <adf-signal-left-label [target]="widget.inputId()" [text]="widget.definition().name ?? '' | translate" [required]="widget.fieldRequired()" />
     }
     <mat-form-field class="adf-form-field-input" subscriptSizing="dynamic">
-        @if (showsFloatingLabel()) {
-            <mat-label class="adf-label">{{ definition().name | translate }}</mat-label>
+        @if (widget.showsFloatingLabel()) {
+            <mat-label class="adf-label">{{ widget.definition().name | translate }}</mat-label>
         }
         <mat-select
             class="adf-select"
-            [id]="inputId()"
-            [formField]="field()"
-            [multiple]="definition().multiple"
-            [title]="definition().tooltip ?? ''"
+            [id]="widget.inputId()"
+            [formField]="widget.field()"
+            [multiple]="widget.definition().multiple"
+            [title]="widget.definition().tooltip ?? ''"
             [compareWith]="sameOption"
-            [aria-labelledby]="leftLabel() ? inputId() + '-label' : null"
-            [errorStateMatcher]="errorStateMatcher"
+            [aria-labelledby]="widget.leftLabel() ? widget.inputId() + '-label' : null"
+            [errorStateMatcher]="widget.errorStateMatcher"
         >
             @for (option of options(); track option.id) {
                 <mat-option [value]="option" [attr.data-automation-id]="'adf-dropdown-widget-option-' + option.id">{{
@@ -27,7 +27,7 @@
                 }}</mat-option>
             }
         </mat-select>
-        @if (shownError(); as message) {
+        @if (widget.shownError(); as message) {
             <mat-error class="adf-form-field-status-slot">
                 <adf-signal-field-error [message]="message" />
             </mat-error>

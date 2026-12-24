@@ -1,22 +1,22 @@
 <div
     class="adf-amount-widget__container adf-amount-widget"
-    [class.adf-invalid]="showError()"
-    [class.adf-readonly]="readOnly()"
-    [class.adf-signal-form-left-label-field]="leftLabel()"
+    [class.adf-invalid]="widget.showError()"
+    [class.adf-readonly]="widget.readOnly()"
+    [class.adf-signal-form-left-label-field]="widget.leftLabel()"
 >
-    @if (leftLabel()) {
-        <adf-signal-left-label [target]="inputId()" [text]="definition().name ?? '' | translate" [required]="fieldRequired()" />
+    @if (widget.leftLabel()) {
+        <adf-signal-left-label [target]="widget.inputId()" [text]="widget.definition().name ?? '' | translate" [required]="widget.fieldRequired()" />
     }
     <adf-signal-amount-input
         labelAutomationId="adf-amount-widget-label"
-        [formField]="field()"
-        [inputId]="inputId()"
-        [label]="showsFloatingLabel() ? (definition().name ?? '' | translate) : undefined"
-        [placeholder]="definition().placeholder ?? ''"
-        [tooltip]="definition().tooltip ?? ''"
-        [currency]="definition().currency"
-        [enableFractions]="definition().enableFractions"
+        [formField]="widget.field()"
+        [inputId]="widget.inputId()"
+        [label]="widget.showsFloatingLabel() ? (widget.definition().name ?? '' | translate) : undefined"
+        [placeholder]="widget.definition().placeholder ?? ''"
+        [tooltip]="widget.definition().tooltip ?? ''"
+        [currency]="widget.definition().currency"
+        [enableFractions]="widget.definition().enableFractions"
         [localeAmounts]="localeAmounts()"
-        [error]="shownError()"
+        [error]="widget.shownError()"
     />
 </div>

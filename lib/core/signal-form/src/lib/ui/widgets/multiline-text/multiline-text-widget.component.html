@@ -1,34 +1,34 @@
 <div
     class="adf-multiline-text-widget"
-    [class.adf-multiline-text-widget--capped]="definition().autoGrow === false"
-    [class.adf-invalid]="showError()"
-    [class.adf-readonly]="readOnly()"
-    [class.adf-signal-form-left-label-field]="leftLabel()"
+    [class.adf-multiline-text-widget--capped]="widget.definition().autoGrow === false"
+    [class.adf-invalid]="widget.showError()"
+    [class.adf-readonly]="widget.readOnly()"
+    [class.adf-signal-form-left-label-field]="widget.leftLabel()"
 >
-    @if (leftLabel()) {
-        <adf-signal-left-label [target]="inputId()" [text]="definition().name ?? '' | translate" [required]="fieldRequired()" />
+    @if (widget.leftLabel()) {
+        <adf-signal-left-label [target]="widget.inputId()" [text]="widget.definition().name ?? '' | translate" [required]="widget.fieldRequired()" />
     }
-    <mat-form-field class="adf-form-field-input" subscriptSizing="dynamic" [floatLabel]="definition().placeholder ? 'always' : 'auto'">
-        @if (showsFloatingLabel()) {
+    <mat-form-field class="adf-form-field-input" subscriptSizing="dynamic" [floatLabel]="widget.definition().placeholder ? 'always' : 'auto'">
+        @if (widget.showsFloatingLabel()) {
             <mat-label class="adf-label adf-multiline-text-widget-label" data-automation-id="adf-multiline-text-widget-label">
-                {{ definition().name | translate }}
+                {{ widget.definition().name | translate }}
             </mat-label>
         }
         <textarea
             matInput
             class="adf-input"
             rows="3"
-            [cdkTextareaAutosize]="definition().autoGrow !== false"
-            [id]="inputId()"
-            [formField]="field()"
-            [placeholder]="definition().placeholder ?? ''"
-            [title]="definition().tooltip ?? ''"
-            [errorStateMatcher]="errorStateMatcher"
+            [cdkTextareaAutosize]="widget.definition().autoGrow !== false"
+            [id]="widget.inputId()"
+            [formField]="widget.field()"
+            [placeholder]="widget.definition().placeholder ?? ''"
+            [title]="widget.definition().tooltip ?? ''"
+            [errorStateMatcher]="widget.errorStateMatcher"
         ></textarea>
-        @if (definition().maxLength > 0) {
-            <mat-hint class="adf-multiline-counter-block" align="end">{{ characterCount() }}/{{ definition().maxLength }}</mat-hint>
+        @if (widget.definition().maxLength > 0) {
+            <mat-hint class="adf-multiline-counter-block" align="end">{{ characterCount() }}/{{ widget.definition().maxLength }}</mat-hint>
         }
-        @if (shownError(); as message) {
+        @if (widget.shownError(); as message) {
             <mat-error class="adf-form-field-status-slot">
                 <adf-signal-field-error [message]="message" />
             </mat-error>

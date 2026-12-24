@@ -21,14 +21,16 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LOCALE_AMOUNTS } from '../../../state/field-metadata';
 import { SignalAmountInputControlComponent } from '../../controls/amount-input-control.component';
 import { SignalLeftLabelComponent } from '../left-label/left-label.component';
-import { SignalFormWidget } from '../signal-form-widget';
+import { SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE, injectSignalWidgetField } from '../signal-widget-field.directive';
 
 @Component({
     selector: 'adf-signal-amount-widget',
     templateUrl: './amount-widget.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE],
     imports: [FormField, TranslatePipe, SignalAmountInputControlComponent, SignalLeftLabelComponent]
 })
-export class SignalAmountWidgetComponent extends SignalFormWidget<string | number | null> {
-    protected readonly localeAmounts = computed(() => this.field()().metadata(LOCALE_AMOUNTS)?.() ?? false);
+export class SignalAmountWidgetComponent {
+    protected readonly widget = injectSignalWidgetField<string | number | null>();
+    protected readonly localeAmounts = computed(() => this.widget.field()().metadata(LOCALE_AMOUNTS)?.() ?? false);
 }

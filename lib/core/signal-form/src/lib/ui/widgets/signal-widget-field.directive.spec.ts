@@ -18,24 +18,18 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { createFieldsForm, renderWidget } from '../testing/widget-testing.mock';
-import { SignalFormWidget } from './signal-form-widget';
+import { SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE, injectSignalWidgetField } from './signal-widget-field.directive';
 
-@Component({ selector: 'adf-signal-probe-widget', template: '' })
-class SignalProbeWidgetComponent extends SignalFormWidget<string> {
-    readonly probedInputId = this.inputId;
-    readonly probedReadOnly = this.readOnly;
-    readonly probedRequired = this.fieldRequired;
-    readonly probedFloatingLabel = this.showsFloatingLabel;
-    readonly probedError = this.shownError;
-    readonly probedFirstError = this.error;
-    readonly probedErrorState = () => this.errorStateMatcher.isErrorState(null, null);
+@Component({ selector: 'adf-signal-probe-widget', template: '', hostDirectives: [SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE] })
+class SignalProbeWidgetComponent {
+    readonly widget = injectSignalWidgetField<string>();
 }
 
-describe('SignalFormWidget', () => {
+describe('SignalWidgetFieldDirective', () => {
     const probe = (fieldJson: object, settings = {}) => {
         const form = createFieldsForm([{ id: 'name', type: 'text', ...fieldJson }], settings);
         const fixture = renderWidget(SignalProbeWidgetComponent, form, 'name');
-        return { form, fixture, widget: fixture.componentInstance };
+        return { form, fixture, widget: fixture.componentInstance.widget };
     };
 
     beforeEach(() => {
@@ -44,48 +38,48 @@ describe('SignalFormWidget', () => {
 
     it('should use the field id as input id, unless the outlet gives one', () => {
         const { fixture, widget } = probe({});
-        expect(widget.probedInputId()).toBe('name');
+        expect(widget.inputId()).toBe('name');
 
         fixture.componentRef.setInput('elementId', 'name-Row0');
 
-        expect(widget.probedInputId()).toBe('name-Row0');
+        expect(widget.inputId()).toBe('name-Row0');
     });
 
     it('should follow the read-only and required state of the field', () => {
         const { form, widget } = probe({ readOnly: true });
-        expect(widget.probedReadOnly()).toBeTrue();
-        expect(widget.probedRequired()).toBeFalse();
+        expect(widget.readOnly()).toBeTrue();
+        expect(widget.fieldRequired()).toBeFalse();
 
         form.setRequired('name', true);
 
-        expect(widget.probedRequired()).toBeTrue();
+        expect(widget.fieldRequired()).toBeTrue();
     });
 
     it('should float the label for a named or required field, unless labels are on the left', () => {
-        expect(probe({ name: 'Name' }).widget.probedFloatingLabel()).toBeTrue();
-        expect(probe({ required: true }).widget.probedFloatingLabel()).toBeTrue();
-        expect(probe({}).widget.probedFloatingLabel()).toBeFalse();
-        expect(probe({ name: 'Name' }, { leftLabels: true }).widget.probedFloatingLabel()).toBeFalse();
+        expect(probe({ name: 'Name' }).widget.showsFloatingLabel()).toBeTrue();
+        expect(probe({ required: true }).widget.showsFloatingLabel()).toBeTrue();
+        expect(probe({}).widget.showsFloatingLabel()).toBeFalse();
+        expect(probe({ name: 'Name' }, { leftLabels: true }).widget.showsFloatingLabel()).toBeFalse();
     });
 
     it('should float the label once a rule makes an unnamed field required', () => {
         const { form, widget } = probe({});
-        expect(widget.probedFloatingLabel()).toBeFalse();
+        expect(widget.showsFloatingLabel()).toBeFalse();
 
         form.setRequired('name', true);
 
-        expect(widget.probedFloatingLabel()).toBeTrue();
+        expect(widget.showsFloatingLabel()).toBeTrue();
     });
 
     it('should show a missing value once the field is touched', () => {
         const { form, widget } = probe({ required: true });
-        expect(widget.probedError()).toBeNull();
-        expect(widget.probedErrorState()).toBeFalse();
+        expect(widget.shownError()).toBeNull();
+        expect(widget.errorStateMatcher.isErrorState(null, null)).toBeFalse();
 
         form.fieldNode('name')().markAsTouched();
 
-        expect(widget.probedError()).toEqual({ key: 'FORM.FIELD.REQUIRED' });
-        expect(widget.probedErrorState()).toBeTrue();
+        expect(widget.shownError()).toEqual({ key: 'FORM.FIELD.REQUIRED' });
+        expect(widget.errorStateMatcher.isErrorState(null, null)).toBeTrue();
     });
 
     it('should show a missing value when the form shows every error', () => {
@@ -93,19 +87,19 @@ describe('SignalFormWidget', () => {
 
         form.showAllErrors();
 
-        expect(widget.probedError()).toEqual({ key: 'FORM.FIELD.REQUIRED' });
+        expect(widget.shownError()).toEqual({ key: 'FORM.FIELD.REQUIRED' });
     });
 
     it('should have no error for a valid field', () => {
         const { widget } = probe({ value: 'Ada' });
 
-        expect(widget.probedFirstError()).toBeNull();
-        expect(widget.probedError()).toBeNull();
+        expect(widget.error()).toBeNull();
+        expect(widget.shownError()).toBeNull();
     });
 
     it("should show the form author's message for a pattern error", () => {
         const { widget } = probe({ value: 'Ada', regexPattern: '[0-9]+', customValidationMessage: 'APP.DIGITS_ONLY' });
 
-        expect(widget.probedError()).toEqual({ key: 'APP.DIGITS_ONLY' });
+        expect(widget.shownError()).toEqual({ key: 'APP.DIGITS_ONLY' });
     });
 });

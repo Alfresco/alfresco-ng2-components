@@ -18,6 +18,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { InputMaskDirective } from '@alfresco/adf-core';
 import { FormField } from '@angular/forms/signals';
+import { ErrorStateMatcher } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -25,12 +26,13 @@ import { SignalPasteLimitDirective } from '../../controls/paste-limit.directive'
 import { maxLengthMessage } from '../field-error-message';
 import { SignalFieldErrorComponent } from '../field-error/field-error.component';
 import { SignalLeftLabelComponent } from '../left-label/left-label.component';
-import { SignalFormWidget } from '../signal-form-widget';
+import { SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE, injectSignalWidgetField } from '../signal-widget-field.directive';
 
 @Component({
     selector: 'adf-signal-text-field',
     templateUrl: './text-field.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [SIGNAL_WIDGET_FIELD_HOST_DIRECTIVE],
     imports: [
         FormField,
         MatFormFieldModule,
@@ -42,27 +44,25 @@ import { SignalFormWidget } from '../signal-form-widget';
         SignalLeftLabelComponent
     ]
 })
-export class SignalTextFieldComponent extends SignalFormWidget<string> {
+export class SignalTextFieldComponent {
+    protected readonly widget = injectSignalWidgetField<string>();
     readonly widgetClass = input.required<string>();
     readonly pasteLimit = input(0);
 
     protected readonly labelAutomationId = computed(() => `${this.widgetClass()}-label`);
-    protected readonly inputMask = computed(() => this.definition().inputMask ?? null);
+    protected readonly inputMask = computed(() => this.widget.definition().inputMask ?? null);
     protected readonly maskSettings = computed(() => ({ mask: this.inputMask()?.mask ?? '', isReversed: !!this.inputMask()?.reversed }));
-    protected readonly placeholder = computed(() => this.inputMask()?.placeholder || (this.definition().placeholder ?? ''));
+    protected readonly placeholder = computed(() => this.inputMask()?.placeholder || (this.widget.definition().placeholder ?? ''));
 
     private readonly pasteRefused = signal(false);
 
-    protected override readonly shownError = computed(() => {
-        if (this.pasteRefused()) {
-            return maxLengthMessage(this.pasteLimit());
-        }
-        return this.showError() ? this.error() : null;
-    });
+    protected readonly shownError = computed(() => (this.pasteRefused() ? maxLengthMessage(this.pasteLimit()) : this.widget.shownError()));
+
+    protected readonly errorStateMatcher: ErrorStateMatcher = { isErrorState: () => this.shownError() !== null };
 
     protected refusePaste(refused: boolean): void {
         if (refused) {
-            this.field()().markAsTouched();
+            this.widget.field()().markAsTouched();
         }
         this.pasteRefused.set(refused);
     }
