@@ -16,16 +16,17 @@
  */
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DestroyRef } from '@angular/core';
 import { debounceTime, Observable } from 'rxjs';
 
 export const TYPING_PAUSE_MS = 700;
 
 /**
- * Waits for the user to pause typing before passing on the latest edit. Call it where the component is created, so
- * the wait ends with the component.
+ * Waits for the user to pause typing before passing on the latest edit, until the owner is destroyed.
  *
  * @param edits what the user typed, one item per edit
+ * @param destroyRef the destruction of the component that listens, which ends the wait
  * @returns the last edit of each burst of typing
  */
-export const afterTypingPause = <TEdit>(edits: Observable<TEdit>): Observable<TEdit> =>
-    edits.pipe(debounceTime(TYPING_PAUSE_MS), takeUntilDestroyed());
+export const afterTypingPause = <TEdit>(edits: Observable<TEdit>, destroyRef: DestroyRef): Observable<TEdit> =>
+    edits.pipe(debounceTime(TYPING_PAUSE_MS), takeUntilDestroyed(destroyRef));

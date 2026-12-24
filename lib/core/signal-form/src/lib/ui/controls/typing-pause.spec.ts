@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+import { DestroyRef } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 import { afterTypingPause, TYPING_PAUSE_MS } from './typing-pause';
@@ -29,7 +30,7 @@ describe('afterTypingPause', () => {
     const listenToEdits = (): { edits: Subject<string>; heard: string[] } => {
         const edits = new Subject<string>();
         const heard: string[] = [];
-        TestBed.runInInjectionContext(() => afterTypingPause(edits).subscribe((edit) => heard.push(edit)));
+        afterTypingPause(edits, TestBed.inject(DestroyRef)).subscribe((edit) => heard.push(edit));
         return { edits, heard };
     };
 
@@ -62,4 +63,10 @@ describe('afterTypingPause', () => {
 
         expect(heard).toEqual([]);
     }));
+
+    it('should work outside an injection context', () => {
+        const destroyRef = TestBed.inject(DestroyRef);
+
+        expect(() => afterTypingPause(new Subject<string>(), destroyRef).subscribe()).not.toThrow();
+    });
 });

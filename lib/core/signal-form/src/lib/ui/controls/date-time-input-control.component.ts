@@ -89,6 +89,7 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
     readonly minDate = input<Date | null>(null);
     readonly maxDate = input<Date | null>(null);
 
+    private readonly destroyRef = inject(DestroyRef);
     private readonly dateAdapter = inject(AdfDateFnsAdapter);
     private readonly overlay = inject(Overlay);
     private readonly pickerOrigin = viewChild.required('pickerOrigin', { read: ElementRef<HTMLElement> });
@@ -101,8 +102,8 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
     protected readonly format = computed(() => this.displayFormat() || DEFAULT_DATE_TIME_FORMAT);
 
     constructor() {
-        inject(DestroyRef).onDestroy(() => this.pickerOverlay?.dispose());
-        afterTypingPause(this.edited).subscribe(() => this.valueWriter.write(this.typedValue()));
+        this.destroyRef.onDestroy(() => this.pickerOverlay?.dispose());
+        afterTypingPause(this.edited, this.destroyRef).subscribe(() => this.valueWriter.write(this.typedValue()));
         effect(() => {
             if (this.valueWriter.takeOutsideChange()) {
                 untracked(() => this.text.set(this.textOf(pickerDate(this.value()))));

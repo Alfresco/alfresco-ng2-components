@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-import { afterRenderEffect, ChangeDetectionStrategy, Component, inject, input, model, viewChild } from '@angular/core';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, DestroyRef, inject, input, model, viewChild } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import { MatDatepickerInput, MatDatepickerModule } from '@angular/material/datepicker';
@@ -56,13 +56,14 @@ export class SignalDateInputControlComponent implements FormValueControl<DateFie
     readonly minDate = input<Date | null>(null);
     readonly maxDate = input<Date | null>(null);
 
+    private readonly destroyRef = inject(DestroyRef);
     private readonly dateAdapter = inject(AdfDateFnsAdapter);
     private readonly dateInput = viewChild.required<MatDatepickerInput<Date>>(MatDatepickerInput);
     private readonly typedText = new Subject<string>();
     private readonly valueWriter = new PickerValueWriter(this.value);
 
     constructor() {
-        afterTypingPause(this.typedText).subscribe((text) => this.valueWriter.write(this.parseTypedDate(text)));
+        afterTypingPause(this.typedText, this.destroyRef).subscribe((text) => this.valueWriter.write(this.parseTypedDate(text)));
         afterRenderEffect({
             write: () => {
                 this.dateAdapter.displayFormat = this.displayFormat();
