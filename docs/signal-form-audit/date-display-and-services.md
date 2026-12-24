@@ -1,6 +1,6 @@
 # Audit: date, display widgets, expression and formatter services
 
-This audit covers 12 legacy specs (234 tests, counting each `forEach`-generated case on its own) checked against `lib/core/signal-form/src`. Counts: **covered 107**, **covered-untested 61**, **difference 5**, **not-applicable 27**, **planned 29**, **gap 5**. The expression and formatter services are well matched: the regex, field and variable lookup, JSON fallback, HTML escaping and per-type formatters behave the same. Most gaps are in the date and datetime widgets. The most serious one is a datetime given as an ISO string (the backend format, and the format the new engine submits): the widget shows it as empty. The second is the date error messages: required, parse, min and max errors are all reported as `FORM.FIELD.VALIDATOR.INVALID_DATE`. The other gaps are visible differences: no required asterisk on the pickers, no `leftLabels`, and no options for hiding or collapsing group headers.
+This audit covers 12 legacy specs (234 tests, counting each `forEach`-generated case on its own) checked against `lib/core/signal-form/src`. Counts: **covered 108**, **covered-untested 61**, **difference 5**, **not-applicable 27**, **planned 29**, **gap 4**. The expression and formatter services are well matched: the regex, field and variable lookup, JSON fallback, HTML escaping and per-type formatters behave the same. Most gaps are in the date and datetime widgets. The most serious one is a datetime given as an ISO string (the backend format, and the format the new engine submits): the widget shows it as empty. The second is the date error messages: required, parse, min and max errors are all reported as `FORM.FIELD.VALIDATOR.INVALID_DATE`. The other gaps are visible differences: no required asterisk on the pickers, no `leftLabels`, and no options for hiding or collapsing group headers.
 
 ## Gaps
 
@@ -223,10 +223,10 @@ Shorthand for the new specs: **R** = `ui/renderer/signal-form-renderer.component
 
 ### components/widgets/error/error.component.spec.ts
 
-| Test                              | Class   | Evidence / note                                                                          |
-| --------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
-| should display proper error icon  | gap     | No `error_outline` icon in the error slots (low)                                         |
-| should check proper error message | covered | R "should show the first validation error once the field is touched" (`.adf-error-text`) |
+| Test                              | Class   | Evidence / note                                                                            |
+| --------------------------------- | ------- | ------------------------------------------------------------------------------------------ |
+| should display proper error icon  | covered | `field-error.component.spec.ts` asserts the `error_outline` icon shown in every error slot |
+| should check proper error message | covered | R "should show the first validation error once the field is touched" (`.adf-error-text`)   |
 
 ### services/form-expression.service.spec.ts
 

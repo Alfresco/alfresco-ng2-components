@@ -18,12 +18,12 @@ Method and classes: `docs/signal-form-design.md`, phase 5a. Each file holds the 
 
 | Class            | Tests | Meaning                                                               |
 | ---------------- | ----- | --------------------------------------------------------------------- |
-| covered          | 386   | the behaviour exists and a new test asserts it                        |
+| covered          | 387   | the behaviour exists and a new test asserts it                        |
 | covered-untested | 398   | the behaviour exists, no new test asserts it yet                      |
 | difference       | 66    | deliberate (design decisions and section 11)                          |
 | not-applicable   | 118   | implementation detail of the old engine                               |
 | planned          | 149   | a later phase (rules runtime, cloud widgets, button widget, APS-only) |
-| gap              | 120   | missing or wrong; grouped below                                       |
+| gap              | 119   | missing or wrong; grouped below                                       |
 | **total**        | 1,237 |                                                                       |
 
 ## Gaps, by priority

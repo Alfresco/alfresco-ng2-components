@@ -2,24 +2,24 @@
     #pickerOrigin
     class="adf-date-time-widget adf-form-field-input"
     subscriptSizing="dynamic"
-    [floatLabel]="placeholder() ? 'always' : 'auto'"
+    [floatLabel]="fieldInputs.placeholder() ? 'always' : 'auto'"
 >
-    @if (label()) {
-        <mat-label class="adf-label" [attr.data-automation-id]="labelAutomationId()">{{ label() }}</mat-label>
+    @if (fieldInputs.label()) {
+        <mat-label class="adf-label" [attr.data-automation-id]="fieldInputs.labelAutomationId()">{{ fieldInputs.label() }}</mat-label>
     }
     <input
         #dateTimeText
         matInput
         data-automation-id="adf-date-time-widget-input"
-        [id]="inputId()"
+        [id]="fieldInputs.inputId()"
         [value]="text()"
-        [disabled]="locked()"
-        [required]="required()"
-        [placeholder]="placeholder()"
-        [title]="tooltip()"
-        [adf-signal-field-error-state]="error()"
+        [disabled]="fieldInputs.locked()"
+        [required]="fieldInputs.required()"
+        [placeholder]="fieldInputs.placeholder()"
+        [title]="fieldInputs.tooltip()"
+        [adf-signal-field-error-state]="fieldInputs.error()"
         (input)="updateTypedText(dateTimeText.value)"
-        (blur)="markTouched()"
+        (blur)="touched.set(true)"
         (keydown.enter)="openPicker()"
     />
     <button
@@ -27,13 +27,13 @@
         mat-icon-button
         type="button"
         data-automation-id="adf-date-time-widget-picker"
-        [disabled]="locked()"
+        [disabled]="fieldInputs.locked()"
         [attr.aria-label]="'FORM.SIGNAL_FORM.DATE_TIME_PICKER.OPEN' | translate"
         (click)="openPicker()"
     >
         <mat-icon>event</mat-icon>
     </button>
-    @if (error(); as message) {
+    @if (fieldInputs.error(); as message) {
         <mat-error class="adf-form-field-status-slot">
             <adf-signal-field-error [message]="message" />
         </mat-error>

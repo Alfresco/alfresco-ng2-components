@@ -17,18 +17,35 @@
 
 import { JsonPipe, NgComponentOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, Injector, input, Type, untracked } from '@angular/core';
+import { applicationConfig, Meta } from '@storybook/angular';
+import { provideStoryCore } from '../../../../../src/lib/stories/core-story.providers';
 import type { FieldJson } from '../../definition/form-definition-json.interface';
 import type { FormVariable } from '../../definition/form-definition.interface';
 import { parseFormJson } from '../../definition/form-json-parser';
 import { SignalForm } from '../../state/signal-form';
+import { SignalAmountWidgetComponent } from '../widgets/amount/amount-widget.component';
+import { SignalCheckboxWidgetComponent } from '../widgets/checkbox/checkbox-widget.component';
 import { SignalDateTimeWidgetComponent } from '../widgets/date-time/date-time-widget.component';
 import { SignalDateWidgetComponent } from '../widgets/date/date-widget.component';
+import { SignalDecimalWidgetComponent } from '../widgets/decimal/decimal-widget.component';
 import { SignalDisplayTextWidgetComponent } from '../widgets/display-text/display-text-widget.component';
+import { SignalDropdownWidgetComponent } from '../widgets/dropdown/dropdown-widget.component';
 import { SignalHyperlinkWidgetComponent } from '../widgets/hyperlink/hyperlink-widget.component';
+import { SignalIntegerWidgetComponent } from '../widgets/integer/integer-widget.component';
+import { SignalMultilineTextWidgetComponent } from '../widgets/multiline-text/multiline-text-widget.component';
+import { SignalRadioWidgetComponent } from '../widgets/radio/radio-widget.component';
 import { SignalTextWidgetComponent } from '../widgets/text/text-widget.component';
 
 const WIDGETS_BY_FIELD_TYPE: Record<string, Type<unknown>> = {
     text: SignalTextWidgetComponent,
+    string: SignalTextWidgetComponent,
+    'multi-line-text': SignalMultilineTextWidgetComponent,
+    integer: SignalIntegerWidgetComponent,
+    bigdecimal: SignalDecimalWidgetComponent,
+    amount: SignalAmountWidgetComponent,
+    boolean: SignalCheckboxWidgetComponent,
+    dropdown: SignalDropdownWidgetComponent,
+    'radio-buttons': SignalRadioWidgetComponent,
     date: SignalDateWidgetComponent,
     datetime: SignalDateTimeWidgetComponent,
     hyperlink: SignalHyperlinkWidgetComponent,
@@ -39,6 +56,19 @@ const WIDGETS_BY_FIELD_TYPE: Record<string, Type<unknown>> = {
     selector: 'adf-signal-form-widgets-story-host',
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [NgComponentOutlet, JsonPipe],
+    styles: [
+        `
+            :host {
+                display: block;
+                width: 480px;
+                max-width: 100%;
+            }
+            pre {
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+        `
+    ],
     template: `
         @for (widget of widgets(); track widget.fieldId) {
             <ng-container *ngComponentOutlet="widget.component; inputs: { form: form(), field: widget.field, definition: widget.definition }" />
@@ -79,3 +109,20 @@ export class SignalFormWidgetsStoryHostComponent {
 
     protected readonly formState = computed(() => ({ valid: this.form().valid(), submittedValues: this.form().submittedValues() }));
 }
+
+export const STORY_TYPING_TIMEOUT_MS = 3000;
+
+export const readStoryFormState = (canvasElement: HTMLElement): string =>
+    canvasElement.querySelector('[data-automation-id="story-form-state"]').textContent;
+
+export const createWidgetStoriesMeta = (description: string): Meta<SignalFormWidgetsStoryHostComponent> => ({
+    component: SignalFormWidgetsStoryHostComponent,
+    decorators: [applicationConfig({ providers: [...provideStoryCore()] })],
+    parameters: { docs: { description: { component: `${description} The form state below the widget shows what the form would submit.` } } },
+    argTypes: {
+        fields: { control: 'object', description: 'The fields of the form, as the modeler saves them' },
+        readOnly: { control: 'boolean', description: 'Makes the whole form read-only' },
+        leftLabels: { control: 'boolean', description: 'Shows the labels to the left of the inputs' }
+    },
+    args: { readOnly: false, leftLabels: false }
+});

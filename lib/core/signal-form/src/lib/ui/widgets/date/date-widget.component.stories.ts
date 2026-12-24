@@ -18,11 +18,11 @@
 import { applicationConfig, Meta, StoryObj } from '@storybook/angular';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { provideStoryCore } from '../../../../../../src/lib/stories/core-story.providers';
-import { SignalFormWidgetsStoryHostComponent } from '../../testing/signal-form-widgets-story-host.stories.mock';
-
-const TYPING_AND_PAUSE_TIMEOUT_MS = 3000;
-
-const formState = (canvasElement: HTMLElement): string => canvasElement.querySelector('[data-automation-id="story-form-state"]').textContent;
+import {
+    readStoryFormState,
+    SignalFormWidgetsStoryHostComponent,
+    STORY_TYPING_TIMEOUT_MS
+} from '../../testing/signal-form-widgets-story-host.stories.mock';
 
 const meta: Meta<SignalFormWidgetsStoryHostComponent> = {
     title: 'Core/Signal Form/Date',
@@ -89,7 +89,7 @@ export const TypingSubmitsTheDate: Story = {
     play: async ({ canvasElement }) => {
         await userEvent.type(within(canvasElement).getByRole('textbox'), '15-3-2024');
 
-        await waitFor(() => expect(formState(canvasElement)).toContain('2024-03-15'), { timeout: TYPING_AND_PAUSE_TIMEOUT_MS });
+        await waitFor(() => expect(readStoryFormState(canvasElement)).toContain('2024-03-15'), { timeout: STORY_TYPING_TIMEOUT_MS });
     }
 };
 
@@ -98,6 +98,6 @@ export const TextThatIsNoDateIsInvalid: Story = {
     play: async ({ canvasElement }) => {
         await userEvent.type(within(canvasElement).getByRole('textbox'), 'tomorrow');
 
-        await waitFor(() => expect(formState(canvasElement)).toContain('"valid": false'), { timeout: TYPING_AND_PAUSE_TIMEOUT_MS });
+        await waitFor(() => expect(readStoryFormState(canvasElement)).toContain('"valid": false'), { timeout: STORY_TYPING_TIMEOUT_MS });
     }
 };

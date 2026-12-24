@@ -22,9 +22,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TranslationService } from '@alfresco/adf-core';
-import { FieldErrorMessage } from '../widgets/field-error-message';
 import { SignalFieldErrorComponent } from '../widgets/field-error/field-error.component';
 import { SignalFieldErrorStateDirective } from './field-error-state.directive';
+import { SIGNAL_FIELD_INPUTS_HOST_DIRECTIVE, SignalFieldInputsDirective } from './field-inputs.directive';
 
 const DEFAULT_CURRENCY = '$';
 const WITH_FRACTIONS = '1.2-2';
@@ -35,21 +35,17 @@ const WITHOUT_FRACTIONS = '1.0-0';
     templateUrl: './amount-input-control.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [CurrencyPipe],
+    hostDirectives: [SIGNAL_FIELD_INPUTS_HOST_DIRECTIVE],
     imports: [MatFormFieldModule, MatInputModule, TranslatePipe, SignalFieldErrorComponent, SignalFieldErrorStateDirective]
 })
 export class SignalAmountInputControlComponent implements FormValueControl<string | number | null> {
+    protected readonly fieldInputs = inject(SignalFieldInputsDirective);
     readonly value = model.required<string | number | null>();
     readonly touched = model(false);
-    readonly disabled = input(false, { transform: booleanAttribute });
-    readonly readonly = input(false, { transform: booleanAttribute });
-    readonly required = input(false, { transform: booleanAttribute });
+    readonly disabled = this.fieldInputs.disabled;
+    readonly readonly = this.fieldInputs.readonly;
+    readonly required = this.fieldInputs.required;
 
-    readonly inputId = input.required<string>();
-    readonly label = input<string>();
-    readonly labelAutomationId = input<string>();
-    readonly placeholder = input('');
-    readonly tooltip = input('');
-    readonly error = input<FieldErrorMessage | null>(null);
     readonly currency = input<string>();
     readonly enableFractions = input(false, { transform: booleanAttribute });
     readonly localeAmounts = input(false, { transform: booleanAttribute });
@@ -59,7 +55,6 @@ export class SignalAmountInputControlComponent implements FormValueControl<strin
     private readonly editing = signal(false);
     private readonly typedText = signal('');
 
-    protected readonly locked = computed(() => this.disabled() || this.readonly());
     protected readonly shownCurrency = computed(() => this.currency() || DEFAULT_CURRENCY);
 
     private readonly valueText = computed(() => `${this.value() ?? ''}`);
@@ -73,9 +68,9 @@ export class SignalAmountInputControlComponent implements FormValueControl<strin
 
     protected readonly shownPlaceholder = computed(() => {
         if (this.localeAmounts()) {
-            return this.formatForLocale(this.placeholder());
+            return this.formatForLocale(this.fieldInputs.placeholder());
         }
-        return this.placeholder();
+        return this.fieldInputs.placeholder();
     });
 
     protected updateTypedText(text: string): void {

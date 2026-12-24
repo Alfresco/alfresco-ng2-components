@@ -18,7 +18,6 @@
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import {
-    booleanAttribute,
     ChangeDetectionStrategy,
     Component,
     computed,
@@ -33,7 +32,6 @@ import {
     viewChild,
     ViewContainerRef
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormValueControl } from '@angular/forms/signals';
 import { MatIconButton } from '@angular/material/button';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
@@ -41,17 +39,18 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
-import { debounceTime, filter, Subject } from 'rxjs';
+import { filter, Subject } from 'rxjs';
 import { ADF_DATE_FORMATS, AdfDateFnsAdapter } from '@alfresco/adf-core';
 import { DateFieldValue } from '../../definition/form-definition.interface';
-import { FieldErrorMessage } from '../widgets/field-error-message';
 import { SignalFieldErrorComponent } from '../widgets/field-error/field-error.component';
 import { DEFAULT_TIME_FORMAT, splitDateTimeFormat, usesTwelveHourClock } from './date-time-format';
 import { SignalDateTimePickerPanelComponent } from './date-time-picker-panel.component';
 import { DateTimePickerPanelData } from './date-time-picker-panel.interface';
 import { SignalFieldErrorStateDirective } from './field-error-state.directive';
-import { isSameDateValue, pickerDate, typedPickerValue } from './picker-values';
-import { TYPING_PAUSE_MS } from './typing-pause';
+import { SIGNAL_FIELD_INPUTS_HOST_DIRECTIVE, SignalFieldInputsDirective } from './field-inputs.directive';
+import { PickerValueWriter } from './picker-value-writer';
+import { pickerDate, typedPickerValue } from './picker-values';
+import { afterTypingPause } from './typing-pause';
 
 const DEFAULT_DATE_TIME_FORMAT = `${ADF_DATE_FORMATS.parse.dateInput} ${DEFAULT_TIME_FORMAT}`;
 const MINUTE_STEP = 5;
@@ -62,6 +61,7 @@ const MIN_PANEL_WIDTH_PX = 296;
     selector: 'adf-signal-date-time-input',
     templateUrl: './date-time-input-control.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [SIGNAL_FIELD_INPUTS_HOST_DIRECTIVE],
     providers: [
         { provide: MAT_DATE_FORMATS, useValue: ADF_DATE_FORMATS },
         AdfDateFnsAdapter,
@@ -78,42 +78,35 @@ const MIN_PANEL_WIDTH_PX = 296;
     ]
 })
 export class SignalDateTimeInputControlComponent implements FormValueControl<DateFieldValue> {
+    protected readonly fieldInputs = inject(SignalFieldInputsDirective);
     readonly value = model.required<DateFieldValue>();
     readonly touched = model(false);
-    readonly disabled = input(false, { transform: booleanAttribute });
-    readonly readonly = input(false, { transform: booleanAttribute });
-    readonly required = input(false, { transform: booleanAttribute });
+    readonly disabled = this.fieldInputs.disabled;
+    readonly readonly = this.fieldInputs.readonly;
+    readonly required = this.fieldInputs.required;
 
-    readonly inputId = input.required<string>();
-    readonly label = input<string>();
-    readonly labelAutomationId = input<string>();
-    readonly placeholder = input('');
-    readonly tooltip = input('');
-    readonly error = input<FieldErrorMessage | null>(null);
     readonly displayFormat = input<string | null>(null);
     readonly minDate = input<Date | null>(null);
     readonly maxDate = input<Date | null>(null);
 
+    private readonly destroyRef = inject(DestroyRef);
     private readonly dateAdapter = inject(AdfDateFnsAdapter);
     private readonly overlay = inject(Overlay);
     private readonly pickerOrigin = viewChild.required('pickerOrigin', { read: ElementRef<HTMLElement> });
     private pickerOverlay: OverlayRef | null = null;
     private readonly viewContainerRef = inject(ViewContainerRef);
     private readonly edited = new Subject<void>();
-    private lastWrittenValue: DateFieldValue | undefined;
+    private readonly valueWriter = new PickerValueWriter(this.value);
 
     protected readonly text = signal('');
     protected readonly format = computed(() => this.displayFormat() || DEFAULT_DATE_TIME_FORMAT);
-    protected readonly locked = computed(() => this.disabled() || this.readonly());
 
     constructor() {
-        inject(DestroyRef).onDestroy(() => this.pickerOverlay?.dispose());
-        this.edited.pipe(debounceTime(TYPING_PAUSE_MS), takeUntilDestroyed()).subscribe(() => this.writeValue(this.typedValue()));
+        this.destroyRef.onDestroy(() => this.pickerOverlay?.dispose());
+        afterTypingPause(this.edited, this.destroyRef).subscribe(() => this.valueWriter.write(this.typedValue()));
         effect(() => {
-            const value = this.value();
-            if (value !== this.lastWrittenValue) {
-                this.lastWrittenValue = value;
-                untracked(() => this.text.set(this.textOf(pickerDate(value))));
+            if (this.valueWriter.takeOutsideChange()) {
+                untracked(() => this.text.set(this.textOf(pickerDate(this.value()))));
             }
         });
     }
@@ -124,7 +117,7 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
     }
 
     protected openPicker(): void {
-        if (this.locked() || this.pickerOverlay) {
+        if (this.fieldInputs.locked() || this.pickerOverlay) {
             return;
         }
         const overlayRef = this.overlay.create({
@@ -155,10 +148,6 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
         this.pickerOverlay = overlayRef;
     }
 
-    protected markTouched(): void {
-        this.touched.set(true);
-    }
-
     private createPanelData(): DateTimePickerPanelData {
         return {
             value: pickerDate(this.typedValue()),
@@ -176,10 +165,10 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
     }
 
     private applyPickedValue(pickedValue: Date | undefined): void {
-        this.markTouched();
+        this.touched.set(true);
         if (pickedValue) {
             this.text.set(this.textOf(pickedValue));
-            this.writeValue(pickedValue);
+            this.valueWriter.write(pickedValue);
         }
     }
 
@@ -189,12 +178,5 @@ export class SignalDateTimeInputControlComponent implements FormValueControl<Dat
 
     private textOf(date: Date | null): string {
         return date ? this.dateAdapter.format(date, this.format()) : '';
-    }
-
-    private writeValue(value: DateFieldValue): void {
-        if (!isSameDateValue(value, this.value())) {
-            this.lastWrittenValue = value;
-            this.value.set(value);
-        }
     }
 }
