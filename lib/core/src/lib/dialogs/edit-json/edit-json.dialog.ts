@@ -24,12 +24,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { ClipboardService } from '../../clipboard';
 import { EDIT_JSON_EDITOR } from './edit-json-editor.token';
 
+/** @deprecated provide an application-owned JSON editing dialog instead; this dialog is planned for removal. */
 export interface EditJsonDialogSettings {
     title?: string;
     editable?: boolean;
     value?: string;
 }
 
+/** @deprecated provide an application-owned JSON editing dialog instead; this dialog is planned for removal. */
 @Component({
     standalone: true,
     imports: [MatDialogModule, FormsModule, MatButtonModule, MatIconModule, TranslatePipe],
