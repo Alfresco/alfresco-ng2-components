@@ -38,7 +38,19 @@
       "WIDGET_UNSUPPORTED": "Это поле невозможно отобразить: тип поля {{ type }} недоступен.",
       "WIDGET_LOAD_FAILED": "Это поле невозможно отобразить: не удалось загрузить тип поля {{ type }}.",
       "EXPAND_GROUP": "Развернуть {{ name }}",
-      "COLLAPSE_GROUP": "Свернуть {{ name }}"
+      "COLLAPSE_GROUP": "Свернуть {{ name }}",
+      "DATE_TIME_PICKER": {
+        "OPEN": "Открыть календарь",
+        "TITLE": "Выбрать дату и время",
+        "HOURS": "Часы",
+        "HOURS_VALUE": "{{ value }} ч",
+        "MINUTES": "Минуты",
+        "MINUTES_VALUE": "{{ value }} мин.",
+        "AM": "ДП",
+        "PM": "ПП",
+        "OK": "ОК",
+        "CANCEL": "Отмена"
+      }
     },
     "START_FORM": {
       "TITLE": "Запустить форму"
@@ -153,6 +165,11 @@
         "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "Переключение меню"
       }
     },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
+      }
+    },
     "FILE_SIZE": {
       "BYTES": "б",
       "KB": "КБ",
@@ -174,7 +191,9 @@
       "ITEMS_RANGE": "Отображается {{ range }} из {{ total }}",
       "ITEMS_PER_PAGE": "Элементов на странице",
       "CURRENT_PAGE": "Страница {{ number }}",
-      "TOTAL_PAGES": "из {{ total }}"
+      "TOTAL_PAGES": "из {{ total }}",
+      "ONE_ITEM_FOUND": "Найден 1 результат",
+      "TOTAL_ITEMS_FOUND": "Найдено результатов: {{ totalItems }}"
     },
     "DIALOG": {
       "DOWNLOAD_ZIP": {

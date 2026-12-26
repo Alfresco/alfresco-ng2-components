@@ -38,7 +38,19 @@
       "WIDGET_UNSUPPORTED": "このフィールドは表示できません: フィールドタイプ {{ type }} は使用できません。",
       "WIDGET_LOAD_FAILED": "このフィールドは表示できません: フィールドタイプ {{ type }} の読み込みに失敗しました。",
       "EXPAND_GROUP": "{{ name }} を展開",
-      "COLLAPSE_GROUP": "{{ name }} を折りたたむ"
+      "COLLAPSE_GROUP": "{{ name }} を折りたたむ",
+      "DATE_TIME_PICKER": {
+        "OPEN": "カレンダーを開く",
+        "TITLE": "日時を選択",
+        "HOURS": "時間",
+        "HOURS_VALUE": "{{ value }}時間",
+        "MINUTES": "分",
+        "MINUTES_VALUE": "{{ value }}分",
+        "AM": "AM",
+        "PM": "PM",
+        "OK": "OK",
+        "CANCEL": "キャンセル"
+      }
     },
     "START_FORM": {
       "TITLE": "開始フォーム"
@@ -153,6 +165,11 @@
         "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "トグルメニュー"
       }
     },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
+      }
+    },
     "FILE_SIZE": {
       "BYTES": "バイト",
       "KB": "KB",
@@ -174,7 +191,9 @@
       "ITEMS_RANGE": "表示中: {{ range }} / {{ total }} 件",
       "ITEMS_PER_PAGE": "1 ページのアイテム数",
       "CURRENT_PAGE": "ページ: {{ number }}",
-      "TOTAL_PAGES": "/ {{ total }}"
+      "TOTAL_PAGES": "/ {{ total }}",
+      "ONE_ITEM_FOUND": "1件見つかりました",
+      "TOTAL_ITEMS_FOUND": "{{ totalItems }} 件見つかりました"
     },
     "DIALOG": {
       "DOWNLOAD_ZIP": {

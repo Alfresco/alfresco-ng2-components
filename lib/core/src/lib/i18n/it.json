@@ -11,20 +11,20 @@
       "SITECOLLABORATOR": "Collaboratore sito",
       "SITECONSUMER": "Consumatore sito",
       "SITECONTRIBUTOR": "Contributore sito",
-      "SITEMANAGER": "Manager sito"
+      "SITEMANAGER": "Manager del sito"
     }
   },
   "SAVE": "Salva",
   "COMPLETE": "Completa",
   "CANCEL": "Annulla",
-  "CLAIM": "Richiedi",
+  "CLAIM": "Prendi in carico",
   "UNCLAIM": "Rilascia",
   "START PROCESS": "Avvia processo",
   "DATA_LOADING": "Caricamento dei dati in corso",
   "CLOSE": "Chiudi",
   "NOTIFICATIONS": {
     "NO_MESSAGE": "Non sono presenti notifiche in questo momento.",
-    "UNREAD_MESSAGES": "Hai delle notifiche non lette.",
+    "UNREAD_MESSAGES": "Sono presenti notifiche non lette.",
     "TITLE": "Notifiche",
     "MARK_AS_READ": "Segna tutto come letto",
     "SYSTEM": "Sistema",
@@ -34,14 +34,26 @@
   "FORM": {
     "OUTCOME_EXECUTION_FAILED": "Non è stato possibile completare l'azione del modulo. Alcune modifiche potrebbero essere state applicate.",
     "SIGNAL_FORM": {
-      "WIDGET_LOADING": "Caricamento in corso…",
+      "WIDGET_LOADING": "Caricamento…",
       "WIDGET_UNSUPPORTED": "Questo campo non può essere visualizzato: il tipo di campo {{ type }} non è disponibile.",
       "WIDGET_LOAD_FAILED": "Questo campo non può essere visualizzato: il tipo di campo {{ type }} non è stato caricato.",
       "EXPAND_GROUP": "Espandi {{ name }}",
-      "COLLAPSE_GROUP": "Comprimi {{ name }}"
+      "COLLAPSE_GROUP": "Comprimi {{ name }}",
+      "DATE_TIME_PICKER": {
+        "OPEN": "Apri calendario",
+        "TITLE": "Seleziona data e ora",
+        "HOURS": "Ore",
+        "HOURS_VALUE": "{{ value }} ore",
+        "MINUTES": "Minuti",
+        "MINUTES_VALUE": "{{ value }} minuti",
+        "AM": "AM",
+        "PM": "PM",
+        "OK": "OK",
+        "CANCEL": "Annulla"
+      }
     },
     "START_FORM": {
-      "TITLE": "Modulo di inizio"
+      "TITLE": "Modulo iniziale"
     },
     "PREVIEW": {
       "IMAGE_NOT_AVAILABLE": "Anteprima non disponibile",
@@ -58,17 +70,17 @@
       "UPLOAD": "Carica",
       "REQUIRED": "Campo obbligatorio",
       "REST_API_FAILED": "Il server '{{ hostname }}' non è raggiungibile",
-      "VARIABLE_DROPDOWN_OPTIONS_FAILED": "Si è verificato un problema durante il caricamento degli elementi a discesa. Si prega di contattare l’amministratore.",
+      "VARIABLE_DROPDOWN_OPTIONS_FAILED": "Si è verificato un problema durante il caricamento degli elementi dell'elenco a discesa. Si prega di contattare l’amministratore.",
       "DATA_TABLE_LOAD_FAILED": "Si è verificato un problema durante il caricamento degli elementi della tabella. Si prega di contattare l’amministratore.",
       "DATA_TABLE_EMPTY_CONTENT": "Nessun dato trovato",
-      "EXTERNAL_PROPERTY_LOAD_FAILED": "Si è verificato un problema durante il caricamento delle proprietà esterne. Si prega di contattare l’amministratore.",
+      "EXTERNAL_PROPERTY_LOAD_FAILED": "Si è verificato un problema durante il caricamento della proprietà esterna. Si prega di contattare l’amministratore.",
       "FILE_NAME": "Nome file",
       "TITLE": "Titolo",
       "NO_FILE_ATTACHED": "Nessun file allegato",
       "VALIDATOR": {
         "INVALID_NUMBER": "Utilizzare un formato numerico diverso",
         "INVALID_DECIMAL_NUMBER": "Utilizzare un formato numerico decimale",
-        "INVALID_DECIMAL_PRECISION": "Valore decimale errato, devono esserci massimo {{precision}} cifre dopo il punto decimale.",
+        "INVALID_DECIMAL_PRECISION": "Valore decimale errato, devono esserci al massimo {{precision}} cifre dopo il punto decimale.",
         "INVALID_DATE": "Utilizzare un formato data diverso",
         "INVALID_DATE_FORMAT": "Formato data non valido.",
         "INVALID_VALUE": "Immettere un altro valore",
@@ -81,18 +93,18 @@
       "ATTACH": "Allega",
       "REPEATABLE_SECTION": {
         "ADD_ROW": "aggiungi",
-        "ROW_LIMIT_REACHED": "Righe limite ({{ limit }}) raggiunto."
+        "ROW_LIMIT_REACHED": "Limite di righe ({{ limit }}) raggiunto."
       }
     },
     "FORM_RENDERER": {
-      "NAMELESS_TASK": "Compito senza nome",
+      "NAMELESS_TASK": "Attività senza nome",
       "ROW_LABEL": "Riga {{ number }}",
       "DELETE_ROW": "Elimina riga",
       "TAB_VALIDATION_ERRORS_LABEL": "{{ tabTitle }} contiene errori di convalida",
       "TAB_VALIDATION_ERRORS_TOOLTIP": "Questa scheda contiene errori di convalida",
       "REMOVE_ROW_DIALOG": {
         "TITLE": "Elimina la riga",
-        "MESSAGE": "Sei sicuro di voler eliminare questa riga?",
+        "MESSAGE": "Eliminare questa riga?",
         "YES_LABEL": "Elimina riga",
         "NO_LABEL": "Annulla"
       }
@@ -100,7 +112,7 @@
     "BUTTON": {
       "PREVIOUS_TAB": "Precedente",
       "PREVIOUS_TAB_TITLE": "Vai alla scheda precedente",
-      "NEXT_TAB": "Avanti",
+      "NEXT_TAB": "Successivo",
       "NEXT_TAB_TITLE": "Vai alla scheda successiva"
     },
     "FIELD_STYLE": {
@@ -112,7 +124,7 @@
         "BOLD": "grassetto"
       },
       "COLORS": {
-        "SYSTEM_COLOR": "colore sistema",
+        "SYSTEM_COLOR": "colore di sistema",
         "BLACK": "nero",
         "GREY": "grigio",
         "RED": "rosso",
@@ -148,13 +160,18 @@
   },
   "CORE": {
     "HEADER": {
-      "LOGO_ARIA": "Logo azienda",
+      "LOGO_ARIA": "Logo aziendale",
       "ACCESSIBILITY": {
-        "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "Cambia menu"
+        "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "Mostra/nascondi menu"
+      }
+    },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
       }
     },
     "FILE_SIZE": {
-      "BYTES": "byte",
+      "BYTES": "Byte",
       "KB": "KB",
       "MB": "MB",
       "GB": "GB",
@@ -166,15 +183,17 @@
     },
     "PAGINATION": {
       "ARIA": {
-        "ITEMS_PER_PAGE": "Selettore dimensioni pagina",
+        "ITEMS_PER_PAGE": "Selettore dimensione pagina",
         "CURRENT_PAGE": "Selettore pagina corrente",
-        "PREVIOUS_PAGE": "Pulsante Pagina precedente",
-        "NEXT_PAGE": "Pulsante Pagina successiva"
+        "PREVIOUS_PAGE": "Pulsante pagina precedente",
+        "NEXT_PAGE": "Pulsante pagina successiva"
       },
-      "ITEMS_RANGE": "Visualizzazione di {{ range }} su {{ total }}",
+      "ITEMS_RANGE": "Visualizzati {{ range }} di {{ total }}",
       "ITEMS_PER_PAGE": "Elementi per pagina",
       "CURRENT_PAGE": "Pagina {{ number }}",
-      "TOTAL_PAGES": "di {{ total }}"
+      "TOTAL_PAGES": "di {{ total }}",
+      "ONE_ITEM_FOUND": "1 risultato trovato",
+      "TOTAL_ITEMS_FOUND": "{{ totalItems }} risultati trovati"
     },
     "DIALOG": {
       "DOWNLOAD_ZIP": {
@@ -182,18 +201,18 @@
           "CANCEL": "Annulla"
         },
         "TITLE": "Aggiunta dei file allo zip in corso. Questa operazione potrebbe richiedere alcuni minuti",
-        "COMPLETE": "completo"
+        "COMPLETE": "completato"
       },
       "EDIT_JSON": {
         "CLOSE": "Chiudi",
         "UPDATE": "Aggiorna",
         "COPY": "Copia",
-        "COPIED": "Copiato negli Appunti"
+        "COPIED": "Copiato negli appunti"
       },
       "UNSAVED_CHANGES": {
         "TITLE": "Modifiche non salvate",
-        "DESCRIPTION": "Vi sono modifiche non salvate in questa schermata. Uscire senza salvare le modifiche?",
-        "DISCARD_CHANGES_BUTTON": "Annulla modifiche"
+        "DESCRIPTION": "In questa schermata sono presenti modifiche non salvate. Uscire senza salvare le modifiche?",
+        "DISCARD_CHANGES_BUTTON": "Ignora modifiche"
       }
     },
     "BREADCRUMBS": {
@@ -204,7 +223,7 @@
       "FILE_LOCK": "Blocca file",
       "ALLOW_OTHERS_CHECKBOX": "Consenti al proprietario di modificare questo file",
       "FILE_LOCK_CHECKBOX": "Blocca file",
-      "TIME_LOCK_CHECKBOX": "Durata blocco",
+      "TIME_LOCK_CHECKBOX": "Blocco temporizzato",
       "SAVE_BUTTON": {
         "LABEL": "Salva"
       },
@@ -218,7 +237,7 @@
       "FOLDER_NAME": {
         "LABEL": "Nome",
         "ERRORS": {
-          "REQUIRED": "Nome cartella obbligatorio",
+          "REQUIRED": "Il nome della cartella è obbligatorio",
           "SPECIAL_CHARACTERS": "Il nome della cartella non può contenere questi caratteri * \" < > \\ / ? : |",
           "ENDING_DOT": "Il nome della cartella non può terminare con un punto .",
           "ONLY_SPACES": "Il nome della cartella non può contenere solo spazi"
@@ -250,18 +269,18 @@
     },
     "RESTORE_NODE": {
       "VIEW": "Visualizza",
-      "PARTIAL_PLURAL": "{{ number }} elementi non ripristinati a causa dei problemi con il percorso di ripristino",
-      "NODE_EXISTS": "Impossibile ripristinare, elemento {{ name }} già esistente",
-      "LOCATION_MISSING": "Impossibile ripristinare l'elemento {{ name }}, il percorso originale non esiste più",
-      "GENERIC": "Si è verificato un problema nel ripristino dell'elemento {{ name }}",
+      "PARTIAL_PLURAL": "{{ number }} elementi non ripristinati a causa di problemi con il percorso di ripristino",
+      "NODE_EXISTS": "Impossibile ripristinare: l'elemento {{ name }} esiste già",
+      "LOCATION_MISSING": "Impossibile ripristinare l'elemento {{ name }}: il percorso originale non esiste più",
+      "GENERIC": "Si è verificato un problema durante il ripristino dell'elemento {{ name }}",
       "PLURAL": "Ripristino eseguito correttamente",
       "SINGULAR": "Elemento {{ name }} ripristinato"
     },
     "DELETE_NODE": {
       "SINGULAR": "{{ name }} eliminato",
       "PLURAL": "{{ number }} elementi eliminati",
-      "PARTIAL_SINGULAR": "{{ success }} elemento eliminato, impossibile eliminarne {{ failed }}",
-      "PARTIAL_PLURAL": "{{ success }} elementi eliminati, impossibile eliminarne {{ failed }}",
+      "PARTIAL_SINGULAR": "Eliminato {{ success }} elemento, impossibile eliminarne {{ failed }}",
+      "PARTIAL_PLURAL": "Eliminati {{ success }} elementi, impossibile eliminarne {{ failed }}",
       "ERROR_SINGULAR": "Impossibile eliminare {{ name }}",
       "ERROR_PLURAL": "Impossibile eliminare {{ number }} elementi"
     },
@@ -275,13 +294,13 @@
       "SELECTED_VALUES": "Valori selezionati",
       "REMOVE": "Rimuovi {{ value }}",
       "VALIDATORS": {
-        "FLOAT_VALIDATION_ERROR": "Utilizzare un formato numerico",
-        "INT_VALIDATION_ERROR": "Utilizzare numeri interi",
-        "LONG_VALIDATION_ERROR": "Utilizzare un formato lungo",
+        "FLOAT_VALIDATION_ERROR": "Usare un formato numerico",
+        "INT_VALIDATION_ERROR": "Usare un formato intero",
+        "LONG_VALIDATION_ERROR": "Usare un formato long",
         "LENGTH_VALIDATION_ERROR": "La lunghezza del valore deve essere compresa tra {{ minLength }} e {{ maxLength }}",
-        "MATCH_VALIDATION_ERROR": "Il valore non corrisponde al modello: {{ expression }}",
+        "MATCH_VALIDATION_ERROR": "Il valore non corrisponde al pattern: {{ expression }}",
         "MINMAX_VALIDATION_ERROR": "Il valore deve essere compreso tra {{ minValue }} e {{ maxValue }}",
-        "ONLY_POSITIVE_NUMBER": "È ammesso solo un valore positivo"
+        "ONLY_POSITIVE_NUMBER": "È consentito solo un valore positivo"
       },
       "MORE": "Altro"
     },
@@ -296,7 +315,7 @@
         "SIZE": "Dimensione",
         "CREATOR": "Creatore",
         "CREATED_DATE": "Data di creazione",
-        "MODIFIER": "Modificatore",
+        "MODIFIER": "Modificato da",
         "MODIFIED_DATE": "Data di modifica",
         "CONTENT_TYPE": "Tipo di contenuto"
       },
@@ -320,21 +339,21 @@
         "SAVE": "Salva",
         "CANCEL": "Annulla",
         "CLEAR": "Cancella",
-        "TOGGLE": "Cambiare valore",
+        "TOGGLE": "Attiva/disattiva valore",
         "COPY_TO_CLIPBOARD": "Fare doppio clic per copiare il valore",
         "EDIT_ASPECTS": "Modifica aspetto",
-        "SELECT_TEMPLATE": "Fare click per selezionare il modello"
+        "SELECT_TEMPLATE": "Fare clic per selezionare il modello"
       },
       "ACCESSIBILITY": {
         "EDIT": "Modifica {{ sectionName }}",
-        "DATEPICKER": "Usare i tasti freccia per spostarsi fra le date. I tasti Su e Giù passano alla settimana successiva o precedente, ma nello stesso giorno. I tasti Sinistra e Destra passano al giorno successivo o precedente. Premere Invio per selezionare una data.",
+        "DATEPICKER": "Utilizzare i tasti freccia per spostarsi tra le date. Su e giù passano alla settimana successiva o precedente nello stesso giorno. Sinistra e destra passano al giorno successivo o precedente. Premere Invio per selezionare una data.",
         "COPY_TO_CLIPBOARD_MESSAGE": "Valore copiato negli appunti",
         "EDIT_ASPECTS": "Modifica aspetto",
         "SECTION": "Sezione {{ sectionName }}"
       }
     },
     "SEARCH": {
-      "TOGGLE_ASC_DESC_ORDER": "Ordina i risultati in modo crescente o decrescente",
+      "TOGGLE_ASC_DESC_ORDER": "Alterna i risultati tra ordine crescente e decrescente",
       "SORT_BY": "Ordina per",
       "BUTTON": {
         "TOOLTIP": "Cerca",
@@ -350,14 +369,14 @@
       }
     },
     "FEATURE-FLAGS": {
-      "OVERRIDES": "Ridefinizioni flag funzione",
+      "OVERRIDES": "Override dei feature flag",
       "FILTER_OR_ADD_NEW": "Filtra o aggiungi nuovo",
       "FILTER": "Filtro",
-      "ADD_NEW": "Aggiungi nuova flag funzione (MAIUSC+Invio)"
+      "ADD_NEW": "Aggiungi nuovo feature flag (Maiusc + Invio)"
     }
   },
   "COMMENTS": {
-    "PROFILE_IMAGE": "Immagine profilo",
+    "PROFILE_IMAGE": "Immagine del profilo",
     "NONE": "Nessun commento",
     "ADD": "Aggiungi",
     "HEADER": "Commenti ({{ count }})",
@@ -384,16 +403,16 @@
       "REMEMBER": "Ricordami"
     },
     "ARIA-LABEL": {
-      "SHOW-PASSWORD": "Mostra password",
+      "SHOW-PASSWORD": "Visualizza password",
       "HIDE-PASSWORD": "Nascondi password"
     },
     "MESSAGES": {
       "USERNAME-REQUIRED": "Obbligatorio",
       "USERNAME-MIN": "Il nome utente deve essere lungo almeno {{ minLength }} caratteri.",
-      "PASSWORD-REQUIRED": "Immetti la password per accedere",
+      "PASSWORD-REQUIRED": "Immettere la password per accedere",
       "LOGIN-ERROR-CREDENTIALS": "Nome utente o password sconosciuti",
       "LOGIN-ERROR-PROVIDERS": "I provider non possono essere indefiniti",
-      "LOGIN-ERROR-CORS": "Eccezione CORS, controlla la configurazione del server",
+      "LOGIN-ERROR-CORS": "Eccezione CORS, controllare la configurazione del server",
       "LOGIN-ERROR-CSRF": "Eccezione CSRF, impostare \"disableCSRF\": true in app.config.json",
       "LOGIN-ECM-LICENSE": "Il repository Alfresco Content Services è in modalità di sola lettura",
       "SSO-WRONG-CONFIGURATION": "Server di autenticazione SSO non raggiungibile"
@@ -424,11 +443,11 @@
     "ACCESSIBILITY": {
       "ACTIONS": "Azioni",
       "SELECT_ALL": "Seleziona tutto",
-      "SELECT_FILE": "Selezionare un file",
+      "SELECT_FILE": "Seleziona file",
       "SELECTED": "Selezionato",
-      "ROW_SELECTION": "Premi Spazio per attivare/disattivare la selezione della riga",
-      "SORT_ASCENDING": "Ascendente",
-      "SORT_DESCENDING": "Discendente",
+      "ROW_SELECTION": "Premere Spazio per attivare/disattivare la selezione della riga",
+      "SORT_ASCENDING": "Crescente",
+      "SORT_DESCENDING": "Decrescente",
       "SORT_NONE": "Nessuno",
       "SORT_DEFAULT": "Ordinabile",
       "SORT_ASCENDING_BY": "Ordine crescente per {{ string }}",
@@ -441,7 +460,7 @@
       "EMPTY_HEADER": "Intestazione vuota",
       "RESIZE_COLUMN": "Ridimensiona colonna {{ column }}. Utilizzare i tasti freccia per regolare la larghezza, Maiusc per passi più grandi.",
       "COLUMN_WIDTH_CHANGED": "Larghezza colonna {{ column }}: {{ width }} pixel",
-      "DRAG_DROP_HINTS": "Puoi premere Maiusc + Freccia Su per avviare il trascinamento, Maiusc + Freccia Giù per rilasciare, Maiusc + Freccia Destra per cambiare l'area di rilascio ed Esc per annullare."
+      "DRAG_DROP_HINTS": "È possibile premere Maiusc + Freccia Su per avviare il trascinamento, Maiusc + Freccia Giù per rilasciare, Maiusc + Freccia Destra per cambiare l'area di rilascio ed Esc per annullare."
     },
     "FILE_TYPE": {
       "DOCUMENT": "Documento",
@@ -473,10 +492,10 @@
   "USER_PROFILE": {
     "LABELS": {
       "ECM": {
-        "JOB_TITLE": "Professione"
+        "JOB_TITLE": "Qualifica"
       },
       "BPM": {
-        "TENANT": "Proprietario"
+        "TENANT": "Tenant"
       },
       "MY_PROFILE": "Il mio profilo"
     },
@@ -523,7 +542,7 @@
       "PAGE_SELECTOR_LABEL": "Selettore pagina"
     },
     "LOADING": "Caricamento in corso",
-    "UNKNOWN_FORMAT": "Impossibile caricare l'anteprima. Tipo di file non supportato o errore di caricamento. Prova ad aggiornare la pagina.",
+    "UNKNOWN_FORMAT": "Impossibile caricare l'anteprima. Tipo di file non supportato o errore di caricamento. Provare ad aggiornare la pagina.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Pagina {{ pageNum }}"
@@ -564,7 +583,7 @@
     },
     "404": {
       "TITLE": "Si è verificato un errore.",
-      "DESCRIPTION": "Impossibile trovare la pagina.",
+      "DESCRIPTION": "Impossibile trovare la pagina cercata.",
       "SECONDARY_BUTTON": {
         "TEXT": ""
       },
@@ -604,7 +623,7 @@
     },
     "504": {
       "TITLE": "Si è verificato un errore.",
-      "DESCRIPTION": "Time out del server. Riprovare o contattare il supporto IT [504].",
+      "DESCRIPTION": "Timeout del server. Riprovare o contattare il supporto IT [504].",
       "SECONDARY_BUTTON": {
         "TEXT": ""
       },
@@ -632,7 +651,7 @@
         "ID": "ID",
         "NAME": "Nome",
         "VERSION": "Versione",
-        "VENDOR": "Venditore",
+        "VENDOR": "Fornitore",
         "LICENSE": "Licenza",
         "RUNTIME": "Runtime",
         "DESCRIPTION": "Descrizione"
@@ -675,7 +694,7 @@
     }
   },
   "ADF_DROPDOWN": {
-    "LOADING": "Caricamento in corso...",
+    "LOADING": "Caricamento...",
     "SELECTION_ARIA_LABEL": "{{placeholder}} casella combinata {{selectedOption}}"
   },
   "INFO_DRAWER": {
@@ -694,7 +713,7 @@
   "SESSION_TIMEOUT": {
     "TITLE": "Stai ancora lavorando?",
     "MESSAGE": "La sessione terminerà tra {{seconds}} secondi a causa dell'inattività.",
-    "LOG_OUT": "Disconnetti",
+    "LOG_OUT": "Esci",
     "CONTINUE_WORKING": "Continua a lavorare"
   }
 }

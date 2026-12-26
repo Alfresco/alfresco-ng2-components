@@ -757,9 +757,9 @@
   },
   "NODE_FAVORITE_DIRECTIVE": {
     "MESSAGES": {
-      "NODE_ADDED": "تمت الإضافة {{ name }} إلى المفضلة",
+      "NODE_ADDED": "تمت إضافة {{ name }} إلى المفضلة",
       "NODES_ADDED": "تمت إضافة {{ number }} العناصر إلى المفضلة",
-      "NODE_REMOVED": "تمت الإزالة {{ name }} من المفضلة",
+      "NODE_REMOVED": "تمت إزالة {{ name }} من المفضلة",
       "NODES_REMOVED": "تمت إزالة {{ number }} عناصر من المفضلة"
     }
   }

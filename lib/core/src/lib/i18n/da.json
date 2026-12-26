@@ -38,7 +38,19 @@
       "WIDGET_UNSUPPORTED": "Dette felt kan ikke vises: feltypen {{ type }} er ikke tilgængelig.",
       "WIDGET_LOAD_FAILED": "Dette felt kan ikke vises: feltypen {{ type }} kunne ikke indlæses.",
       "EXPAND_GROUP": "Udvid {{ name }}",
-      "COLLAPSE_GROUP": "Skjul {{ name }}"
+      "COLLAPSE_GROUP": "Skjul {{ name }}",
+      "DATE_TIME_PICKER": {
+        "OPEN": "Åbn kalender",
+        "TITLE": "Vælg dato og klokkeslæt",
+        "HOURS": "Timer",
+        "HOURS_VALUE": "{{ value }} timer",
+        "MINUTES": "Minutter",
+        "MINUTES_VALUE": "{{ value }} minutter",
+        "AM": "AM",
+        "PM": "PM",
+        "OK": "OK",
+        "CANCEL": "Annuller"
+      }
     },
     "START_FORM": {
       "TITLE": "Startformular"
@@ -153,6 +165,11 @@
         "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "Slå menu til/fra"
       }
     },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
+      }
+    },
     "FILE_SIZE": {
       "BYTES": "Byte",
       "KB": "KB",
@@ -174,7 +191,9 @@
       "ITEMS_RANGE": "Viser {{ range }} af {{ total }}",
       "ITEMS_PER_PAGE": "Elementer pr. side",
       "CURRENT_PAGE": "Side {{ number }}",
-      "TOTAL_PAGES": "af {{ total }}"
+      "TOTAL_PAGES": "af {{ total }}",
+      "ONE_ITEM_FOUND": "1 resultat fundet",
+      "TOTAL_ITEMS_FOUND": "{{ totalItems }} resultater fundet"
     },
     "DIALOG": {
       "DOWNLOAD_ZIP": {

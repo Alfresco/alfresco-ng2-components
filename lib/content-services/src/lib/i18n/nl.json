@@ -42,7 +42,7 @@
     }
   },
   "ADF_VERSION_COMPARISON": {
-    "CURRENT_VERSION": "Huidige",
+    "CURRENT_VERSION": "Huidig",
     "NEW_VERSION": "Nieuw",
     "ACCESSIBILITY": {
       "ICON_TEXT": "Itemtype {{ type }}",
@@ -55,8 +55,8 @@
     },
     "NO_PERMISSION": "U hebt geen rechten voor het weergeven van dit bestand of deze map.",
     "LAYOUT": {
-      "CREATED": "Gemaakt",
-      "CREATED_BY": "Gemaakt door",
+      "CREATED": "Aangemaakt",
+      "CREATED_BY": "Aangemaakt door",
       "THUMBNAIL": "Miniatuur",
       "NAME": "Naam",
       "LOCATION": "Locatie",
@@ -74,10 +74,10 @@
       "REMOVE": "Verwijderen",
       "DOWNLOAD": "Downloaden"
     },
-    "LOADER_LABEL": "Lader lijst met documenten",
+    "LOADER_LABEL": "Lader voor lijst met documenten",
     "FILE_AUTO_DOWNLOAD_DIALOG": {
-      "HEADER": "Voorbeeld laden reageert niet",
-      "LABEL": "Download om dit document te bekijken of annuleer om door te gaan zonder voorbeeld.",
+      "HEADER": "Laden van voorvertoning reageert niet",
+      "LABEL": "Download om dit document te bekijken of annuleer om door te gaan zonder voorvertoning.",
       "ACTIONS": {
         "CANCEL": "Annuleren",
         "DOWNLOAD": "Downloaden"
@@ -102,7 +102,7 @@
     "ATTACH": "Bijvoegen",
     "CHOOSE_ITEM": "Selecteer content om bij te voegen vanuit '{{ name }}'",
     "COPY": "Kopiëren",
-    "LINK": "Link maken",
+    "LINK": "Koppeling maken",
     "COPY_ITEM": "'{{ name }}' kopiëren naar...",
     "LOCATION": "Locatie",
     "MOVE": "Verplaatsen",
@@ -113,7 +113,7 @@
     "SELECT_LIBRARY": "Selecteer een bibliotheek",
     "UPLOAD_BUTTON_SEARCH_WARNING_MESSAGE": "U kunt geen bestand uploaden terwijl een zoekopdracht wordt uitgevoerd",
     "UPLOAD_BUTTON_PERMISSION_WARNING_MESSAGE": "Gebruiker heeft geen rechten voor het uploaden van content naar de map",
-    "REPOSITORY": "Opslagplaats",
+    "REPOSITORY": "Repository",
     "UPLOAD_FROM_DEVICE": "Uploaden vanaf uw apparaat"
   },
   "OPERATION": {
@@ -146,7 +146,7 @@
     "TAGS_CREATOR": {
       "EXISTING_TAGS": "Bestaande tags:",
       "EXISTING_TAGS_SELECTION": "Selecteer een bestaande tag:",
-      "NO_TAGS_CREATED": "Geen tags gemaakt",
+      "NO_TAGS_CREATED": "Geen tags aangemaakt",
       "NO_EXISTING_TAGS": "Geen bestaande tags",
       "NO_EXISTING_TAGS_ANNOUNCEMENT": "Geen bestaande tags voor {{ wordTyped }}",
       "ONE_EXISTING_TAG_AVAILABLE": "Eén tag beschikbaar voor {{ wordTyped }}",
@@ -166,12 +166,12 @@
         "DELETE_TAG": "Tag verwijderen"
       },
       "TAGS_LOADING": "Tags laden",
-      "CREATE_TAGS_SUCCESS": "Tags zijn gemaakt"
+      "CREATE_TAGS_SUCCESS": "Tags zijn aangemaakt"
     }
   },
   "CATEGORIES_MANAGEMENT": {
     "CATEGORIES_TITLE": "Categorieën",
-    "NO_CATEGORIES_CREATED": "Geen categorieën gemaakt",
+    "NO_CATEGORIES_CREATED": "Geen categorieën aangemaakt",
     "NO_CATEGORIES_ASSIGNED": "Geen categorieën toegewezen",
     "UNASSIGN_CATEGORY": "Toewijzing van categorie voor {{ removeCategoryName }} ongedaan maken",
     "DELETE_CATEGORY": "Categorie verwijderen voor {{ removeCategoryName }}",
@@ -191,7 +191,7 @@
       "EMPTY_CATEGORY": "Categorienaam mag niet alleen uit spaties bestaan",
       "ALREADY_EXISTS": "Categorie bestaat al",
       "DUPLICATED_CATEGORY": "Categorie is al toegevoegd",
-      "CREATE_CATEGORIES": "Fout bij het maken van categorieën",
+      "CREATE_CATEGORIES": "Fout bij het maken van de categorieën",
       "EXISTING_CATEGORIES": "Sommige categorieën bestaan al",
       "SPECIAL_CHARACTERS": "Categorienaam mag geen verboden tekens bevatten",
       "ENDS_WITH_DOT": "Categorienaam mag niet eindigen met een punt"
@@ -218,12 +218,12 @@
       },
       "MESSAGE": {
         "TITLE": "Uploaden stoppen",
-        "TEXT": "Stop het uploaden en annuleer alle uploads in behandeling."
+        "TEXT": "Alle actieve en wachtende uploads stoppen en annuleren."
       }
     },
     "ARIA-LABEL": {
       "VERSION": "Bestandsversie {{ version }}",
-      "DIALOG": "Lijst uploaden",
+      "DIALOG": "Uploadlijst",
       "DIALOG_MAXIMIZE": "Uploaddialoogvenster maximaliseren",
       "DIALOG_MINIMIZE": "Uploaddialoogvenster minimaliseren",
       "DIALOG_CLOSE": "Uploaddialoogvenster sluiten",
@@ -294,7 +294,7 @@
       "ERROR": "Er is een probleem opgetreden tijdens het zoeken - probeer het opnieuw.",
       "WILL_CONTAIN": "Resultaten bevatten '{{searchTerm}}'",
       "COLUMNS": {
-        "NAME": "Getoonde naam",
+        "NAME": "Weergavenaam",
         "MODIFIED_BY": "Aangepast door",
         "MODIFIED_AT": "Aangepast op"
       }
@@ -342,12 +342,12 @@
         "SEARCH_FILTER": "Zoekfilterlijst",
         "OPTIONS-SELECTION": "Selectie van opties"
       },
-      "ANY": "Elk",
+      "ANY": "Alle",
       "PEOPLE": "Personen"
     },
     "FACET_FIELDS": {
       "MODIFIER_LABEL": "Aangepast door",
-      "CREATOR_LABEL": "Gemaakt door"
+      "CREATOR_LABEL": "Aangemaakt door"
     },
     "ICONS": {
       "ft_ic_raster_image": "Afbeeldingsbestand",
@@ -364,9 +364,9 @@
     },
     "DOCUMENT_LIST": {
       "COLUMNS": {
-        "DISPLAY_NAME": "Getoonde naam",
-        "CREATED_BY": "Gemaakt door",
-        "CREATED_ON": "Gemaakt"
+        "DISPLAY_NAME": "Weergavenaam",
+        "CREATED_BY": "Aangemaakt door",
+        "CREATED_ON": "Aangemaakt"
       },
       "ACTIONS": {
         "FOLDER": {
@@ -397,7 +397,7 @@
           "PLACEHOLDER": "Voer de naam in"
         },
         "TYPE": {
-          "TITLE": "Bevestig type",
+          "TITLE": "Type selecteren",
           "FOLDER": "Map",
           "DOCUMENT": "Document"
         },
@@ -409,22 +409,22 @@
           "HUGE": "Zeer groot"
         },
         "DATE": {
-          "TITLE": "Datum gemaakt (bereik)"
+          "TITLE": "Aanmaakdatum (bereik)"
         }
       }
     },
     "LOGICAL_SEARCH": {
       "MATCH_ALL": "ALLE",
-      "MATCH_ALL_LABEL": "Overeenkomen met AL deze woordgroepen",
+      "MATCH_ALL_LABEL": "Overeenkomen met AL deze woorden",
       "MATCH_ALL_HINT": "Resultaten komen overeen met alle woorden die hier zijn ingevoerd",
-      "MATCH_ANY": "WILLEKEURIG",
-      "MATCH_ANY_LABEL": "Overeenkomen met een WILLEKEURIGE woordgroep van deze woordgroepen",
+      "MATCH_ANY": "EEN",
+      "MATCH_ANY_LABEL": "Overeenkomen met EEN van deze woorden",
       "MATCH_ANY_HINT": "Resultaten komen overeen met een van de woorden die hier zijn ingevoerd",
       "MATCH_EXACT": "EXACT",
-      "MATCH_EXACT_LABEL": "Deze EXACTE ZINSNEDE matchen",
+      "MATCH_EXACT_LABEL": "Overeenkomen met deze EXACTE ZINSNEDE",
       "MATCH_EXACT_HINT": "Resultaten komen overeen met deze volledige zinsnede",
       "EXCLUDE": "UITSLUITEN",
-      "EXCLUDE_LABEL": "Deze woordgroepen UITSLUITEN",
+      "EXCLUDE_LABEL": "Deze woorden UITSLUITEN",
       "EXCLUDE_HINT": "Resultaten sluiten overeenkomsten met deze woorden uit"
     },
     "DATE_RANGE_ADVANCED": {
@@ -487,7 +487,7 @@
     }
   },
   "PERMISSION": {
-    "LACKOF": "U hebt geen {{permission}} rechten voor het {{action}} van {{type}}"
+    "LACKOF": "U hebt geen {{permission}}-rechten voor het {{action}} van {{type}}"
   },
   "METADATA": {
     "BASIC": {
@@ -499,9 +499,9 @@
       "MIMETYPE": "Mimetype",
       "SIZE": "Grootte",
       "CREATOR": "Maker",
-      "CREATED_DATE": "Datum gemaakt",
-      "MODIFIER": "Gewijzigd door",
-      "MODIFIED_DATE": "Datum gewijzigd",
+      "CREATED_DATE": "Aanmaakdatum",
+      "MODIFIER": "Aangepast door",
+      "MODIFIED_DATE": "Datum aangepast",
       "CONTENT_TYPE": "Contenttype",
       "TAGS": "Tags",
       "NO_TAGS_ADDED": "Er zijn momenteel geen tags toegevoegd",
@@ -509,7 +509,7 @@
       "SAVE_OR_DISCARD_CHANGES": "Sla wijzigingen op of negeer ze om door te gaan"
     },
     "SMART_FOLDER": {
-      "SELECT_TEMPLATE_DIALOG_TITLE": "Slim mapsjabloon selecteren",
+      "SELECT_TEMPLATE_DIALOG_TITLE": "Sjabloon voor slimme map selecteren",
       "TEMPLATES_FOLDER_NOT_FOUND": "De map Slimme mapsjablonen is niet gevonden"
     },
     "CONTENT_TYPE": {
@@ -529,7 +529,7 @@
     },
     "ERRORS": {
       "GENERIC": "Fout bij het bijwerken van de eigenschap",
-      "409": "Dubbele naam onderliggend element niet toegestaan [409]",
+      "409": "Dubbele naam van onderliggend element niet toegestaan [409]",
       "422": "Ongeldige eigenschapswaarde"
     }
   },
@@ -539,19 +539,19 @@
     "DESCRIPTION": "Klik op de onderstaande koppeling om deze te kopiëren naar het klembord.",
     "TITLE": "Koppeling om te delen",
     "SHARE-LINK": "Koppeling voor delen",
-    "SHARABLE-LINK-CREATED": "Deelbare koppeling is gemaakt",
+    "SHARABLE-LINK-CREATED": "Deelbare koppeling is aangemaakt",
     "PUBLIC-CONTENT": "Deze content is openbaar toegankelijk voor iedereen met deze koppeling",
     "LINK-WITH-EXPIRY-SETTINGS": "Nieuwe koppeling is gegenereerd met verloopinstellingen",
     "EXPIRES": "Verloopt op",
     "LINK-EXPIRY-DATE": "Verloopdatum koppeling",
-    "EXPIRATION-LABEL": "Vervaldatum. Voer de datum in met de notatie MM/DD/YYYY",
+    "EXPIRATION-LABEL": "Vervaldatum. Voer de datum in met de notatie MM/DD/JJJJ",
     "EXPIRATION-PLACEHOLDER": "MM/DD/JJJJ",
     "CLIPBOARD-MESSAGE": "Koppeling gekopieerd naar het klembord",
     "CLOSE": "Sluiten",
     "COPY_BUTTON_LABEL": "Koppeling kopiëren",
     "CONFIRMATION": {
       "DIALOG-TITLE": "Deze gedeelde koppeling verwijderen",
-      "MESSAGE": "Deze koppeling wordt verwijderd en er wordt een nieuwe koppeling gemaakt de volgende keer dat dit bestand wordt gedeeld",
+      "MESSAGE": "Deze koppeling wordt verwijderd en er wordt een nieuwe koppeling aangemaakt de volgende keer dat dit bestand wordt gedeeld",
       "CANCEL": "Annuleren",
       "REMOVE": "Verwijderen"
     },
@@ -578,7 +578,7 @@
       "BASE-DIALOG-TITLE": "Een groep of personen zoeken om toe te voegen...",
       "BASE_DIALOG_SCREEN_READER_TITLE": "Rechten voor gebruiker of groep toevoegen",
       "EVERYONE": "Iedereen",
-      "USER-GROUP-LIST": "Gebruiker of groepslijst",
+      "USER-GROUP-LIST": "Gebruikers- of groepslijst",
       "REMOVE_USER_GROUP": "Verwijderen"
     },
     "COLUMN": {
@@ -658,7 +658,7 @@
       }
     },
     "ROLE": {
-      "MANAGER": "Beheerder",
+      "MANAGER": "Manager",
       "COLLABORATOR": "Medewerker",
       "CONTRIBUTOR": "Bijdrager",
       "CONSUMER": "Consument",
@@ -693,7 +693,7 @@
   "BREADCRUMB": {
     "ARIA-LABEL": {
       "BREADCRUMB": "Navigatiepad",
-      "DROPDOWN": "Kruimelpadmenu openen voor {{folderName}}"
+      "DROPDOWN": "Navigatiepadmenu openen voor {{folderName}}"
     },
     "HEADER": {
       "SELECTED": "Geselecteerd ({{ count }})"
@@ -709,10 +709,10 @@
       "FIRST_LEVEL_LIBRARY": "Bibliotheek • Niveau 1",
       "NOT_FIRST_LEVEL": "Niveau {{ level }} • In {{ ancestorName }}",
       "CURRENT_LEVEL": "Al in deze map",
-      "CURRENT_LEVEL_ICON_LABEL": "Huidige",
+      "CURRENT_LEVEL_ICON_LABEL": "Huidig",
       "LIBRARY_CONTAINER_LEVEL": "Bestand/map kan niet worden verplaatst naar de lijst met bibliotheken.",
       "LIBRARY_CONTAINER_LEVEL_ICON_LABEL": "Niet beschikbaar",
-      "DROP_HINT": "Hier verplaatsen"
+      "DROP_HINT": "Hierheen verplaatsen"
     }
   },
   "NAME_COLUMN_LINK": {

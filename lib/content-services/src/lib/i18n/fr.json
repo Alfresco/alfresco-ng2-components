@@ -13,7 +13,7 @@
       "VIEW": "Afficher",
       "UPLOAD": {
         "TITLE": "Importer une nouvelle version",
-        "TOOLTIP": "Restriction : pour créer une nouvelle version d'un fichier vous devez importer un fichier du même nom",
+        "TOOLTIP": "Restriction : pour créer une nouvelle version d'un fichier, vous devez importer un fichier du même nom",
         "MAJOR": "changements majeurs ({{version}})",
         "MINOR": "changements mineurs ({{version}})",
         "COMMENT": "Laisser un commentaire",
@@ -24,7 +24,7 @@
     },
     "CONFIRM_DELETE": {
       "TITLE": "Supprimer la version",
-      "MESSAGE": "Les versions supprimées ne pourront pas être restaurées. Continuer ?",
+      "MESSAGE": "Les versions de fichier supprimées ne pourront pas être restaurées. Continuer ?",
       "YES_LABEL": "Oui",
       "NO_LABEL": "Non"
     },
@@ -57,13 +57,13 @@
     "LAYOUT": {
       "CREATED": "Créé",
       "CREATED_BY": "Créé par",
-      "THUMBNAIL": "Miniature",
+      "THUMBNAIL": "Vignette",
       "NAME": "Nom",
       "LOCATION": "Emplacement",
       "SIZE": "Taille",
       "DELETED_ON": "Supprimé",
       "DELETED_BY": "Supprimé par",
-      "STATUS": "Statut",
+      "STATUS": "État",
       "MODIFIED_ON": "Modifié",
       "MODIFIED_BY": "Modifié par",
       "SHARED_BY": "Partagé par",
@@ -111,9 +111,9 @@
     "SEARCH": "Rechercher",
     "SEARCH_RESULTS": "Résultats de la recherche",
     "SELECT_LIBRARY": "Sélectionnez une bibliothèque",
-    "UPLOAD_BUTTON_SEARCH_WARNING_MESSAGE": "Impossible d'importer un fichier pendant une recherche",
+    "UPLOAD_BUTTON_SEARCH_WARNING_MESSAGE": "Impossible d'importer un fichier tant qu'une recherche est en cours",
     "UPLOAD_BUTTON_PERMISSION_WARNING_MESSAGE": "L'utilisateur n'est pas autorisé à importer du contenu dans le dossier",
-    "REPOSITORY": "Entrepôt",
+    "REPOSITORY": "Référentiel",
     "UPLOAD_FROM_DEVICE": "Importer depuis votre appareil"
   },
   "OPERATION": {
@@ -129,7 +129,7 @@
     },
     "ERROR": {
       "CONFLICT": "Ce nom est déjà utilisé, choisissez-en un autre.",
-      "UNKNOWN": "L'action a échoué. Réessayez ou contactez le service informatique.",
+      "UNKNOWN": "L'action a échoué. Réessayez ou contactez votre équipe informatique.",
       "PERMISSION": "Vous n'avez pas le niveau d'accès requis pour cette opération."
     }
   },
@@ -172,7 +172,7 @@
   "CATEGORIES_MANAGEMENT": {
     "CATEGORIES_TITLE": "Catégories",
     "NO_CATEGORIES_CREATED": "Aucune catégorie créée",
-    "NO_CATEGORIES_ASSIGNED": "Aucune catégorie assignée",
+    "NO_CATEGORIES_ASSIGNED": "Aucune catégorie affectée",
     "UNASSIGN_CATEGORY": "Annuler l'attribution de la catégorie pour {{ removeCategoryName }}",
     "DELETE_CATEGORY": "Supprimer la catégorie pour {{ removeCategoryName }}",
     "EXISTING_CATEGORIES": "Catégories existantes :",
@@ -183,12 +183,12 @@
     "EXISTING_CATEGORIES_AVAILABLE": "{{ categoriesCount }} catégories existantes disponibles pour {{ wordTyped }}",
     "GENERIC_CREATE": "Créer : {{name}}",
     "NAME": "Nom de catégorie",
-    "LOADING": "Chargement en cours",
+    "LOADING": "Chargement",
     "NO_CATEGORIES_ADDED": "Aucune catégorie n’est actuellement ajoutée",
     "ERRORS": {
       "NOT_FOUND": "Catégories non trouvées",
       "REQUIRED": "Le nom de la catégorie est obligatoire",
-      "EMPTY_CATEGORY": "Le nom de la catégorie ne peut pas contenir que des espaces",
+      "EMPTY_CATEGORY": "Le nom de la catégorie ne peut pas contenir uniquement des espaces",
       "ALREADY_EXISTS": "La catégorie existe déjà",
       "DUPLICATED_CATEGORY": "La catégorie est déjà ajoutée",
       "CREATE_CATEGORIES": "Erreur lors de la création des catégories",
@@ -286,7 +286,7 @@
     "INPUT": {
       "LABEL": "Rechercher",
       "PLACEHOLDER": "Requête de recherche",
-      "ARIA-LABEL": "Rechercher"
+      "ARIA-LABEL": "Champ de recherche"
     },
     "RESULTS": {
       "SUMMARY": "{{numResults}} résultat(s) trouvé(s) pour {{searchTerm}}",
@@ -302,20 +302,20 @@
     "FILTER": {
       "ACTIONS": {
         "SEARCH": "Rechercher",
-        "CLEAR": "Supprimer",
+        "CLEAR": "Effacer",
         "APPLY": "Appliquer",
-        "CLEAR-ALL": "Supprimer tout",
+        "CLEAR-ALL": "Tout effacer",
         "SHOW-MORE": "Afficher plus",
         "SHOW-LESS": "Afficher moins",
         "ADD_OPTION": "Ajouter une option..."
       },
       "BUTTONS": {
         "CLOSE": "Fermer",
-        "CLEAR": "Supprimer",
+        "CLEAR": "Effacer",
         "REMOVE": "Supprimer",
         "APPLY": "Appliquer",
         "CLEAR-ALL": {
-          "LABEL": "Supprimer tout",
+          "LABEL": "Tout effacer",
           "TOOLTIP": "Toutes les sélections seront supprimées"
         },
         "RESET-ALL": {
@@ -325,17 +325,17 @@
       },
       "RANGE": {
         "FROM": "De",
-        "TO": "A",
+        "TO": "À",
         "FROM-DATE": "De",
-        "TO-DATE": "A"
+        "TO-DATE": "À"
       },
       "VALIDATION": {
         "REQUIRED-VALUE": "Valeur requise",
         "NO-DAYS": "Aucun jour sélectionné.",
         "INVALID-FORMAT": "Format non valide",
-        "INVALID-DATE": "Date non valide. La date doit être au format '{{ requiredFormat }}'",
+        "INVALID-DATE": "Date non valide. La date doit être au format « {{ requiredFormat }} »",
         "BEYOND-MAX-DATE": "La date est postérieure à la date maximum.",
-        "INVALID-DATETIME": "Date et heure incorrectes. La date et l'heure doivent être au format '{{ requiredFormat }}'",
+        "INVALID-DATETIME": "Date et heure incorrectes. La date et l'heure doivent être au format « {{ requiredFormat }} »",
         "BEYOND-MAX-DATETIME": "La date et l'heure sont postérieures à la limite autorisée."
       },
       "ARIA-LABEL": {
@@ -385,19 +385,19 @@
     },
     "UNKNOWN_CONFIGURATION": "Configuration inconnue",
     "SEARCH_HEADER": {
-      "TITLE": "Filtre",
+      "TITLE": "Filtrer",
       "TYPE": "Type",
       "FILTER_BY": "Filtrer par {{ category }}",
       "ACTIVE_FILTER": "Filtre actif",
-      "CLEAR": "Supprimer",
+      "CLEAR": "Effacer",
       "APPLY": "Appliquer",
       "FILTERS": {
         "NAME": {
           "TITLE": "Nom",
-          "PLACEHOLDER": "Saisir le nom"
+          "PLACEHOLDER": "Entrer le nom"
         },
         "TYPE": {
-          "TITLE": "Cocher le type",
+          "TITLE": "Sélectionner le type",
           "FOLDER": "Dossier",
           "DOCUMENT": "Document"
         },
@@ -415,10 +415,10 @@
     },
     "LOGICAL_SEARCH": {
       "MATCH_ALL": "TOUT",
-      "MATCH_ALL_LABEL": "Associez TOUS ces mots",
+      "MATCH_ALL_LABEL": "Correspondre à TOUS ces mots",
       "MATCH_ALL_HINT": "Les résultats correspondront à tous les mots saisis ici",
       "MATCH_ANY": "N'IMPORTE LEQUEL",
-      "MATCH_ANY_LABEL": "Associez N'IMPORTE LEQUEL de ces mots",
+      "MATCH_ANY_LABEL": "Correspondre à N'IMPORTE LEQUEL de ces mots",
       "MATCH_ANY_HINT": "Les résultats correspondront à n'importe lequel des mots saisis ici",
       "MATCH_EXACT": "EXACT",
       "MATCH_EXACT_LABEL": "Correspondre à cette PHRASE EXACTE",
@@ -430,7 +430,7 @@
     "DATE_RANGE_ADVANCED": {
       "OPTIONS": {
         "ANYTIME": "À tout moment",
-        "IN_LAST": "Dans le / la (les) dernier(s) / dernière(s)",
+        "IN_LAST": "Au cours des derniers",
         "BETWEEN": "Entre"
       },
       "IN_LAST_LABELS": {
@@ -461,7 +461,7 @@
         }
       },
       "ARIA_LABEL": {
-        "NUMBER_INPUT": "Entrée de numéro"
+        "NUMBER_INPUT": "Saisie de nombre"
       }
     },
     "SEARCH_PROPERTIES": {
@@ -503,7 +503,7 @@
       "MODIFIER": "Modificateur",
       "MODIFIED_DATE": "Date de modification",
       "CONTENT_TYPE": "Type de contenu",
-      "TAGS": "Balises",
+      "TAGS": "Tags",
       "NO_TAGS_ADDED": "Aucun tag n’est actuellement ajouté",
       "NO_ITEMS_MESSAGE": "Aucun {{ groupTitle }} n’est actuellement ajouté",
       "SAVE_OR_DISCARD_CHANGES": "Enregistrer ou rejeter les modifications pour continuer"
@@ -518,7 +518,7 @@
         "DESCRIPTION": "Si vous modifiez le type de contenu, certaines propriétés et métadonnées stockées seront ajoutées de manière permanente au document.",
         "CONFIRM": "Voulez-vous vraiment modifier le type de contenu ?",
         "CANCEL": "Annuler",
-        "APPLY": "Enregistrer les modif.",
+        "APPLY": "ENREGISTRER LES MODIFICATIONS",
         "VIEW_DETAILS": "Afficher les détails",
         "PROPERTY": {
           "NAME": "Nom",
@@ -544,7 +544,7 @@
     "LINK-WITH-EXPIRY-SETTINGS": "Un nouveau lien a été généré avec des paramètres d'expiration",
     "EXPIRES": "Expire le",
     "LINK-EXPIRY-DATE": "Date d'expiration du lien",
-    "EXPIRATION-LABEL": "Date d’expiration. Saisissez la date au format MM/DD/YYYY",
+    "EXPIRATION-LABEL": "Date d’expiration. Saisissez la date au format MM/JJ/AAAA",
     "EXPIRATION-PLACEHOLDER": "MM/JJ/AAAA",
     "CLIPBOARD-MESSAGE": "Lien copié dans le Presse-papiers",
     "CLOSE": "Fermer",
@@ -576,7 +576,7 @@
       "ADD-ACTION": "Ajouter",
       "CLOSE-ACTION": "Annuler",
       "BASE-DIALOG-TITLE": "Rechercher un groupe ou une personne à ajouter...",
-      "BASE_DIALOG_SCREEN_READER_TITLE": "Ajouter une permission utilisateur ou groupe",
+      "BASE_DIALOG_SCREEN_READER_TITLE": "Ajouter des droits d'accès utilisateur ou groupe",
       "EVERYONE": "Tout le monde",
       "USER-GROUP-LIST": "Liste des utilisateurs ou des groupes",
       "REMOVE_USER_GROUP": "Supprimer"
@@ -658,14 +658,14 @@
       }
     },
     "ROLE": {
-      "MANAGER": "Gestionnaire",
+      "MANAGER": "Responsable",
       "COLLABORATOR": "Collaborateur",
       "CONTRIBUTOR": "Contributeur",
       "CONSUMER": "Lecteur",
       "NONE": "N'est pas un membre"
     },
     "VISIBILITY": {
-      "PRIVATE": "Liste privée",
+      "PRIVATE": "Privé",
       "PUBLIC": "Public",
       "MODERATED": "Modéré"
     },
@@ -676,15 +676,15 @@
       "GENERIC": "Un problème est survenu",
       "EXISTENT_SITE": "Cet ID de bibliothèque est indisponible. Essayez avec un autre ID de bibliothèque.",
       "CONFLICT": "Cet ID de bibliothèque est déjà utilisé. Vérifiez la corbeille.",
-      "ID_TOO_LONG": "L'URL doit contenir 72 caractères maximum",
+      "ID_TOO_LONG": "Le nom d'URL doit contenir 72 caractères maximum",
       "DESCRIPTION_TOO_LONG": "La description doit contenir 512 caractères maximum",
       "TITLE_TOO_LONG": "Le titre doit contenir 256 caractères maximum",
       "TITLE_TOO_SHORT": "Le titre doit comporter au moins 2 caractères",
       "ILLEGAL_CHARACTERS": "Utilisez uniquement des chiffres et des lettres",
       "ONLY_SPACES": "Un nom de bibliothèque ne peut pas contenir uniquement des espaces",
       "LIBRARY_UPDATE_ERROR": "Une erreur est survenue pendant la mise à jour des propriétés de la bibliothèque",
-      "NAME_REQUIRED": "Le nom de la bibliothèque est obligatoire.",
-      "ID_REQUIRED": "L'ID de la bibliothèque est obligatoire."
+      "NAME_REQUIRED": "Le nom de la bibliothèque est obligatoire",
+      "ID_REQUIRED": "L'ID de la bibliothèque est obligatoire"
     },
     "SUCCESS": {
       "LIBRARY_UPDATED": "Les propriétés de la bibliothèque ont été mises à jour"
@@ -692,11 +692,11 @@
   },
   "BREADCRUMB": {
     "ARIA-LABEL": {
-      "BREADCRUMB": "Navigation Fil d’Ariane",
-      "DROPDOWN": "Afficher le fil d’Ariane pour {{folderName}}"
+      "BREADCRUMB": "Navigation du fil d’Ariane",
+      "DROPDOWN": "Ouvrir le menu du fil d’Ariane pour {{folderName}}"
     },
     "HEADER": {
-      "SELECTED": "({{ count }}) sélectionnés"
+      "SELECTED": "Sélectionné ({{ count }})"
     },
     "COMPACT_MENU": {
       "OPEN_COMPACT_BREADCRUMB_BUTTON": "Dossiers parents ({{ parentsCounter }})",
@@ -709,7 +709,7 @@
       "FIRST_LEVEL_LIBRARY": "Bibliothèque • Niveau 1",
       "NOT_FIRST_LEVEL": "Niveau {{ level }} • Dans {{ ancestorName }}",
       "CURRENT_LEVEL": "Déjà dans ce dossier",
-      "CURRENT_LEVEL_ICON_LABEL": "Actuel",
+      "CURRENT_LEVEL_ICON_LABEL": "Actuelle",
       "LIBRARY_CONTAINER_LEVEL": "Le fichier/dossier ne peut pas être déplacé vers la liste des bibliothèques.",
       "LIBRARY_CONTAINER_LEVEL_ICON_LABEL": "Indisponible",
       "DROP_HINT": "Déplacer ici"
@@ -728,7 +728,7 @@
       "TITLE": "Personnaliser les propriétés",
       "DESCRIPTION": "Gérer les propriétés associées au(x) fichier(s) sélectionné(s). Choisir parmi les aspects de propriétés répertoriés ci-dessous pour afficher et appliquer des métadonnées et fonctionnalités supplémentaires",
       "RESET": "Réinitialiser",
-      "CLEAR": "Supprimer",
+      "CLEAR": "Effacer",
       "CANCEL": "Annuler",
       "APPLY": "Appliquer",
       "OVER-TABLE-MESSAGE": "Sélectionner les aspects des propriétés",
@@ -757,10 +757,10 @@
   },
   "NODE_FAVORITE_DIRECTIVE": {
     "MESSAGES": {
-      "NODE_ADDED": "Ajout de {{ name }} aux favoris",
+      "NODE_ADDED": "{{ name }} ajouté aux favoris",
       "NODES_ADDED": "{{ number }} éléments ajoutés aux favoris",
-      "NODE_REMOVED": "Suppression de {{ name }} des favoris",
-      "NODES_REMOVED": "{{ number }} éléments supprimés des favoris"
+      "NODE_REMOVED": "{{ name }} retiré des favoris",
+      "NODES_REMOVED": "{{ number }} éléments retirés des favoris"
     }
   }
 }
