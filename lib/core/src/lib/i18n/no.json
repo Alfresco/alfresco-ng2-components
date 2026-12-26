@@ -38,7 +38,19 @@
       "WIDGET_UNSUPPORTED": "Dette feltet kan ikke vises: felttypen {{ type }} er ikke tilgjengelig.",
       "WIDGET_LOAD_FAILED": "Dette feltet kan ikke vises: felttypen {{ type }} kunne ikke lastes.",
       "EXPAND_GROUP": "Utvid {{ name }}",
-      "COLLAPSE_GROUP": "Skjul {{ name }}"
+      "COLLAPSE_GROUP": "Skjul {{ name }}",
+      "DATE_TIME_PICKER": {
+        "OPEN": "Åpne kalender",
+        "TITLE": "Velg dato og klokkeslett",
+        "HOURS": "Timer",
+        "HOURS_VALUE": "{{ value }} timer",
+        "MINUTES": "Minutter",
+        "MINUTES_VALUE": "{{ value }} minutter",
+        "AM": "AM",
+        "PM": "PM",
+        "OK": "OK",
+        "CANCEL": "Avbryt"
+      }
     },
     "START_FORM": {
       "TITLE": "Start skjema"
@@ -153,6 +165,11 @@
         "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "Bytt meny"
       }
     },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
+      }
+    },
     "FILE_SIZE": {
       "BYTES": "Byte",
       "KB": "KB",
@@ -174,7 +191,9 @@
       "ITEMS_RANGE": "Vis {{ range }} av {{ total }}",
       "ITEMS_PER_PAGE": "Elementer per side",
       "CURRENT_PAGE": "Side {{ number }}",
-      "TOTAL_PAGES": "av {{ total }}"
+      "TOTAL_PAGES": "av {{ total }}",
+      "ONE_ITEM_FOUND": "1 resultat funnet",
+      "TOTAL_ITEMS_FOUND": "{{ totalItems }} resultater funnet"
     },
     "DIALOG": {
       "DOWNLOAD_ZIP": {

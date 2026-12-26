@@ -15,16 +15,16 @@
       "ID": "ID",
       "INITIATOR": "Iniziatore",
       "STARTED_BY": "Avviato da",
-      "APP_NAME": "Nome applicazione",
-      "BUSINESS_KEY": "Chiave business",
+      "APP_NAME": "Nome dell’applicazione",
+      "BUSINESS_KEY": "Chiave di business",
       "DESCRIPTION": "Descrizione",
       "LAST_MODIFIED": "Ultima modifica",
       "PROCESS_NAME": "Nome processo",
-      "PROCESS_DEFINITION_NAME": "Nome definizione processo",
-      "PARENT_TASK_ID": "ID compito principale",
+      "PROCESS_DEFINITION_NAME": "Nome della definizione di processo",
+      "PARENT_TASK_ID": "ID attività principale",
       "PROCESS_DEF_ID": "ID definizione di processo",
-      "PROCESS_DEF_KEY": "Chiave di definizione processo",
-      "APP_VERSION": "Versione app"
+      "PROCESS_DEF_KEY": "Chiave della definizione di processo",
+      "APP_VERSION": "Versione dell'applicazione"
     },
     "ADF_CLOUD_START_PROCESS": {
       "BUTTON": "Avvia processo",
@@ -43,11 +43,11 @@
         "SELECT_PROCESS_DROPDOWN": "Pulsante del menu a discesa per la selezione del processo"
       },
       "ERROR": {
-        "LOAD_PROCESS_DEFS": "Impossibile caricare le definizioni di processo, verifica di disporre dell'accesso.",
-        "START": "Impossibile avviare nuova istanza di processo, verifica di disporre dell'accesso.",
+        "LOAD_PROCESS_DEFS": "Impossibile caricare le definizioni di processo, verificare di disporre dell'accesso.",
+        "START": "Impossibile avviare la nuova istanza di processo, verificare di disporre dell'accesso.",
         "OUTCOME_NOT_FOUND": "L'azione del modulo richiesta non è più disponibile.",
         "PROCESS_NAME_REQUIRED": "Nome processo obbligatorio",
-        "PROCESS_DEFINITION_REQUIRED": "Definizione processo obbligatoria",
+        "PROCESS_DEFINITION_REQUIRED": "La definizione di processo è obbligatoria",
         "MAXIMUM_LENGTH": "Lunghezza superata, massimo {{characters}} caratteri.",
         "SPACE_VALIDATOR": "Non può iniziare o terminare con uno spazio."
       }
@@ -57,13 +57,13 @@
   "ADF_CLOUD_TASK_LIST": {
     "START_TASK": {
       "FORM": {
-        "TITLE": "Avvia compito",
+        "TITLE": "Avvia attività",
         "LABEL": {
           "NAME": "Nome",
           "DESCRIPTION": "Descrizione",
           "ATTACHFORM": "Allega modulo",
           "ASSIGNEE": "Assegnatario",
-          "CANDIDATE_GROUP": "Gruppo candidati",
+          "CANDIDATE_GROUP": "Gruppo candidato",
           "DATE": "Seleziona data",
           "PRIORITY": "Priorità"
         },
@@ -74,14 +74,14 @@
       }
     },
     "PROPERTIES": {
-      "NAME": "Nome compito",
+      "NAME": "Nome attività",
       "ASSIGNEE": "Assegnatario",
       "ID": "ID",
       "STATUS": "Stato",
       "PRIORITY": "Priorità",
       "CREATED_DATE": "Data di creazione",
       "LAST_MODIFIED": "Ultima modifica",
-      "DUE_DATE": "Scadenza",
+      "DUE_DATE": "Data di scadenza",
       "CREATED": "Creato",
       "JSON_CELL": "Json",
       "COMPLETED_BY": "Completato da",
@@ -95,9 +95,9 @@
     },
     "LIST": {
       "MESSAGES": {
-        "TITLE": "Nessun compito trovato",
-        "SUBTITLE": "Crea un nuovo compito da trovare facilmente più tardi",
-        "NONE": "Nessun elenco compiti trovato"
+        "TITLE": "Nessuna attività trovata",
+        "SUBTITLE": "Crea una nuova attività da trovare facilmente più tardi",
+        "NONE": "Nessun elenco di attività trovato"
       }
     },
     "LOADING": "Caricamento in corso"
@@ -113,9 +113,9 @@
     }
   },
   "ADF_CLOUD_TASK_FILTERS": {
-    "MY_TASKS": "I miei compiti",
-    "QUEUED_TASKS": "Compiti in coda",
-    "COMPLETED_TASKS": "Compiti completati",
+    "MY_TASKS": "Le mie attività",
+    "QUEUED_TASKS": "Attività in coda",
+    "COMPLETED_TASKS": "Attività completate",
     "STATUS": {
       "ALL": "Tutti",
       "CREATED": "Creato",
@@ -125,14 +125,14 @@
       "COMPLETED": "Completato"
     },
     "DIRECTION": {
-      "ASCENDING": "Ascendente",
-      "DESCENDING": "Discendente"
+      "ASCENDING": "Crescente",
+      "DESCENDING": "Decrescente"
     }
   },
   "ADF_CLOUD_SERVICE_TASK_FILTERS": {
-    "ALL_SERVICE_TASKS": "Tutti i compiti del servizio",
-    "ERRORED_TASKS": "Compiti con errori",
-    "COMPLETED_TASKS": "Compiti completati",
+    "ALL_SERVICE_TASKS": "Tutte le attività di servizio",
+    "ERRORED_TASKS": "Attività con errori",
+    "COMPLETED_TASKS": "Attività completate",
     "STATUS": {
       "ALL": "Tutti",
       "STARTED": "Avviato",
@@ -153,8 +153,8 @@
       "COMPLETED": "Completato"
     },
     "DIRECTION": {
-      "ASCENDING": "Ascendente",
-      "DESCENDING": "Discendente"
+      "ASCENDING": "Crescente",
+      "DESCENDING": "Decrescente"
     }
   },
   "ADF_CLOUD_START_TASK": {
@@ -166,7 +166,7 @@
     }
   },
   "ADF_CLOUD_EDIT_TASK_FILTER": {
-    "TITLE": "Personalizza i filtri",
+    "TITLE": "Personalizza il filtro",
     "FILTER_NAME": "Nome filtro",
     "TOOL_TIP": {
       "SAVE": "Salva filtro",
@@ -175,7 +175,7 @@
     },
     "LABEL": {
       "APP_NAME": "ApplicationName",
-      "TASK_ID": "ID compito",
+      "TASK_ID": "ID attività",
       "PROCESS_DEF_NAME": "ProcessDefinitionName",
       "PROCESS_DEF_ID": "ProcessDefinitionId",
       "STATUS": "Stato",
@@ -222,7 +222,7 @@
     }
   },
   "ADF_CLOUD_EDIT_PROCESS_FILTER": {
-    "TITLE": "Personalizza i filtri",
+    "TITLE": "Personalizza il filtro",
     "FILTER_NAME": "Nome filtro",
     "LABEL": {
       "APP_NAME": "ApplicationName",
@@ -260,7 +260,7 @@
       "START_DATE": "Data di inizio",
       "END_DATE": "Data di fine",
       "ID": "ID",
-      "BUSINESS_KEY": "Chiave business"
+      "BUSINESS_KEY": "Chiave di business"
     },
     "ERROR": {
       "DATE": "Formato data GG/MM/AAAA",
@@ -302,25 +302,25 @@
   },
   "ADF_CLOUD_TASK_HEADER": {
     "BUTTON": {
-      "CLAIM": "Richiedi",
+      "CLAIM": "Prendi in carico",
       "RELEASE": "Rilascia"
     },
     "PROPERTIES": {
-      "TASK_NAME": "Compito",
+      "TASK_NAME": "Attività",
       "THUMBNAIL": "Miniatura",
       "DURATION": "Durata",
-      "PARENT_TASK_ID": "ID compito principale",
+      "PARENT_TASK_ID": "ID attività principale",
       "NAME": "Nome",
       "ASSIGNEE": "Assegnatario",
       "ASSIGNEE_DEFAULT": "Nessun assegnatario",
       "PRIORITY": "Priorità",
-      "DUE_DATE": "Scadenza",
+      "DUE_DATE": "Data di scadenza",
       "DUE_DATE_DEFAULT": "Nessuna data",
       "STATUS": "Stato",
       "CATEGORY": "Categoria",
       "CATEGORY_DEFAULT": "Nessuna categoria",
-      "PARENT_NAME": "Nome genitore",
-      "PARENT_NAME_DEFAULT": "Nessun genitore",
+      "PARENT_NAME": "Nome elemento principale",
+      "PARENT_NAME_DEFAULT": "Nessun elemento principale",
       "CREATED_BY": "Creato da",
       "CREATED": "Creato",
       "END_DATE": "Data di fine",
@@ -348,7 +348,7 @@
       "DESCRIPTION": "Descrizione",
       "DESCRIPTION_DEFAULT": "Nessuna descrizione",
       "STATUS": "Stato",
-      "BUSINESS_KEY": "Chiave business",
+      "BUSINESS_KEY": "Chiave di business",
       "INITIATOR": "Iniziatore",
       "START_DATE": "Avviato",
       "LAST_MODIFIED": "Aggiornato",
@@ -363,22 +363,22 @@
       "BUTTONS": {
         "COMPLETE": "Completa",
         "CANCEL": "Annulla",
-        "CLAIM": "Richiedi",
+        "CLAIM": "Prendi in carico",
         "UNCLAIM": "Rilascia"
       }
     },
     "ERROR": {
       "INVALID_DESTINATION_FOLDER_PATH": "Percorso cartella di destinazione non valido",
-      "DESTINATION_FOLDER_PATH_ERROR": "Il percorso di destinazione non è corretto o non esiste: eseguire il ripristino alla posizione -my-"
+      "DESTINATION_FOLDER_PATH_ERROR": "Il percorso di destinazione non è corretto o non esiste: ripristino alla posizione -my-"
     }
   },
   "ADF_CLOUD_FORM_COMPONENT": {
     "RETRIEVE_METADATA": "Compilazione automatica modulo"
   },
   "ADF_CLOUD_TASK_ASSIGNMENT_FILTER": {
-    "ASSIGNED_TO": "Assegnato a",
-    "CURRENT_USER": "Assegnato a me",
-    "UNASSIGNED": "Non assegnato",
+    "ASSIGNED_TO": "Assegnata a",
+    "CURRENT_USER": "Assegnata a me",
+    "UNASSIGNED": "Non assegnata",
     "NONE": "Nessuno",
     "CANDIDATE_GROUPS": "Elenco di gruppi candidati",
     "ASSIGNEE": "Assegnatario",

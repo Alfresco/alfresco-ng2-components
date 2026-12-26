@@ -38,7 +38,19 @@
       "WIDGET_UNSUPPORTED": "Det här fältet kan inte visas: fälttypen {{ type }} är inte tillgänglig.",
       "WIDGET_LOAD_FAILED": "Det här fältet kan inte visas: fälttypen {{ type }} kunde inte läsas in.",
       "EXPAND_GROUP": "Expandera {{ name }}",
-      "COLLAPSE_GROUP": "Komprimera {{ name }}"
+      "COLLAPSE_GROUP": "Komprimera {{ name }}",
+      "DATE_TIME_PICKER": {
+        "OPEN": "Öppna kalender",
+        "TITLE": "Välj datum och tid",
+        "HOURS": "Timmar",
+        "HOURS_VALUE": "{{ value }} timmar",
+        "MINUTES": "Minuter",
+        "MINUTES_VALUE": "{{ value }} minuter",
+        "AM": "FM",
+        "PM": "EM",
+        "OK": "OK",
+        "CANCEL": "Avbryt"
+      }
     },
     "START_FORM": {
       "TITLE": "Startformulär"
@@ -153,6 +165,11 @@
         "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "Växla meny"
       }
     },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
+      }
+    },
     "FILE_SIZE": {
       "BYTES": "Byte",
       "KB": "KB",
@@ -174,7 +191,9 @@
       "ITEMS_RANGE": "Visar {{ range }} av {{ total }}",
       "ITEMS_PER_PAGE": "Objekt per sida",
       "CURRENT_PAGE": "Sida {{ number }}",
-      "TOTAL_PAGES": "av {{ total }}"
+      "TOTAL_PAGES": "av {{ total }}",
+      "ONE_ITEM_FOUND": "1 resultat hittades",
+      "TOTAL_ITEMS_FOUND": "{{ totalItems }} resultat hittades"
     },
     "DIALOG": {
       "DOWNLOAD_ZIP": {

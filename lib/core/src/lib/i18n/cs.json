@@ -18,14 +18,14 @@
   "COMPLETE": "Dokončit",
   "CANCEL": "Zrušit",
   "CLAIM": "Převzít",
-  "UNCLAIM": "Vzdát se",
+  "UNCLAIM": "Uvolnit",
   "START PROCESS": "Zahájit proces",
   "DATA_LOADING": "Probíhá načítání dat",
   "CLOSE": "Zavřít",
   "NOTIFICATIONS": {
     "NO_MESSAGE": "Momentálně nemáte žádná oznámení.",
-    "UNREAD_MESSAGES": "Máte nepřečtená upozornění.",
-    "TITLE": "Upozornění",
+    "UNREAD_MESSAGES": "Máte nepřečtená oznámení.",
+    "TITLE": "Oznámení",
     "MARK_AS_READ": "Označit všechny jako přečtené",
     "SYSTEM": "Systém",
     "LOAD_MORE": "Načíst další",
@@ -38,10 +38,22 @@
       "WIDGET_UNSUPPORTED": "Toto pole nelze zobrazit: typ pole {{ type }} není k dispozici.",
       "WIDGET_LOAD_FAILED": "Toto pole nelze zobrazit: typ pole {{ type }} se nepodařilo načíst.",
       "EXPAND_GROUP": "Rozbalit {{ name }}",
-      "COLLAPSE_GROUP": "Sbalit {{ name }}"
+      "COLLAPSE_GROUP": "Sbalit {{ name }}",
+      "DATE_TIME_PICKER": {
+        "OPEN": "Otevřít kalendář",
+        "TITLE": "Vyberte datum a čas",
+        "HOURS": "Hodiny",
+        "HOURS_VALUE": "{{ value }} hodiny",
+        "MINUTES": "Minuty",
+        "MINUTES_VALUE": "{{ value }} minuty",
+        "AM": "dop.",
+        "PM": "odp.",
+        "OK": "OK",
+        "CANCEL": "Zrušit"
+      }
     },
     "START_FORM": {
-      "TITLE": "Spustit formulář"
+      "TITLE": "Formulář zahájení"
     },
     "PREVIEW": {
       "IMAGE_NOT_AVAILABLE": "Náhled není k dispozici",
@@ -58,10 +70,10 @@
       "UPLOAD": "Odeslat",
       "REQUIRED": "Povinné pole",
       "REST_API_FAILED": "Server {{ hostname }} není dosažitelný",
-      "VARIABLE_DROPDOWN_OPTIONS_FAILED": "Při načítání prvků rozevíracího seznamu došlo k problému. Kontaktujte administrátora.",
-      "DATA_TABLE_LOAD_FAILED": "Při načítání prvků tabulky došlo k problému. Kontaktujte administrátora.",
+      "VARIABLE_DROPDOWN_OPTIONS_FAILED": "Při načítání prvků rozevíracího seznamu došlo k problému. Kontaktujte správce.",
+      "DATA_TABLE_LOAD_FAILED": "Při načítání prvků tabulky došlo k problému. Kontaktujte správce.",
       "DATA_TABLE_EMPTY_CONTENT": "Nenalezena žádná data",
-      "EXTERNAL_PROPERTY_LOAD_FAILED": "Při načítání externí vlastnosti došlo k problému. Kontaktujte administrátora.",
+      "EXTERNAL_PROPERTY_LOAD_FAILED": "Při načítání externí vlastnosti došlo k problému. Kontaktujte správce.",
       "FILE_NAME": "Název souboru",
       "TITLE": "Označení",
       "NO_FILE_ATTACHED": "Není připojen žádný soubor",
@@ -153,6 +165,11 @@
         "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "Přepnout nabídku"
       }
     },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
+      }
+    },
     "FILE_SIZE": {
       "BYTES": "bajtů",
       "KB": "kB",
@@ -173,8 +190,10 @@
       },
       "ITEMS_RANGE": "Zobrazeno {{ range }} z {{ total }}",
       "ITEMS_PER_PAGE": "Položky na stránce",
-      "CURRENT_PAGE": "Str. {{ number }}",
-      "TOTAL_PAGES": "z {{ total }}"
+      "CURRENT_PAGE": "Stránka {{ number }}",
+      "TOTAL_PAGES": "z {{ total }}",
+      "ONE_ITEM_FOUND": "Nalezen 1 výsledek",
+      "TOTAL_ITEMS_FOUND": "Nalezené výsledky: {{ totalItems }}"
     },
     "DIALOG": {
       "DOWNLOAD_ZIP": {
@@ -193,11 +212,11 @@
       "UNSAVED_CHANGES": {
         "TITLE": "Neuložené změny",
         "DESCRIPTION": "Na této obrazovce máte neuložené změny. Opravdu chcete odejít bez uložení změn?",
-        "DISCARD_CHANGES_BUTTON": "Zrušit změny"
+        "DISCARD_CHANGES_BUTTON": "Zahodit změny"
       }
     },
     "BREADCRUMBS": {
-      "TITLE": "Popis cesty",
+      "TITLE": "Drobečková navigace",
       "SHOWALL": "Zobrazit vše"
     },
     "FILE_DIALOG": {
@@ -263,7 +282,7 @@
       "PARTIAL_SINGULAR": "Odstraněné položky: {{ success }}. Některé položky ({{ failed }}) se nepodařilo odstranit.",
       "PARTIAL_PLURAL": "Odstraněné položky: {{ success }}. Některé položky ({{ failed }}) se nepodařilo odstranit.",
       "ERROR_SINGULAR": "„{{ name }}“ nebylo možné odstranit",
-      "ERROR_PLURAL": "Některé položky ({{ number }}) nebylo možné odstranit"
+      "ERROR_PLURAL": "Počet položek, které nebylo možné odstranit: {{ number }}"
     },
     "CARDVIEW": {
       "KEYVALUEPAIRS": {
@@ -509,8 +528,8 @@
       "FIT_PAGE": "Přizpůsobit na stránku",
       "ROTATE": "Otočit",
       "CROP": "Oříznout",
-      "SAVE": "Uložit",
-      "CANCEL": "Zrušit",
+      "SAVE": "Uložit otočení nebo oříznutí",
+      "CANCEL": "Zrušit otočení nebo oříznutí",
       "RESET": "Resetovat",
       "THUMBNAILS": "Miniatury dokumentů",
       "THUMBNAILS_PANLEL_CLOSE": "Zavřít panel Miniatury",
@@ -543,7 +562,7 @@
   },
   "ERROR_CONTENT": {
     "UNKNOWN": {
-      "TITLE": "Došlo k problému.",
+      "TITLE": "Vyskytl se problém.",
       "DESCRIPTION": "Vypadá to, že se něco pokazilo.",
       "SECONDARY_BUTTON": {
         "TEXT": ""

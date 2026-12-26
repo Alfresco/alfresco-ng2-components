@@ -1,13 +1,13 @@
 {
   "DIALOG": {
-    "SAVE_MESSAGE": "Fai clic su Salva per aggiungere un rapporto con le impostazioni correnti all'elenco dei rapporti.",
+    "SAVE_MESSAGE": "Fare clic su Salva per aggiungere un report con le impostazioni correnti all'elenco dei report.",
     "EXPORT_MESSAGE": ""
   },
   "DATE-WIDGET": {
     "START-DATE": "Data di inizio",
     "END-DATE": "Data di fine",
     "MESSAGES": {
-      "START-DATE-REQUIRED": "Data di inizio richiesta",
+      "START-DATE-REQUIRED": "La data di inizio è obbligatoria",
       "START-LESS-THAN-END-DATE": "La data di inizio deve essere precedente alla data di fine"
     }
   },
@@ -15,31 +15,31 @@
     "APPS": {
       "TITLE": "Nessuna applicazione trovata",
       "SUBTITLE": "Creare una nuova applicazione per trovarla facilmente più tardi",
-      "TASK_APP_NAME": "Applicazione compiti"
+      "TASK_APP_NAME": "Applicazione attività"
     },
     "LIST": {
       "MESSAGES": {
-        "TITLE": "Nessun compito trovato",
-        "SUBTITLE": "Crea un nuovo compito da trovare facilmente più tardi",
-        "NONE": "Nessun elenco compiti trovato"
+        "TITLE": "Nessuna attività trovata",
+        "SUBTITLE": "Crea una nuova attività da trovare facilmente più tardi",
+        "NONE": "Nessun elenco di attività trovato"
       }
     },
     "PROPERTIES": {
-      "TASK_NAME": "Compito",
+      "TASK_NAME": "Attività",
       "THUMBNAIL": "Miniatura",
       "DURATION": "Durata",
-      "PARENT_TASK_ID": "ID compito principale",
-      "NAME": "Nome compito",
+      "PARENT_TASK_ID": "ID attività principale",
+      "NAME": "Nome attività",
       "ASSIGNEE": "Assegnatario",
       "ASSIGNEE_DEFAULT": "Nessun assegnatario",
       "PRIORITY": "Priorità",
-      "DUE_DATE": "Scadenza",
+      "DUE_DATE": "Data di scadenza",
       "DUE_DATE_DEFAULT": "Nessuna data",
       "STATUS": "Stato",
       "CATEGORY": "Categoria",
       "CATEGORY_DEFAULT": "Nessuna categoria",
-      "PARENT_NAME": "Nome genitore",
-      "PARENT_NAME_DEFAULT": "Nessun genitore",
+      "PARENT_NAME": "Nome elemento principale",
+      "PARENT_NAME_DEFAULT": "Nessun elemento principale",
       "CREATED_BY": "Creato da",
       "CREATED": "Creato",
       "END_DATE": "Data di fine",
@@ -61,9 +61,9 @@
         "INFO_DRAWER_TAB_ACTIVITY_TITLE": "Attività",
         "INFO_DRAWER_TAB_DETAILS_TITLE": "Dettagli",
         "ASSIGNEE": "Assegnatario",
-        "DUE": "In scadenza",
+        "DUE": "Scadenza",
         "FORM": "Modulo",
-        "PEOPLE": "Persone con cui è condiviso questo compito",
+        "PEOPLE": "Persone con cui è condivisa questa attività",
         "COMMENTS": "Commenti",
         "CHECKLIST": "Elenco di controllo",
         "INVOLVED_PEOPLE": "Persone coinvolte",
@@ -72,20 +72,20 @@
       },
       "BUTTON": {
         "COMPLETE": "Completa",
-        "CLAIM": "Richiedi",
+        "CLAIM": "Prendi in carico",
         "UNCLAIM": "Rilascia",
         "DRAG-ATTACHMENT": "Rilascia file da caricare",
         "UPLOAD-ATTACHMENT": "Carica allegato"
       },
       "MESSAGES": {
-        "NONE": "Nessun dettaglio compito trovato",
-        "CLAIM": "Fare clic su Richiedi per lavorare su questo compito"
+        "NONE": "Nessun dettaglio dell'attività trovato",
+        "CLAIM": "Fare clic su Prendi in carico per lavorare su questa attività"
       },
       "FORM": {
         "NONE": "Nessun modulo"
       },
       "DUE": {
-        "NONE": "Nessuna scadenza"
+        "NONE": "Nessuna data di scadenza"
       },
       "ASSIGNEE": {
         "NONE": "Nessun assegnatario"
@@ -104,26 +104,26 @@
       },
       "ERROR": {
         "TITLE": "Impossibile completare l'azione",
-        "DESCRIPTION": "Riprova o verifica di disporre dell'accesso.",
+        "DESCRIPTION": "Riprovare o verificare di disporre dell'accesso.",
         "CLOSE": "Chiudi"
       }
     },
     "FILTERS": {
       "MESSAGES": {
-        "NONE": "Nessun filtro compito selezionato"
+        "NONE": "Nessun filtro attività selezionato"
       },
       "DEFAULT": {
-        "MY_TASKS": "I miei compiti",
-        "OVERDUE_TASKS": "Compiti in ritardo",
-        "UNASSIGNED_TASKS": "Compiti non assegnati",
-        "COMPLETED_TASKS": "Compiti completati"
+        "MY_TASKS": "Le mie attività",
+        "OVERDUE_TASKS": "Attività scadute",
+        "UNASSIGNED_TASKS": "Attività non assegnate",
+        "COMPLETED_TASKS": "Attività completate"
       }
     },
     "START_TASK": {
-      "DEFAULT_NAME": "Compito predefinito",
-      "BUTTON": "Crea compito",
+      "DEFAULT_NAME": "La mia attività predefinita",
+      "BUTTON": "Crea attività",
       "FORM": {
-        "TITLE": "Avvia compito",
+        "TITLE": "Avvia attività",
         "LABEL": {
           "NONE": "Nessuno",
           "NAME": "Nome",
@@ -169,7 +169,7 @@
     },
     "STANDALONE_TASK": {
       "NO_FORM_MESSAGE": "Nessun modulo allegato",
-      "COMPLETE_TASK_MESSAGE": "Compito {{taskName}} completato",
+      "COMPLETE_TASK_MESSAGE": "Attività {{taskName}} completata",
       "COMPLETE_TASK_SUB_MESSAGE": "Nessun modulo da aggiungere"
     },
     "ATTACH_FORM": {
@@ -207,7 +207,7 @@
       "CREATED_BY": "Creato da",
       "CREATED_BY_DEFAULT": "Nessun assegnatario",
       "CREATED": "Creato",
-      "BUSINESS_KEY": "Chiave business",
+      "BUSINESS_KEY": "Chiave di business",
       "BUSINESS_KEY_DEFAULT": "Nessuno",
       "DESCRIPTION": "Descrizione",
       "DESCRIPTION_DEFAULT": "Nessuna descrizione",
@@ -218,7 +218,7 @@
       "REMOVE_CONTENT": "Rimuovi",
       "DOWNLOAD_CONTENT": "Scarica",
       "DOWNLOAD_AUDIT": "Scarica audit",
-      "VIEW_TASK": "Visualizza compito"
+      "VIEW_TASK": "Visualizza attività"
     },
     "DETAILS": {
       "LABELS": {
@@ -226,10 +226,10 @@
         "STARTED": "Avviato",
         "ENDED": "Terminato",
         "COMMENTS": "Commenti",
-        "START_FORM": "Modulo di inizio",
-        "TASKS_ACTIVE": "Compiti attivi",
-        "TASKS_COMPLETED": "Compiti completati",
-        "TASK_SUBTITLE": "Assegnato a {{user}}, creazione {{created}}",
+        "START_FORM": "Modulo iniziale",
+        "TASKS_ACTIVE": "Attività attive",
+        "TASKS_COMPLETED": "Attività completate",
+        "TASK_SUBTITLE": "Assegnata a {{user}}, creata {{created}}",
         "REFRESH": "Aggiorna"
       },
       "BUTTON": {
@@ -244,9 +244,9 @@
         "NONE": "Nessun dettaglio di processo trovato"
       },
       "TASKS": {
-        "NO_ACTIVE": "Nessun compito attualmente attivo",
-        "NO_COMPLETED": "Nessun compito già completato",
-        "TASK_DETAILS": "Dettagli compito",
+        "NO_ACTIVE": "Nessuna attività attualmente attiva",
+        "NO_COMPLETED": "Nessuna attività ancora completata",
+        "TASK_DETAILS": "Dettagli attività",
         "TASK_CLOSE": "Chiudi"
       },
       "COMMENTS": {
@@ -286,7 +286,7 @@
     "START_PROCESS": {
       "BUTTON": "Avvia processo",
       "NO_PROCESS_DEFINITIONS": "Impossibile avviare un processo poiché non vi sono definizioni di processo disponibili",
-      "NO_START_FORM": "Nessun modulo di inizio",
+      "NO_START_FORM": "Nessun modulo iniziale",
       "NO_PROCESS_DEF_SELECTED": "Nessuna definizione di processo selezionata",
       "FORM": {
         "LABEL": {
@@ -302,8 +302,8 @@
         }
       },
       "ERROR": {
-        "LOAD_PROCESS_DEFS": "Impossibile caricare le definizioni di processo, verifica di disporre dell'accesso.",
-        "START": "Impossibile avviare nuova istanza di processo, verifica di disporre dell'accesso.",
+        "LOAD_PROCESS_DEFS": "Impossibile caricare le definizioni di processo, verificare di disporre dell'accesso.",
+        "START": "Impossibile avviare la nuova istanza di processo, verificare di disporre dell'accesso.",
         "MAXIMUM_LENGTH": "Lunghezza superata, massimo {{characters}} caratteri.",
         "SPACE_VALIDATOR": "Non può iniziare o terminare con uno spazio.",
         "PROCESS_NAME_REQUIRED": "Nome processo obbligatorio."
@@ -328,9 +328,9 @@
   },
   "APP": {
     "DIALOG": {
-      "START": "Continuare",
+      "START": "Continua",
       "TITLE": "Seleziona un'applicazione di processo",
-      "LIST": "Elenco di applicazioni",
+      "LIST": "Elenco di applicazioni di processo",
       "ERROR": "Si è verificato un problema di connessione a Process Services"
     }
   },
@@ -339,7 +339,7 @@
       "LOGIN": "Accedi a \"{{ ecmHost }}\""
     },
     "ACTIONS": {
-      "LOGIN": "Login",
+      "LOGIN": "Accedi",
       "CANCEL": "Annulla",
       "CHOOSE": "Seleziona",
       "CHOOSE_ITEM": "Selezionare il contenuto da allegare da \"{{ name }}\""
@@ -348,17 +348,17 @@
   "ADF_TASK_FORM": {
     "EMPTY_FORM": {
       "SUBTITLE": "Allegare un modulo da visualizzare più tardi",
-      "COMPLETE-TASK-MESSAGE": "Compito {{taskName}} completato",
+      "COMPLETE-TASK-MESSAGE": "Attività {{taskName}} completata",
       "COMPLETE-TASK-SUB-MESSAGE": "Nessun modulo da aggiungere",
       "BUTTONS": {
         "COMPLETE": "Completa",
         "CANCEL": "Annulla",
-        "CLAIM": "Richiedi",
+        "CLAIM": "Prendi in carico",
         "UNCLAIM": "Rilascia"
       }
     },
     "COMPLETED_TASK": {
-      "TITLE": "Compito {{taskName}} completato",
+      "TITLE": "Attività {{taskName}} completata",
       "SUBTITLE": "Nessun modulo da aggiungere"
     }
   }

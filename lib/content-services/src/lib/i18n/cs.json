@@ -13,7 +13,7 @@
       "VIEW": "Zobrazit",
       "UPLOAD": {
         "TITLE": "Odeslat novou verzi",
-        "TOOLTIP": "Omezení: Pokud chcete vytvořit novou verzi souboru, musíte nahrát soubor se stejným názvem",
+        "TOOLTIP": "Omezení: Chcete-li vytvořit novou verzi souboru, musíte odeslat soubor se stejným názvem",
         "MAJOR": "větší změny ({{version}})",
         "MINOR": "vedlejší změny ({{version}})",
         "COMMENT": "Vložit komentář",
@@ -64,8 +64,8 @@
       "DELETED_ON": "Odstraněno",
       "DELETED_BY": "Odstranil(a)",
       "STATUS": "Stav",
-      "MODIFIED_ON": "Změněno",
-      "MODIFIED_BY": "Změnil(a)",
+      "MODIFIED_ON": "Upraveno",
+      "MODIFIED_BY": "Upravil(a)",
       "SHARED_BY": "Sdílel(a)",
       "LOAD_MORE": "Načíst další"
     },
@@ -74,7 +74,7 @@
       "REMOVE": "Odebrat",
       "DOWNLOAD": "Stáhnout"
     },
-    "LOADER_LABEL": "Loader seznamu dokumentů",
+    "LOADER_LABEL": "Indikátor načítání seznamu dokumentů",
     "FILE_AUTO_DOWNLOAD_DIALOG": {
       "HEADER": "Načítání náhledu neodpovídá",
       "LABEL": "Po stažení můžete zobrazit tento dokument, případně zvolte možnost zrušení, pokud chcete pokračovat bez náhledu.",
@@ -111,8 +111,8 @@
     "SEARCH": "Hledat",
     "SEARCH_RESULTS": "Výsledky hledání",
     "SELECT_LIBRARY": "Vybrat knihovnu",
-    "UPLOAD_BUTTON_SEARCH_WARNING_MESSAGE": "Soubor nelze nahrát, když probíhá hledání.",
-    "UPLOAD_BUTTON_PERMISSION_WARNING_MESSAGE": "Uživatel nemá oprávnění nahrávat obsah do složky.",
+    "UPLOAD_BUTTON_SEARCH_WARNING_MESSAGE": "Soubor nelze odeslat, dokud probíhá hledání.",
+    "UPLOAD_BUTTON_PERMISSION_WARNING_MESSAGE": "Uživatel nemá oprávnění odesílat obsah do složky.",
     "REPOSITORY": "Úložiště",
     "UPLOAD_FROM_DEVICE": "Odeslat z vašeho zařízení"
   },
@@ -176,7 +176,7 @@
     "UNASSIGN_CATEGORY": "Zrušit přiřazení kategorie pro {{ removeCategoryName }}",
     "DELETE_CATEGORY": "Odstranit kategorii pro {{ removeCategoryName }}",
     "EXISTING_CATEGORIES": "Existující kategorie:",
-    "SELECT_EXISTING_CATEGORY": "Vyberte existující kategorie:",
+    "SELECT_EXISTING_CATEGORY": "Vyberte existující kategorii:",
     "NO_EXISTING_CATEGORIES": "Žádné existující kategorie",
     "NO_EXISTING_CATEGORIES_ANNOUNCEMENT": "Žádné existující kategorie pro {{ wordTyped }}",
     "ONE_EXISTING_CATEGORY_AVAILABLE": "Jedna kategorie dostupná pro {{ wordTyped }}",
@@ -217,7 +217,7 @@
         "CONTINUE": "Ne"
       },
       "MESSAGE": {
-        "TITLE": "Zrušit odeslání",
+        "TITLE": "Zastavit odesílání",
         "TEXT": "Zastavit a zrušit všechna probíhající a čekající odesílání."
       }
     },
@@ -267,14 +267,14 @@
     },
     "ERRORS": {
       "GENERIC": "Odeslání se nezdařilo. Pokud problém přetrvá, obraťte se na oddělení IT.",
-      "500": "Interní chyba serveru. Pokus opakujte nebo se obraťte na podporu IT [500]",
-      "504": "Vypršel časový limit serveru. Pokus opakujte nebo se obraťte na podporu IT [504]",
+      "500": "Interní chyba serveru. Zkuste to znovu nebo se obraťte na podporu IT [500]",
+      "504": "Vypršel časový limit serveru. Zkuste to znovu nebo se obraťte na podporu IT [504]",
       "403": "Nedostatečná oprávnění pro odeslání do tohoto umístění [403]",
       "404": "Umístění pro odesílání položek již neexistuje [404]",
       "409": "Soubor se stejným názvem již existuje [409]"
     },
     "ARIA-LABEL": {
-      "ERROR": "Chyba při nahrávání"
+      "ERROR": "Chyba při odesílání"
     }
   },
   "SEARCH": {
@@ -295,8 +295,8 @@
       "WILL_CONTAIN": "Výsledky budou obsahovat '{{searchTerm}}'",
       "COLUMNS": {
         "NAME": "Zobrazované jméno",
-        "MODIFIED_BY": "Změnil(a)",
-        "MODIFIED_AT": "Upraveno k"
+        "MODIFIED_BY": "Upravil(a)",
+        "MODIFIED_AT": "Upraveno"
       }
     },
     "FILTER": {
@@ -346,7 +346,7 @@
       "PEOPLE": "Osoby"
     },
     "FACET_FIELDS": {
-      "MODIFIER_LABEL": "Změnil(a)",
+      "MODIFIER_LABEL": "Upravil(a)",
       "CREATOR_LABEL": "Vytvořil(a)"
     },
     "ICONS": {
@@ -544,8 +544,8 @@
     "LINK-WITH-EXPIRY-SETTINGS": "Byl vygenerován nový odkaz s nastavením vypršení platnosti",
     "EXPIRES": "Platnost vyprší k",
     "LINK-EXPIRY-DATE": "Datum vypršení platnosti odkazu",
-    "EXPIRATION-LABEL": "Datum vypršení platnosti. Zadejte datum ve formátu MM/DD/RRRR",
-    "EXPIRATION-PLACEHOLDER": "MM/DD/RRRR",
+    "EXPIRATION-LABEL": "Datum vypršení platnosti. Zadejte datum ve formátu MM/DD/YYYY",
+    "EXPIRATION-PLACEHOLDER": "MM/DD/YYYY",
     "CLIPBOARD-MESSAGE": "Odkaz zkopírován do schránky",
     "CLOSE": "Zavřít",
     "COPY_BUTTON_LABEL": "Zkopírovat odkaz",
@@ -577,7 +577,7 @@
       "CLOSE-ACTION": "Zrušit",
       "BASE-DIALOG-TITLE": "Vyhledejte skupinu nebo osoby, které chcete přidat...",
       "BASE_DIALOG_SCREEN_READER_TITLE": "Přidat oprávnění uživatele nebo skupiny",
-      "EVERYONE": "Každý",
+      "EVERYONE": "VŠICHNI",
       "USER-GROUP-LIST": "Seznam uživatelů nebo skupin",
       "REMOVE_USER_GROUP": "Odebrat"
     },

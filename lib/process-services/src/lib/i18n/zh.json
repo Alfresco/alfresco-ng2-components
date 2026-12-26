@@ -15,7 +15,7 @@
     "APPS": {
       "TITLE": "找不到应用程序",
       "SUBTITLE": "创建您想要今后轻松查找的新应用程序",
-      "TASK_APP_NAME": "任务 App"
+      "TASK_APP_NAME": "任务应用"
     },
     "LIST": {
       "MESSAGES": {
@@ -29,7 +29,7 @@
       "THUMBNAIL": "缩略图",
       "DURATION": "持续时间",
       "PARENT_TASK_ID": "父任务 ID",
-      "NAME": "名称",
+      "NAME": "任务名称",
       "ASSIGNEE": "被指派者",
       "ASSIGNEE_DEFAULT": "没有被指派者",
       "PRIORITY": "优先级",
@@ -45,7 +45,7 @@
       "END_DATE": "结束日期",
       "ID": "ID",
       "DESCRIPTION": "说明",
-      "DESCRIPTION_DEFAULT": "没有描述",
+      "DESCRIPTION_DEFAULT": "没有说明",
       "FORM_NAME": "表单名称",
       "FORM_NAME_DEFAULT": "无表单"
     },
@@ -64,7 +64,7 @@
         "DUE": "截止时间",
         "FORM": "表单",
         "PEOPLE": "与其共享该任务的人员",
-        "COMMENTS": "注释",
+        "COMMENTS": "评论",
         "CHECKLIST": "检查表",
         "INVOLVED_PEOPLE": "涉及人员",
         "ADD_PEOPLE": "添加人员和组",
@@ -72,14 +72,14 @@
       },
       "BUTTON": {
         "COMPLETE": "完成",
-        "CLAIM": "申领",
+        "CLAIM": "认领",
         "UNCLAIM": "释放",
         "DRAG-ATTACHMENT": "放置文件以上传",
         "UPLOAD-ATTACHMENT": "上传附件"
       },
       "MESSAGES": {
         "NONE": "未找到任务详情",
-        "CLAIM": "单击“申领”以处理此任务"
+        "CLAIM": "单击“认领”以处理此任务"
       },
       "FORM": {
         "NONE": "无表单"
@@ -98,7 +98,7 @@
         "DIALOG": {
           "TITLE": "新建勾选项",
           "CANCEL-BUTTON": "取消",
-          "ADD-BUTTON": "添加核对清单",
+          "ADD-BUTTON": "添加检查表",
           "PLACEHOLDER": "名称"
         }
       },
@@ -139,9 +139,9 @@
         },
         "ERROR": {
           "REQUIRED": "必填字段",
-          "DATE": "日期格式 (YYYY/MM/DD)",
+          "DATE": "日期格式 DD/MM/YYYY",
           "MAXIMUM_LENGTH": "超出长度，最多 {{characters}} 字符",
-          "MESSAGE": "使用其他值"
+          "MESSAGE": "输入其他值"
         }
       }
     },
@@ -180,17 +180,17 @@
   },
   "ADF_PROCESS_LIST": {
     "LIST": {
-      "TITLE": "找不到进程",
-      "SUBTITLE": "创建您想要今后轻松查找的新进程",
+      "TITLE": "找不到流程",
+      "SUBTITLE": "创建您想要今后轻松查找的新流程",
       "SUMMARY": "找到 {{total}} 个流程实例",
       "ERROR": "无法加载流程实例。请重试，或将以下信息告知 IT 团队：{{errorMessage}}"
     },
     "FILTERS": {
       "MESSAGES": {
-        "NONE": "未选择进程实例筛选器。"
+        "NONE": "未选择流程实例筛选器。"
       },
       "DEFAULT": {
-        "RUNNING": "运行",
+        "RUNNING": "运行中",
         "COMPLETED": "已完成",
         "ALL": "全部"
       }
@@ -207,10 +207,10 @@
       "CREATED_BY": "创建者",
       "CREATED_BY_DEFAULT": "没有被指派者",
       "CREATED": "创建时间",
-      "BUSINESS_KEY": "商业 Key",
+      "BUSINESS_KEY": "业务键",
       "BUSINESS_KEY_DEFAULT": "无",
       "DESCRIPTION": "说明",
-      "DESCRIPTION_DEFAULT": "没有描述",
+      "DESCRIPTION_DEFAULT": "没有说明",
       "ID": "ID"
     },
     "MENU_ACTIONS": {
@@ -225,9 +225,9 @@
         "STARTED_BY": "启动者",
         "STARTED": "已启动",
         "ENDED": "已结束",
-        "COMMENTS": "注释",
+        "COMMENTS": "评论",
         "START_FORM": "启动表单",
-        "TASKS_ACTIVE": "活动的任务",
+        "TASKS_ACTIVE": "活动任务",
         "TASKS_COMPLETED": "完成的任务",
         "TASK_SUBTITLE": "被指派给 {{user}}，已创建 {{created}}",
         "REFRESH": "刷新"
@@ -250,11 +250,11 @@
         "TASK_CLOSE": "关闭"
       },
       "COMMENTS": {
-        "ADD": "添加注释",
+        "ADD": "添加评论",
         "HEADER": "评论 ({{ count }})",
-        "NONE": "无注释",
+        "NONE": "无评论",
         "BUTTON": {
-          "ADD": "添加注释"
+          "ADD": "添加评论"
         },
         "ADD_DIALOG": {
           "TITLE": "新增评论",
@@ -262,7 +262,7 @@
             "MESSAGE": "消息"
           },
           "BUTTON": {
-            "ADD": "添加注释",
+            "ADD": "添加评论",
             "CANCEL": "取消"
           }
         }
@@ -286,8 +286,8 @@
     "START_PROCESS": {
       "BUTTON": "启动流程",
       "NO_PROCESS_DEFINITIONS": "无法启动流程，因为没有可用的流程定义",
-      "NO_START_FORM": "没有开始表单",
-      "NO_PROCESS_DEF_SELECTED": "没有选择进程定义",
+      "NO_START_FORM": "没有启动表单",
+      "NO_PROCESS_DEF_SELECTED": "没有选择流程定义",
       "FORM": {
         "LABEL": {
           "SELECT_APPLICATION": "选择应用程序",
@@ -306,7 +306,7 @@
         "START": "无法启动新流程实例，请确定您是否有访问权限。",
         "MAXIMUM_LENGTH": "超出长度，最多 {{characters}} 字符",
         "SPACE_VALIDATOR": "不能以空格开头或结尾。",
-        "PROCESS_NAME_REQUIRED": "流程名称是必需的。"
+        "PROCESS_NAME_REQUIRED": "流程名称为必填项。"
       }
     },
     "PROCESS-ATTACHMENT": {
@@ -329,8 +329,8 @@
   "APP": {
     "DIALOG": {
       "START": "继续",
-      "TITLE": "选择一个流程App",
-      "LIST": "流程  App 列表",
+      "TITLE": "选择一个流程应用",
+      "LIST": "流程应用列表",
       "ERROR": "连接到 Process Services 时出现问题"
     }
   },
@@ -353,7 +353,7 @@
       "BUTTONS": {
         "COMPLETE": "完成",
         "CANCEL": "取消",
-        "CLAIM": "申领",
+        "CLAIM": "认领",
         "UNCLAIM": "释放"
       }
     },

@@ -3,7 +3,7 @@
     "TITLE": "Analisi",
     "MESSAGES": {
       "UNKNOWN-WIDGET-TYPE": "Tipo widget sconosciuto",
-      "FILL-PARAMETER": "Scegli dalle opzioni del rapporto",
+      "FILL-PARAMETER": "Scegli dalle opzioni del report",
       "NO-DATA-FOUND": "Nessun dato trovato",
       "ZERO-DATA-FOUND": "Ci sono solo valori che valgono zero",
       "ICON-SETTING": "Impostazioni",
@@ -15,10 +15,10 @@
   "__KEY_REPORTING": {
     "DEFAULT-REPORTS": {
       "PROCESS-DEFINITION-OVERVIEW": {
-        "GENERAL-TABLE-TOTAL-PROCESS-DEFINITIONS": "Numero totale di definizioni del processo",
-        "GENERAL-TABLE-TOTAL-PROCESS-INSTANCES": "Numero totale di istanze del processo",
-        "GENERAL-TABLE-ACTIVE-PROCESS-INSTANCES": "Numero totale di istanze del processo attive",
-        "GENERAL-TABLE-COMPLETED-PROCESS-INSTANCES": "Numero totale di istanze del processo completate"
+        "GENERAL-TABLE-TOTAL-PROCESS-DEFINITIONS": "Numero totale di definizioni di processo",
+        "GENERAL-TABLE-TOTAL-PROCESS-INSTANCES": "Numero totale di istanze di processo",
+        "GENERAL-TABLE-ACTIVE-PROCESS-INSTANCES": "Numero totale di istanze di processo attive",
+        "GENERAL-TABLE-COMPLETED-PROCESS-INSTANCES": "Numero totale di istanze di processo completate"
       }
     }
   },
@@ -28,24 +28,24 @@
         "TYPE-FILTERING": "Includi i passaggi intermedi, come eventi iniziali e gateway"
       },
       "PROCESS-INSTANCES-OVERVIEW": {
-        "PROCESS-DEFINITION": "Definizione del processo",
-        "DATE-RANGE": "Intervallo di date",
-        "SLOW-PROC-INST-NUMBER": "Quante delle istanze di processo più lente devono essere visualizzate?"
+        "PROCESS-DEFINITION": "Definizione di processo",
+        "DATE-RANGE": "Intervallo date",
+        "SLOW-PROC-INST-NUMBER": "Tra le istanze di processo più lente, quante devono essere visualizzate?"
       },
       "TASK-OVERVIEW": {
-        "PROCESS-DEFINITION": "Definizione del processo",
-        "DATE-RANGE": "Intervallo di date",
+        "PROCESS-DEFINITION": "Definizione di processo",
+        "DATE-RANGE": "Intervallo date",
         "DATE-RANGE-INTERVAL": "Aggrega date per"
       },
       "TASK-SLA": {
-        "TASK": "Compito",
-        "PROCESS-DEFINITION": "Definizione del processo",
-        "DATE-RANGE": "Intervallo di date",
+        "TASK": "Attività",
+        "PROCESS-DEFINITION": "Definizione di processo",
+        "DATE-RANGE": "Intervallo date",
         "SLA-DURATION": "Tempo di completamento richiesto dallo SLA"
       }
     },
     "PROCESS-STATUS": "Stato del processo",
-    "TASK-STATUS": "Stato del compito"
+    "TASK-STATUS": "Stato dell'attività"
   },
   "DIAGRAMS": "Diagrammi"
 }
