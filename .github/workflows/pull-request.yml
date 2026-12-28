@@ -47,7 +47,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Label PR from branch name
-        uses: Alfresco/alfresco-build-tools/.github/actions/github-pr-label-from-branch@bc83ce4d3adcca77baf64c2974584bc1209b7104 # v19.27.1
+        uses: Alfresco/alfresco-build-tools/.github/actions/github-pr-label-from-branch@7d839b9f0014fee28117769d15be7d7201263371 # v19.28.0
         with:
           mapping: |
             feat/: enhancement
@@ -74,7 +74,7 @@ jobs:
         uses: hyland/github-actions-ensure-sha-pinned-actions@9f71a10c9852b115cfcb146ec2d8d09e2b89593f # v2.1.1
 
       - name: Run pre-commit
-        uses: Alfresco/alfresco-build-tools/.github/actions/pre-commit@bc83ce4d3adcca77baf64c2974584bc1209b7104 # v19.27.1
+        uses: Alfresco/alfresco-build-tools/.github/actions/pre-commit@7d839b9f0014fee28117769d15be7d7201263371 # v19.28.0
         with:
           skip_checkout: true
 
