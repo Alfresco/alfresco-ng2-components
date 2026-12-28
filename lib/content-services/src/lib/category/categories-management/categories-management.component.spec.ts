@@ -269,12 +269,30 @@ describe('CategoriesManagementComponent', () => {
             expect(noExistingCategoriesMsg).toBe('CATEGORIES_MANAGEMENT.NO_EXISTING_CATEGORIES');
         }));
 
+        it('should not display no existing categories message when category name is empty', fakeAsync(() => {
+            spyOn(categoryService, 'getSubcategories').and.returnValue(of({ list: { pagination: {}, entries: [] } }));
+            typeCategory('');
+
+            const noExistingCategoriesMsg = unitTestingUtils.getByDataAutomationId('adf-no-categories-message');
+            expect(noExistingCategoriesMsg).toBeNull();
+        }));
+
         it('should render existing categories title inside h3 tag', fakeAsync(() => {
             typeCategory('test');
 
             const existingCategoriesTitle: HTMLElement = unitTestingUtils.getByCSS('.adf-existing-categories-label').nativeElement;
             expect(existingCategoriesTitle.tagName).toBe('H3');
             expect(existingCategoriesTitle.textContent.trim()).toBe('CATEGORIES_MANAGEMENT.EXISTING_CATEGORIES');
+        }));
+
+        it('should render existing categories as list with listitem role', fakeAsync(() => {
+            typeCategory('test');
+
+            const existingCategoriesList: HTMLElement = unitTestingUtils.getByCSS('.adf-categories-management-list').nativeElement;
+            const existingCategories = getExistingCategoriesList();
+
+            expect(existingCategoriesList.getAttribute('role')).toBe('list');
+            expect(existingCategories.every((existingCategory) => existingCategory.getAttribute('role') === 'listitem')).toBeTrue();
         }));
     });
 
