@@ -582,7 +582,11 @@ describe('TagsCreatorComponent', () => {
             }
 
             function getExistingTagsName(): string[] {
-                return getExistingTags().map((el) => el.textContent.trim() ?? '');
+                return getExistingTags().map((el) => el.textContent?.trim() ?? '');
+            }
+
+            function getNoExistingTagsMessage(): HTMLElement {
+                return testingUtils.getByCSS('.adf-no-existing-tags')?.nativeElement;
             }
 
             it('should call findTagByName on tagService using name set in input', fakeAsync(() => {
@@ -709,6 +713,13 @@ describe('TagsCreatorComponent', () => {
                 fixture.detectChanges();
 
                 expect(getStatusText()).toBe('TAG.TAGS_CREATOR.NO_EXISTING_TAGS_ANNOUNCEMENT');
+                expect(getNoExistingTagsMessage().textContent.trim()).toBe('TAG.TAGS_CREATOR.NO_EXISTING_TAGS');
+            }));
+
+            it('should not display no existing tags message when tag name is empty', fakeAsync(() => {
+                typeTag('');
+
+                expect(getNoExistingTagsMessage()).toBeUndefined();
             }));
 
             it('should display exact tag', fakeAsync(() => {

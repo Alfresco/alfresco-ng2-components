@@ -78,7 +78,7 @@
                         {{ category.name }}
                 </mat-list-item>
             </mat-list>
-            @if (existingCategories?.length === 0 && !existingCategoriesLoading) {
+            @if (existingCategories?.length === 0) {
                 <p
                     class="adf-no-existing-categories"
                     *ngIf="existingCategories?.length === 0 && !existingCategoriesLoading"

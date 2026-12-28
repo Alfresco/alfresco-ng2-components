@@ -269,6 +269,14 @@ describe('CategoriesManagementComponent', () => {
             expect(noExistingCategoriesMsg).toBe('CATEGORIES_MANAGEMENT.NO_EXISTING_CATEGORIES');
         }));
 
+        it('should not display no existing categories message when category name is empty', fakeAsync(() => {
+            spyOn(categoryService, 'getSubcategories').and.returnValue(of({ list: { pagination: {}, entries: [] } }));
+            typeCategory('');
+
+            const noExistingCategoriesMsg = unitTestingUtils.getByDataAutomationId('adf-no-categories-message');
+            expect(noExistingCategoriesMsg).toBeNull();
+        }));
+
         it('should render existing categories title inside h3 tag', fakeAsync(() => {
             typeCategory('test');
 
