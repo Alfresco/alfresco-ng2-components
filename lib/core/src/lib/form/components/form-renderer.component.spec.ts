@@ -33,7 +33,7 @@ import { FormRulesEvent } from '../events/form-rules.event';
 import { FormRenderingService } from '../services/form-rendering.service';
 import { FormService } from '../services/form.service';
 import { provideFormInstanceReset } from '../services/provide-form-instance-reset';
-import { ADF_FORM_STICKY_TABS_ENABLED, ADF_MULTI_TAB_VALIDATION_INDICATORS_ENABLED, FormRendererComponent } from './form-renderer.component';
+import { ADF_MULTI_TAB_VALIDATION_INDICATORS_ENABLED, FormRendererComponent } from './form-renderer.component';
 import {
     amountWidgetFormVisibilityMock,
     checkboxWidgetFormVisibilityMock,
@@ -2826,20 +2826,14 @@ describe('Form Renderer Component sticky tabs', () => {
         fixture.destroy();
     });
 
-    it('should not make tabs sticky when the host does not enable sticky tabs', () => {
-        setUp(true);
-
-        expect(getStickyHeader()).toBeNull();
-    });
-
     it('should not make tabs sticky when the form does not set stickyTabs', () => {
-        setUp(undefined, [{ provide: ADF_FORM_STICKY_TABS_ENABLED, useValue: true }]);
+        setUp(undefined);
 
         expect(getStickyHeader()).toBeNull();
     });
 
-    it('should render the tabs in a sticky header when the host enables sticky tabs and the form sets stickyTabs', () => {
-        setUp(true, [{ provide: ADF_FORM_STICKY_TABS_ENABLED, useValue: true }]);
+    it('should render the tabs in a sticky header when the form sets stickyTabs', () => {
+        setUp(true);
 
         expect(getStickyHeader()).not.toBeNull();
         expect(getTabs().map((tab) => tab.textContent.trim())).toEqual(['Tab 0', 'Tab 1']);
@@ -2849,7 +2843,7 @@ describe('Form Renderer Component sticky tabs', () => {
     });
 
     it('should switch sticky tabs on click and keep the content of visited tabs', () => {
-        setUp(true, [{ provide: ADF_FORM_STICKY_TABS_ENABLED, useValue: true }]);
+        setUp(true);
 
         getTabs()[1].click();
         fixture.detectChanges();
@@ -2862,7 +2856,7 @@ describe('Form Renderer Component sticky tabs', () => {
     });
 
     it('should navigate sticky tabs with the next and previous actions', () => {
-        setUp(true, [{ provide: ADF_FORM_STICKY_TABS_ENABLED, useValue: true }]);
+        setUp(true);
         const component = fixture.componentInstance;
 
         component.navigateToNextTab();
@@ -2881,7 +2875,7 @@ describe('Form Renderer Component sticky tabs', () => {
     });
 
     it('should keep the selected tab when a tab before it becomes hidden', () => {
-        setUp(true, [{ provide: ADF_FORM_STICKY_TABS_ENABLED, useValue: true }]);
+        setUp(true);
         const component = fixture.componentInstance;
 
         getTabs()[1].click();
@@ -2898,7 +2892,7 @@ describe('Form Renderer Component sticky tabs', () => {
     });
 
     it('should fall back to a visible tab when the selected tab becomes hidden', () => {
-        setUp(true, [{ provide: ADF_FORM_STICKY_TABS_ENABLED, useValue: true }]);
+        setUp(true);
         const component = fixture.componentInstance;
 
         getTabs()[1].click();
@@ -2913,7 +2907,6 @@ describe('Form Renderer Component sticky tabs', () => {
     });
 
     describe('tab switch animation', () => {
-        const stickyTabsProviders: Provider[] = [{ provide: ADF_FORM_STICKY_TABS_ENABLED, useValue: true }];
         const animationsEnabled: Provider = { provide: ANIMATION_MODULE_TYPE, useValue: 'BrowserAnimations' };
 
         const getTabContent = (fieldId: string): HTMLElement => getFieldContainer(fieldId).closest('.adf-form-tab-content');
@@ -2924,7 +2917,7 @@ describe('Form Renderer Component sticky tabs', () => {
         };
 
         it('should slide the next tab in from the right and the previous tab in from the left', () => {
-            setUp(true, [...stickyTabsProviders, animationsEnabled]);
+            setUp(true, [animationsEnabled]);
 
             expect(getTabContent('text-tab-0').className).not.toContain('adf-form-tab-content-slide-from');
 
@@ -2939,7 +2932,7 @@ describe('Form Renderer Component sticky tabs', () => {
         });
 
         it('should not slide tabs when animations are disabled by the animations module', () => {
-            setUp(true, stickyTabsProviders);
+            setUp(true);
 
             selectTab(1);
 
@@ -2947,7 +2940,7 @@ describe('Form Renderer Component sticky tabs', () => {
         });
 
         it('should not slide tabs when Material animations are disabled', () => {
-            setUp(true, [...stickyTabsProviders, animationsEnabled, { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } }]);
+            setUp(true, [animationsEnabled, { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } }]);
 
             selectTab(1);
 
@@ -2955,7 +2948,7 @@ describe('Form Renderer Component sticky tabs', () => {
         });
 
         it('should use the animation duration from the Material tabs config', () => {
-            setUp(true, [...stickyTabsProviders, { provide: MAT_TABS_CONFIG, useValue: { animationDuration: '300' } }]);
+            setUp(true, [{ provide: MAT_TABS_CONFIG, useValue: { animationDuration: '300' } }]);
 
             const panel: HTMLElement = fixture.nativeElement.querySelector('.adf-form-sticky-tabs-panel');
 

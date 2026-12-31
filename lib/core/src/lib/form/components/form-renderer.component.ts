@@ -68,12 +68,6 @@ export const ADF_MULTI_TAB_VALIDATION_INDICATORS_ENABLED = new InjectionToken<Ob
     'ADF_MULTI_TAB_VALIDATION_INDICATORS_ENABLED'
 );
 
-/**
- * Lets forms that set `stickyTabs` keep their tab header pinned while the form scrolls. Off by default.
- * The host must keep every ancestor up to its scroll container free of overflow clipping.
- */
-export const ADF_FORM_STICKY_TABS_ENABLED = new InjectionToken<boolean>('ADF_FORM_STICKY_TABS_ENABLED', { factory: () => false });
-
 const toAnimationDuration = (value: string): string => (/^\d+$/.test(value) ? `${value}ms` : value);
 
 @Component({
@@ -180,8 +174,6 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
 
     readonly tabValidationIndicatorsEnabled = signal(false);
 
-    readonly stickyTabsEnabled = inject(ADF_FORM_STICKY_TABS_ENABLED);
-
     readonly renderedStickyTabIds = signal(new Set<string>());
     readonly stickyTabSlideDirection = signal<'left' | 'right' | null>(null);
     readonly stickyTabAnimationDuration = toAnimationDuration(inject(MAT_TABS_CONFIG, { optional: true })?.animationDuration ?? '500ms');
@@ -216,7 +208,7 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
     fields: FormFieldModel[];
 
     get stickyTabs(): boolean {
-        return this.stickyTabsEnabled && this.formDefinition?.json?.stickyTabs === true;
+        return this.formDefinition?.json?.stickyTabs === true;
     }
 
     constructor() {

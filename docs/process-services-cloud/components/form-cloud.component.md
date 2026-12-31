@@ -203,34 +203,21 @@ When the `displayModeConfigurations` contains the configuration for the fullscre
 
 ### Keeping form tabs visible while scrolling
 
-A tabbed form can keep its tab header pinned to the top of the scroll container while the user scrolls through a long tab. The feature is off by default and needs two opt-ins:
+A tabbed form can keep its tab header pinned to the top of the scroll container while the user scrolls through a long tab. Set `stickyTabs` in the form definition to turn it on:
 
-1. The host application provides the `ADF_FORM_STICKY_TABS_ENABLED` token (exported from `@alfresco/adf-core`):
+```json
+{
+    "stickyTabs": true,
+    "tabs": [ ... ],
+    "fields": [ ... ]
+}
+```
 
-    ```ts
-    import { ADF_FORM_STICKY_TABS_ENABLED } from '@alfresco/adf-core';
-
-    @Component({
-        providers: [{ provide: ADF_FORM_STICKY_TABS_ENABLED, useValue: true }]
-    })
-    export class MyFormHostComponent {}
-    ```
-
-2. The form definition sets `stickyTabs`:
-
-    ```json
-    {
-        "stickyTabs": true,
-        "tabs": [ ... ],
-        "fields": [ ... ]
-    }
-    ```
-
-Forms that do not set `stickyTabs`, and all forms when the token is not provided, render their tabs as before.
+Forms that do not set `stickyTabs` render their tabs as before. Sticky tabs are rendered with Angular Material's tab nav bar (`mat-tab-nav-bar` and `mat-tab-nav-panel`) instead of `mat-tab-group`, so styles or tests that target `mat-tab-group` internals do not apply to these forms.
 
 #### Layout requirements
 
-The tab header uses `position: sticky`, so it sticks to the nearest ancestor that scrolls. Every element between the form and that scroll container must not clip its overflow (`overflow: hidden`, `auto`, `scroll` or `clip` in the vertical direction), otherwise the header sticks to that element instead and scrolls away with the page. Check the containers around `adf-cloud-form` in your layout, for example the form card, and make sure only the intended container scrolls.
+The tab header uses `position: sticky`, so it sticks to its nearest scroll container. Every element between the form and the container that actually scrolls must not be a scroll container itself: `overflow: hidden`, `auto` or `scroll` makes an element one even when it never scrolls, and the header then sticks to that element and scrolls away with it. `overflow: clip` does not create a scroll container, so it is safe. Check the containers around `adf-cloud-form` in your layout, for example the form card, and make sure only the intended container scrolls.
 
 #### Styling
 
