@@ -55,7 +55,7 @@ backend services have been tested with each released version of ADF.
 
 <!--1010 start-->
 
--   [Form cloud component](process-services-cloud/components/form-cloud.component.md) — [sticky form tabs](process-services-cloud/components/form-cloud.component.md#keeping-form-tabs-visible-while-scrolling)
+-   [Form renderer component](core/components/form-renderer.component.md)
 
 <!--1010 end-->
 
