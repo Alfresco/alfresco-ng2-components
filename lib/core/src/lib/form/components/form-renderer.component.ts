@@ -17,9 +17,11 @@
 
 import { NgClass, NgStyle, NgTemplateOutlet } from '@angular/common';
 import {
+    ANIMATION_MODULE_TYPE,
     ChangeDetectorRef,
     Component,
     DestroyRef,
+    DoCheck,
     effect,
     ErrorHandler,
     inject,
@@ -40,7 +42,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, isObservable, Observable, Subscription } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatTabGroup, MatTabsModule } from '@angular/material/tabs';
+import { MATERIAL_ANIMATIONS } from '@angular/material/core';
+import { MAT_TABS_CONFIG, MatTabGroup, MatTabsModule } from '@angular/material/tabs';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormInvocationResult, FormRulesManager, formRulesManagerFactory } from '../models/form-rules.model';
 import { FormWriteContext, FormResetResult } from '../models/form-state.model';
@@ -65,6 +68,8 @@ import { RepeatableRowLabelPipe } from '../pipes/repeatable-row-label.pipe';
 export const ADF_MULTI_TAB_VALIDATION_INDICATORS_ENABLED = new InjectionToken<Observable<boolean> | boolean>(
     'ADF_MULTI_TAB_VALIDATION_INDICATORS_ENABLED'
 );
+
+const toAnimationDuration = (value: string): string => (/^\d+$/.test(value) ? `${value}ms` : value);
 
 @Component({
     selector: 'adf-form-renderer',
@@ -100,7 +105,7 @@ export const ADF_MULTI_TAB_VALIDATION_INDICATORS_ENABLED = new InjectionToken<Ob
     ],
     encapsulation: ViewEncapsulation.None
 })
-export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
+export class FormRendererComponent<T> implements OnChanges, OnInit, DoCheck, OnDestroy {
     private readonly middlewareServices = inject<FormFieldModelRenderMiddleware[]>(FORM_FIELD_MODEL_RENDER_MIDDLEWARE, { optional: true }) ?? [];
 
     public readonly formService = inject(FormService);
@@ -123,6 +128,8 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
     set formDefinition(formDefinition: FormModel) {
         if (this._formDefinition !== formDefinition) {
             this.invocations.rebind(this._formDefinition, formDefinition);
+            this.renderedStickyTabIds.set(new Set());
+            this.stickyTabSlideDirection.set(null);
         }
         this._formDefinition = formDefinition;
         this.syncCurrentTabIndex();
@@ -168,17 +175,28 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
 
     readonly tabValidationIndicatorsEnabled = signal(false);
 
+    readonly renderedStickyTabIds = signal(new Set<string>());
+    readonly stickyTabSlideDirection = signal<'left' | 'right' | null>(null);
+    readonly stickyTabAnimationDuration = toAnimationDuration(inject(MAT_TABS_CONFIG, { optional: true })?.animationDuration ?? '500ms');
+
+    private readonly stickyTabAnimationsDisabled =
+        inject(MATERIAL_ANIMATIONS, { optional: true })?.animationsDisabled ||
+        inject(ANIMATION_MODULE_TYPE, { optional: true }) === 'NoopAnimations' ||
+        this.stickyTabAnimationDuration === '0ms' ||
+        this.stickyTabAnimationDuration === '0s';
+
     private readonly currentTabIndex = signal(0);
+    private readonly selectedStickyTabId = signal<string | null>(null);
     private _formDefinition: FormModel;
     private _tabGroup?: MatTabGroup;
     private tabGroupSelectionSubscription?: Subscription;
 
     get canNavigateNext(): boolean {
-        return this.currentTabIndex() < this.visibleTabCount - 1;
+        return this.selectedTabIndex < this.visibleTabCount - 1;
     }
 
     get canNavigatePrevious(): boolean {
-        return this.currentTabIndex() > 0;
+        return this.selectedTabIndex > 0;
     }
 
     get visibleTabCount(): number {
@@ -186,12 +204,16 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
     }
 
     get selectedTabIndex(): number {
-        return this.currentTabIndex();
+        return this.stickyTabs ? this.getSelectedStickyTabIndex() : this.currentTabIndex();
     }
 
     debugMode: boolean;
 
     fields: FormFieldModel[];
+
+    get stickyTabs(): boolean {
+        return this.formDefinition?.json?.stickyTabs === true;
+    }
 
     constructor() {
         const tabValidationIndicatorsToken = inject(ADF_MULTI_TAB_VALIDATION_INDICATORS_ENABLED, { optional: true });
@@ -250,6 +272,12 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
             .subscribe(() => this.cdr.markForCheck());
     }
 
+    ngDoCheck(): void {
+        if (this.stickyTabs) {
+            this.pinSelectedStickyTab();
+        }
+    }
+
     ngOnDestroy() {
         this.invocations.destroy();
         this.tabGroupSelectionSubscription?.unsubscribe();
@@ -264,21 +292,60 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
         return this.formDefinition?.tabs?.filter((tab) => tab.isVisible) ?? [];
     }
 
+    selectStickyTab(index: number): void {
+        const tabs = this.visibleTabs();
+        const currentIndex = this.getSelectedStickyTabIndex();
+
+        if (!this.stickyTabAnimationsDisabled && index !== currentIndex) {
+            this.stickyTabSlideDirection.set(index > currentIndex ? 'right' : 'left');
+        }
+
+        const renderedTabIds = [tabs[currentIndex]?.id, tabs[index]?.id].filter((id) => id != null);
+
+        this.renderedStickyTabIds.update((ids) => new Set([...ids, ...renderedTabIds]));
+        this.syncCurrentTabIndex(index);
+        this.selectedStickyTabId.set(tabs[this.currentTabIndex()]?.id ?? null);
+    }
+
     navigateToNextTab(): void {
-        if (this.tabGroup && this.canNavigateNext) {
+        if (this.stickyTabs && this.canNavigateNext) {
+            this.selectStickyTab(this.selectedTabIndex + 1);
+        } else if (this.tabGroup && this.canNavigateNext) {
             this.tabGroup.selectedIndex = (this.tabGroup.selectedIndex ?? 0) + 1;
             this.syncCurrentTabIndex(this.tabGroup.selectedIndex);
         }
     }
 
     navigateToPreviousTab(): void {
-        if (this.tabGroup && this.canNavigatePrevious) {
+        if (this.stickyTabs && this.canNavigatePrevious) {
+            this.selectStickyTab(this.selectedTabIndex - 1);
+        } else if (this.tabGroup && this.canNavigatePrevious) {
             this.tabGroup.selectedIndex = (this.tabGroup.selectedIndex ?? 0) - 1;
             this.syncCurrentTabIndex(this.tabGroup.selectedIndex);
         }
     }
 
-    private syncCurrentTabIndex(index = this.tabGroup?.selectedIndex): void {
+    private pinSelectedStickyTab(): void {
+        const selectedIndex = this.getSelectedStickyTabIndex();
+        const selectedTabId = this.visibleTabs()[selectedIndex]?.id ?? null;
+
+        if (selectedTabId !== this.selectedStickyTabId()) {
+            this.selectedStickyTabId.set(selectedTabId);
+            this.stickyTabSlideDirection.set(null);
+        }
+        if (selectedIndex !== this.currentTabIndex()) {
+            this.currentTabIndex.set(selectedIndex);
+        }
+    }
+
+    private getSelectedStickyTabIndex(): number {
+        const tabs = this.visibleTabs();
+        const selectedIndex = tabs.findIndex((tab) => tab.id === this.selectedStickyTabId());
+
+        return selectedIndex >= 0 ? selectedIndex : Math.min(this.currentTabIndex(), Math.max(tabs.length - 1, 0));
+    }
+
+    private syncCurrentTabIndex(index = this.tabGroup?.selectedIndex ?? this.currentTabIndex()): void {
         const maxTabIndex = Math.max(this.visibleTabCount - 1, 0);
         const currentIndex = index ?? 0;
 

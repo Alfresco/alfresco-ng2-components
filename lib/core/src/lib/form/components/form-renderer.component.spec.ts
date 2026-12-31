@@ -63,12 +63,14 @@ import {
     textWidgetVisibility
 } from './mock/form-renderer.component.mock';
 import { ErrorMessageModel, FormFieldModel, FormModel, TextWidgetComponent, WidgetComponent } from './widgets';
-import { ChangeDetectionStrategy, Component, ErrorHandler, inject, Injectable, OnInit, Provider, signal } from '@angular/core';
+import { ANIMATION_MODULE_TYPE, ChangeDetectionStrategy, Component, ErrorHandler, inject, Injectable, OnInit, Provider, signal } from '@angular/core';
+import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { BehaviorSubject, of } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { WidgetVisibilityService } from '../services/widget-visibility.service';
 import { ENTER, RIGHT_ARROW } from '@angular/cdk/keycodes';
+import { MAT_TABS_CONFIG } from '@angular/material/tabs';
 import { MatTooltip } from '@angular/material/tooltip';
 import { By } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
@@ -2774,5 +2776,220 @@ describe('Form Renderer Component state commits inside an OnPush host', () => {
         await fixture.whenStable();
 
         expect(input().value).toBe('cleared');
+    });
+});
+
+describe('Form Renderer Component sticky tabs', () => {
+    let fixture: ComponentFixture<FormRendererComponent<any>>;
+
+    const buildStickyTabbedForm = (stickyTabs?: boolean): FormModel =>
+        new FormModel({
+            stickyTabs,
+            tabs: [
+                { id: 'tab-0', title: 'Tab 0', visibilityCondition: null },
+                { id: 'tab-1', title: 'Tab 1', visibilityCondition: null }
+            ],
+            fields: [
+                {
+                    id: 'container-tab-0',
+                    type: 'container',
+                    tab: 'tab-0',
+                    numberOfColumns: 1,
+                    fields: { 1: [{ id: 'text-tab-0', type: 'text', name: 'Text in Tab 0' }] }
+                },
+                {
+                    id: 'container-tab-1',
+                    type: 'container',
+                    tab: 'tab-1',
+                    numberOfColumns: 1,
+                    fields: { 1: [{ id: 'text-tab-1', type: 'text', name: 'Text in Tab 1' }] }
+                }
+            ]
+        });
+
+    const setUp = (stickyTabs: boolean | undefined, providers: Provider[] = []): void => {
+        TestBed.configureTestingModule({
+            imports: [FormRendererComponent],
+            providers
+        });
+        fixture = TestBed.createComponent(FormRendererComponent<any>);
+        fixture.componentRef.setInput('formDefinition', buildStickyTabbedForm(stickyTabs));
+        fixture.detectChanges();
+    };
+
+    const getStickyHeader = (): HTMLElement => fixture.nativeElement.querySelector('.adf-form-sticky-tabs-header');
+    const getTabs = (): HTMLElement[] => Array.from(fixture.nativeElement.querySelectorAll('[role="tab"]'));
+    const getFieldContainer = (fieldId: string): HTMLElement => fixture.nativeElement.querySelector(`#field-${fieldId}-container`);
+    const isFieldVisible = (fieldId: string): boolean => !!getFieldContainer(fieldId)?.closest('.adf-form-tab-content:not([hidden])');
+
+    afterEach(() => {
+        fixture.destroy();
+    });
+
+    it('should not make tabs sticky when the form does not set stickyTabs', () => {
+        setUp(undefined);
+
+        expect(getStickyHeader()).toBeNull();
+    });
+
+    it('should render the tabs in a sticky header when the form sets stickyTabs', () => {
+        setUp(true);
+
+        expect(getStickyHeader()).not.toBeNull();
+        expect(getTabs().map((tab) => tab.textContent.trim())).toEqual(['Tab 0', 'Tab 1']);
+        expect(getTabs().map((tab) => tab.getAttribute('aria-selected'))).toEqual(['true', 'false']);
+        expect(isFieldVisible('text-tab-0')).toBeTrue();
+        expect(getFieldContainer('text-tab-1')).toBeNull();
+    });
+
+    it('should switch sticky tabs on click and keep the content of visited tabs', () => {
+        setUp(true);
+
+        getTabs()[1].click();
+        fixture.detectChanges();
+
+        expect(getTabs().map((tab) => tab.getAttribute('aria-selected'))).toEqual(['false', 'true']);
+        expect(fixture.componentInstance.selectedTabIndex).toBe(1);
+        expect(isFieldVisible('text-tab-1')).toBeTrue();
+        expect(getFieldContainer('text-tab-0')).not.toBeNull();
+        expect(isFieldVisible('text-tab-0')).toBeFalse();
+    });
+
+    it('should navigate sticky tabs with the next and previous actions', () => {
+        setUp(true);
+        const component = fixture.componentInstance;
+
+        component.navigateToNextTab();
+        fixture.detectChanges();
+
+        expect(component.selectedTabIndex).toBe(1);
+        expect(component.canNavigateNext).toBeFalse();
+        expect(isFieldVisible('text-tab-1')).toBeTrue();
+
+        component.navigateToPreviousTab();
+        fixture.detectChanges();
+
+        expect(component.selectedTabIndex).toBe(0);
+        expect(component.canNavigatePrevious).toBeFalse();
+        expect(isFieldVisible('text-tab-0')).toBeTrue();
+    });
+
+    it('should keep the selected tab when a tab before it becomes hidden', () => {
+        setUp(true);
+        const component = fixture.componentInstance;
+
+        getTabs()[1].click();
+        fixture.detectChanges();
+
+        component.formDefinition.tabs[0].isVisible = false;
+        fixture.detectChanges();
+
+        expect(getTabs().map((tab) => tab.textContent.trim())).toEqual(['Tab 1']);
+        expect(getTabs()[0].getAttribute('aria-selected')).toBe('true');
+        expect(component.selectedTabIndex).toBe(0);
+        expect(component.canNavigatePrevious).toBeFalse();
+        expect(isFieldVisible('text-tab-1')).toBeTrue();
+    });
+
+    it('should fall back to a visible tab when the selected tab becomes hidden', () => {
+        setUp(true);
+        const component = fixture.componentInstance;
+
+        getTabs()[1].click();
+        fixture.detectChanges();
+
+        component.formDefinition.tabs[1].isVisible = false;
+        fixture.detectChanges();
+
+        expect(getTabs().map((tab) => tab.getAttribute('aria-selected'))).toEqual(['true']);
+        expect(component.selectedTabIndex).toBe(0);
+        expect(isFieldVisible('text-tab-0')).toBeTrue();
+    });
+
+    it('should stay on the fallback tab when a hidden selected tab becomes visible again', () => {
+        setUp(true);
+        const component = fixture.componentInstance;
+
+        getTabs()[1].click();
+        fixture.detectChanges();
+
+        component.formDefinition.tabs[1].isVisible = false;
+        fixture.detectChanges();
+
+        component.formDefinition.tabs[1].isVisible = true;
+        fixture.detectChanges();
+
+        expect(getTabs().map((tab) => tab.getAttribute('aria-selected'))).toEqual(['true', 'false']);
+        expect(component.selectedTabIndex).toBe(0);
+        expect(isFieldVisible('text-tab-0')).toBeTrue();
+    });
+
+    describe('tab switch animation', () => {
+        const animationsEnabled: Provider = { provide: ANIMATION_MODULE_TYPE, useValue: 'BrowserAnimations' };
+
+        const getTabContent = (fieldId: string): HTMLElement => getFieldContainer(fieldId).closest('.adf-form-tab-content');
+
+        const selectTab = (index: number): void => {
+            getTabs()[index].click();
+            fixture.detectChanges();
+        };
+
+        it('should slide the next tab in from the right and the previous tab in from the left', () => {
+            setUp(true, [animationsEnabled]);
+
+            expect(getTabContent('text-tab-0').className).not.toContain('adf-form-tab-content-slide-from');
+
+            selectTab(1);
+
+            expect(getTabContent('text-tab-1').classList).toContain('adf-form-tab-content-slide-from-right');
+
+            selectTab(0);
+
+            expect(getTabContent('text-tab-0').classList).toContain('adf-form-tab-content-slide-from-left');
+            expect(getTabContent('text-tab-1').className).not.toContain('adf-form-tab-content-slide-from');
+        });
+
+        it('should not slide the fallback tab in when the selected tab becomes hidden', () => {
+            setUp(true, [animationsEnabled]);
+
+            selectTab(1);
+            fixture.componentInstance.formDefinition.tabs[1].isVisible = false;
+            fixture.detectChanges();
+
+            expect(isFieldVisible('text-tab-0')).toBeTrue();
+            expect(getTabContent('text-tab-0').className).not.toContain('adf-form-tab-content-slide-from');
+        });
+
+        it('should not slide tabs when animations are disabled by the animations module', () => {
+            setUp(true, [{ provide: ANIMATION_MODULE_TYPE, useValue: 'NoopAnimations' }]);
+
+            selectTab(1);
+
+            expect(getTabContent('text-tab-1').className).not.toContain('adf-form-tab-content-slide-from');
+        });
+
+        it('should not slide tabs when Material animations are disabled', () => {
+            setUp(true, [animationsEnabled, { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } }]);
+
+            selectTab(1);
+
+            expect(getTabContent('text-tab-1').className).not.toContain('adf-form-tab-content-slide-from');
+        });
+
+        it('should not slide tabs when the Material tabs config sets a zero duration', () => {
+            setUp(true, [animationsEnabled, { provide: MAT_TABS_CONFIG, useValue: { animationDuration: '0' } }]);
+
+            selectTab(1);
+
+            expect(getTabContent('text-tab-1').className).not.toContain('adf-form-tab-content-slide-from');
+        });
+
+        it('should use the animation duration from the Material tabs config', () => {
+            setUp(true, [{ provide: MAT_TABS_CONFIG, useValue: { animationDuration: '300' } }]);
+
+            const panel: HTMLElement = fixture.nativeElement.querySelector('.adf-form-sticky-tabs-panel');
+
+            expect(panel.style.getPropertyValue('--adf-form-sticky-tabs-animation-duration')).toBe('300ms');
+        });
     });
 });
