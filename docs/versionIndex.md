@@ -12,6 +12,7 @@ backend services have been tested with each released version of ADF.
 
 ## Versions
 
+-   [v10.1.0](#v1010)
 -   [v10.0.0](#v1000)
 -   [v8.3.0](#v830)
 -   [v7.0.0-alpha.3](#v700-alpha3)
@@ -49,6 +50,14 @@ backend services have been tested with each released version of ADF.
 -   [v2.2.0](#v220)
 -   [v2.1.0](#v210)
 -   [v2.0.0](#v200)
+
+## v10.1.0
+
+<!--1010 start-->
+
+-   [Form cloud component](process-services-cloud/components/form-cloud.component.md) — [sticky form tabs](process-services-cloud/components/form-cloud.component.md#keeping-form-tabs-visible-while-scrolling)
+
+<!--1010 end-->
 
 ## v10.0.0
 
