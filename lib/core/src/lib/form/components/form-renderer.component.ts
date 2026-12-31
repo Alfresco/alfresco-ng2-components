@@ -179,7 +179,10 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
     readonly stickyTabAnimationDuration = toAnimationDuration(inject(MAT_TABS_CONFIG, { optional: true })?.animationDuration ?? '500ms');
 
     private readonly stickyTabAnimationsDisabled =
-        inject(MATERIAL_ANIMATIONS, { optional: true })?.animationsDisabled || inject(ANIMATION_MODULE_TYPE, { optional: true }) === 'NoopAnimations';
+        inject(MATERIAL_ANIMATIONS, { optional: true })?.animationsDisabled ||
+        inject(ANIMATION_MODULE_TYPE, { optional: true }) === 'NoopAnimations' ||
+        this.stickyTabAnimationDuration === '0ms' ||
+        this.stickyTabAnimationDuration === '0s';
 
     private readonly currentTabIndex = signal(0);
     private readonly selectedStickyTabId = signal<string | null>(null);

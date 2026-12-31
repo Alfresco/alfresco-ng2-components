@@ -2947,6 +2947,14 @@ describe('Form Renderer Component sticky tabs', () => {
             expect(getTabContent('text-tab-1').className).not.toContain('adf-form-tab-content-slide-from');
         });
 
+        it('should not slide tabs when the Material tabs config sets a zero duration', () => {
+            setUp(true, [animationsEnabled, { provide: MAT_TABS_CONFIG, useValue: { animationDuration: '0' } }]);
+
+            selectTab(1);
+
+            expect(getTabContent('text-tab-1').className).not.toContain('adf-form-tab-content-slide-from');
+        });
+
         it('should use the animation duration from the Material tabs config', () => {
             setUp(true, [{ provide: MAT_TABS_CONFIG, useValue: { animationDuration: '300' } }]);
 
