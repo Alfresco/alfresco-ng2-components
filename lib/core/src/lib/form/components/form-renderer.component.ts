@@ -190,16 +190,17 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
         inject(MATERIAL_ANIMATIONS, { optional: true })?.animationsDisabled || inject(ANIMATION_MODULE_TYPE, { optional: true }) === 'NoopAnimations';
 
     private readonly currentTabIndex = signal(0);
+    private readonly selectedStickyTabId = signal<string | null>(null);
     private _formDefinition: FormModel;
     private _tabGroup?: MatTabGroup;
     private tabGroupSelectionSubscription?: Subscription;
 
     get canNavigateNext(): boolean {
-        return this.currentTabIndex() < this.visibleTabCount - 1;
+        return this.selectedTabIndex < this.visibleTabCount - 1;
     }
 
     get canNavigatePrevious(): boolean {
-        return this.currentTabIndex() > 0;
+        return this.selectedTabIndex > 0;
     }
 
     get visibleTabCount(): number {
@@ -207,7 +208,7 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
     }
 
     get selectedTabIndex(): number {
-        return this.currentTabIndex();
+        return this.stickyTabs ? this.getSelectedStickyTabIndex() : this.currentTabIndex();
     }
 
     debugMode: boolean;
@@ -291,7 +292,7 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
 
     selectStickyTab(index: number): void {
         const tabs = this.visibleTabs();
-        const currentIndex = this.currentTabIndex();
+        const currentIndex = this.getSelectedStickyTabIndex();
 
         if (!this.stickyTabAnimationsDisabled && index !== currentIndex) {
             this.stickyTabSlideDirection.set(index > currentIndex ? 'right' : 'left');
@@ -301,11 +302,12 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
 
         this.renderedStickyTabIds.update((ids) => new Set([...ids, ...renderedTabIds]));
         this.syncCurrentTabIndex(index);
+        this.selectedStickyTabId.set(tabs[this.currentTabIndex()]?.id ?? null);
     }
 
     navigateToNextTab(): void {
         if (this.stickyTabs && this.canNavigateNext) {
-            this.selectStickyTab(this.currentTabIndex() + 1);
+            this.selectStickyTab(this.selectedTabIndex + 1);
         } else if (this.tabGroup && this.canNavigateNext) {
             this.tabGroup.selectedIndex = (this.tabGroup.selectedIndex ?? 0) + 1;
             this.syncCurrentTabIndex(this.tabGroup.selectedIndex);
@@ -314,11 +316,18 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
 
     navigateToPreviousTab(): void {
         if (this.stickyTabs && this.canNavigatePrevious) {
-            this.selectStickyTab(this.currentTabIndex() - 1);
+            this.selectStickyTab(this.selectedTabIndex - 1);
         } else if (this.tabGroup && this.canNavigatePrevious) {
             this.tabGroup.selectedIndex = (this.tabGroup.selectedIndex ?? 0) - 1;
             this.syncCurrentTabIndex(this.tabGroup.selectedIndex);
         }
+    }
+
+    private getSelectedStickyTabIndex(): number {
+        const tabs = this.visibleTabs();
+        const selectedIndex = tabs.findIndex((tab) => tab.id === this.selectedStickyTabId());
+
+        return selectedIndex >= 0 ? selectedIndex : Math.min(this.currentTabIndex(), Math.max(tabs.length - 1, 0));
     }
 
     private syncCurrentTabIndex(index = this.tabGroup?.selectedIndex ?? this.currentTabIndex()): void {

@@ -2880,6 +2880,38 @@ describe('Form Renderer Component sticky tabs', () => {
         expect(isFieldVisible('text-tab-0')).toBeTrue();
     });
 
+    it('should keep the selected tab when a tab before it becomes hidden', () => {
+        setUp(true, [{ provide: ADF_FORM_STICKY_TABS_ENABLED, useValue: true }]);
+        const component = fixture.componentInstance;
+
+        getTabs()[1].click();
+        fixture.detectChanges();
+
+        component.formDefinition.tabs[0].isVisible = false;
+        fixture.detectChanges();
+
+        expect(getTabs().map((tab) => tab.textContent.trim())).toEqual(['Tab 1']);
+        expect(getTabs()[0].getAttribute('aria-selected')).toBe('true');
+        expect(component.selectedTabIndex).toBe(0);
+        expect(component.canNavigatePrevious).toBeFalse();
+        expect(isFieldVisible('text-tab-1')).toBeTrue();
+    });
+
+    it('should fall back to a visible tab when the selected tab becomes hidden', () => {
+        setUp(true, [{ provide: ADF_FORM_STICKY_TABS_ENABLED, useValue: true }]);
+        const component = fixture.componentInstance;
+
+        getTabs()[1].click();
+        fixture.detectChanges();
+
+        component.formDefinition.tabs[1].isVisible = false;
+        fixture.detectChanges();
+
+        expect(getTabs().map((tab) => tab.getAttribute('aria-selected'))).toEqual(['true']);
+        expect(component.selectedTabIndex).toBe(0);
+        expect(isFieldVisible('text-tab-0')).toBeTrue();
+    });
+
     describe('tab switch animation', () => {
         const stickyTabsProviders: Provider[] = [{ provide: ADF_FORM_STICKY_TABS_ENABLED, useValue: true }];
         const animationsEnabled: Provider = { provide: ANIMATION_MODULE_TYPE, useValue: 'BrowserAnimations' };
