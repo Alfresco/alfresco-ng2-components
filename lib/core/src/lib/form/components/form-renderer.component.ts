@@ -21,6 +21,7 @@ import {
     ChangeDetectorRef,
     Component,
     DestroyRef,
+    DoCheck,
     effect,
     ErrorHandler,
     inject,
@@ -104,7 +105,7 @@ const toAnimationDuration = (value: string): string => (/^\d+$/.test(value) ? `$
     ],
     encapsulation: ViewEncapsulation.None
 })
-export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
+export class FormRendererComponent<T> implements OnChanges, OnInit, DoCheck, OnDestroy {
     private readonly middlewareServices = inject<FormFieldModelRenderMiddleware[]>(FORM_FIELD_MODEL_RENDER_MIDDLEWARE, { optional: true }) ?? [];
 
     public readonly formService = inject(FormService);
@@ -271,6 +272,12 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
             .subscribe(() => this.cdr.markForCheck());
     }
 
+    ngDoCheck(): void {
+        if (this.stickyTabs) {
+            this.pinSelectedStickyTab();
+        }
+    }
+
     ngOnDestroy() {
         this.invocations.destroy();
         this.tabGroupSelectionSubscription?.unsubscribe();
@@ -315,6 +322,18 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, OnDestroy {
         } else if (this.tabGroup && this.canNavigatePrevious) {
             this.tabGroup.selectedIndex = (this.tabGroup.selectedIndex ?? 0) - 1;
             this.syncCurrentTabIndex(this.tabGroup.selectedIndex);
+        }
+    }
+
+    private pinSelectedStickyTab(): void {
+        const selectedIndex = this.getSelectedStickyTabIndex();
+        const selectedTabId = this.visibleTabs()[selectedIndex]?.id ?? null;
+
+        if (selectedTabId !== this.selectedStickyTabId()) {
+            this.selectedStickyTabId.set(selectedTabId);
+        }
+        if (selectedIndex !== this.currentTabIndex()) {
+            this.currentTabIndex.set(selectedIndex);
         }
     }
 

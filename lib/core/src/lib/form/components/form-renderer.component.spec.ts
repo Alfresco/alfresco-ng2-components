@@ -2906,6 +2906,24 @@ describe('Form Renderer Component sticky tabs', () => {
         expect(isFieldVisible('text-tab-0')).toBeTrue();
     });
 
+    it('should stay on the fallback tab when a hidden selected tab becomes visible again', () => {
+        setUp(true);
+        const component = fixture.componentInstance;
+
+        getTabs()[1].click();
+        fixture.detectChanges();
+
+        component.formDefinition.tabs[1].isVisible = false;
+        fixture.detectChanges();
+
+        component.formDefinition.tabs[1].isVisible = true;
+        fixture.detectChanges();
+
+        expect(getTabs().map((tab) => tab.getAttribute('aria-selected'))).toEqual(['true', 'false']);
+        expect(component.selectedTabIndex).toBe(0);
+        expect(isFieldVisible('text-tab-0')).toBeTrue();
+    });
+
     describe('tab switch animation', () => {
         const animationsEnabled: Provider = { provide: ANIMATION_MODULE_TYPE, useValue: 'BrowserAnimations' };
 
