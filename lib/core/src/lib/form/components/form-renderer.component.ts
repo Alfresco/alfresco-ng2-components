@@ -331,6 +331,7 @@ export class FormRendererComponent<T> implements OnChanges, OnInit, DoCheck, OnD
 
         if (selectedTabId !== this.selectedStickyTabId()) {
             this.selectedStickyTabId.set(selectedTabId);
+            this.stickyTabSlideDirection.set(null);
         }
         if (selectedIndex !== this.currentTabIndex()) {
             this.currentTabIndex.set(selectedIndex);

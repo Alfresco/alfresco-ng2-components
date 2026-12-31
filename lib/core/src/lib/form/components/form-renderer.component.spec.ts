@@ -2949,6 +2949,17 @@ describe('Form Renderer Component sticky tabs', () => {
             expect(getTabContent('text-tab-1').className).not.toContain('adf-form-tab-content-slide-from');
         });
 
+        it('should not slide the fallback tab in when the selected tab becomes hidden', () => {
+            setUp(true, [animationsEnabled]);
+
+            selectTab(1);
+            fixture.componentInstance.formDefinition.tabs[1].isVisible = false;
+            fixture.detectChanges();
+
+            expect(isFieldVisible('text-tab-0')).toBeTrue();
+            expect(getTabContent('text-tab-0').className).not.toContain('adf-form-tab-content-slide-from');
+        });
+
         it('should not slide tabs when animations are disabled by the animations module', () => {
             setUp(true, [{ provide: ANIMATION_MODULE_TYPE, useValue: 'NoopAnimations' }]);
 
