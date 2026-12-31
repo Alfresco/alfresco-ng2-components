@@ -2932,7 +2932,7 @@ describe('Form Renderer Component sticky tabs', () => {
         });
 
         it('should not slide tabs when animations are disabled by the animations module', () => {
-            setUp(true);
+            setUp(true, [{ provide: ANIMATION_MODULE_TYPE, useValue: 'NoopAnimations' }]);
 
             selectTab(1);
 
