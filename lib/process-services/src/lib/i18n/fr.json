@@ -26,16 +26,16 @@
     },
     "PROPERTIES": {
       "TASK_NAME": "Tâche",
-      "THUMBNAIL": "Miniature",
+      "THUMBNAIL": "Vignette",
       "DURATION": "Durée",
       "PARENT_TASK_ID": "ID de la tâche parent",
       "NAME": "Nom de la tâche",
-      "ASSIGNEE": "Personne assignée",
-      "ASSIGNEE_DEFAULT": "Aucune personne assignée",
+      "ASSIGNEE": "Personne affectée",
+      "ASSIGNEE_DEFAULT": "Aucune personne affectée",
       "PRIORITY": "Priorité",
       "DUE_DATE": "Date d'échéance",
       "DUE_DATE_DEFAULT": "Aucune date",
-      "STATUS": "Statut",
+      "STATUS": "État",
       "CATEGORY": "Catégorie",
       "CATEGORY_DEFAULT": "Aucune catégorie",
       "PARENT_NAME": "Nom du parent",
@@ -60,19 +60,19 @@
         "INFO_DRAWER_TITLE": "Activités",
         "INFO_DRAWER_TAB_ACTIVITY_TITLE": "Activité",
         "INFO_DRAWER_TAB_DETAILS_TITLE": "Détails",
-        "ASSIGNEE": "Personne assignée",
-        "DUE": "Echéance",
+        "ASSIGNEE": "Personne affectée",
+        "DUE": "Échéance",
         "FORM": "Formulaire",
         "PEOPLE": "Personnes avec lesquelles cette tâche est partagée",
         "COMMENTS": "Commentaires",
         "CHECKLIST": "Liste de contrôle",
         "INVOLVED_PEOPLE": "Personnes impliquées",
         "ADD_PEOPLE": "Ajouter des personnes et des groupes",
-        "ADD_ASSIGNEE": "Ajouter une nouvelle personne assignée"
+        "ADD_ASSIGNEE": "Ajouter une nouvelle personne affectée"
       },
       "BUTTON": {
         "COMPLETE": "Terminer",
-        "CLAIM": "S'attribuer",
+        "CLAIM": "Se l'attribuer",
         "UNCLAIM": "Libérer",
         "DRAG-ATTACHMENT": "Déposez des fichiers pour les importer",
         "UPLOAD-ATTACHMENT": "Importer la pièce jointe"
@@ -85,10 +85,10 @@
         "NONE": "Aucun formulaire"
       },
       "DUE": {
-        "NONE": "Pas de date prévue"
+        "NONE": "Aucune date d'échéance"
       },
       "ASSIGNEE": {
-        "NONE": "Aucune personne assignée"
+        "NONE": "Aucune personne affectée"
       },
       "PEOPLE": {
         "NONE": "Aucune personne impliquée"
@@ -129,7 +129,7 @@
           "NAME": "Nom",
           "DESCRIPTION": "Description",
           "ATTACHFORM": "Joindre un formulaire",
-          "ASSIGNEE": "Personne assignée",
+          "ASSIGNEE": "Personne affectée",
           "FORM": "Formulaire",
           "DATE": "Choisir la date"
         },
@@ -146,10 +146,10 @@
       }
     },
     "PEOPLE": {
-      "ASSIGNEE": "Personne assignée",
+      "ASSIGNEE": "Personne affectée",
       "DIALOG_CLOSE": "Fermer",
       "ADD_USER": "Ajouter",
-      "ADD_ASSIGNEE": "Assigner",
+      "ADD_ASSIGNEE": "Affecter",
       "SEARCH_USER": "Rechercher des utilisateurs",
       "SEARCH": {
         "NO_USERS": "Aucune personne à impliquer trouvée"
@@ -160,7 +160,7 @@
         "HEADER": "Cette liste est vide",
         "DRAG-AND-DROP": {
           "TITLE": "Glissez-déposez",
-          "SUBTITLE": "les fichiers à importer"
+          "SUBTITLE": "pour importer des fichiers"
         }
       },
       "EMPTY-LIST": {
@@ -198,16 +198,16 @@
     "PROPERTIES": {
       "PROCESS_NAME": "Processus",
       "NAME": "Nom",
-      "THUMBNAIL": "Miniature",
-      "STATUS": "Statut",
+      "THUMBNAIL": "Vignette",
+      "STATUS": "État",
       "END_DATE": "Date de fin",
       "END_DATE_DEFAULT": "Aucune date",
       "CATEGORY": "Catégorie",
       "CATEGORY_DEFAULT": "Aucune catégorie",
       "CREATED_BY": "Créé par",
-      "CREATED_BY_DEFAULT": "Aucune personne assignée",
+      "CREATED_BY_DEFAULT": "Aucune personne affectée",
       "CREATED": "Créé",
-      "BUSINESS_KEY": "Clé de processus métier",
+      "BUSINESS_KEY": "Clé métier",
       "BUSINESS_KEY_DEFAULT": "Aucune",
       "DESCRIPTION": "Description",
       "DESCRIPTION_DEFAULT": "Aucune description",
@@ -226,10 +226,10 @@
         "STARTED": "Démarré",
         "ENDED": "Terminé",
         "COMMENTS": "Commentaires",
-        "START_FORM": "Démarrer le formulaire",
+        "START_FORM": "Formulaire de démarrage",
         "TASKS_ACTIVE": "Tâches actives",
         "TASKS_COMPLETED": "Tâches terminées",
-        "TASK_SUBTITLE": "Assigné à {{user}}, créé le {{created}}",
+        "TASK_SUBTITLE": "Affecté à {{user}}, créé le {{created}}",
         "REFRESH": "Actualiser"
       },
       "BUTTON": {
@@ -272,7 +272,7 @@
         "LABEL": {
           "NAME": "Nom",
           "VALUE": "Valeur",
-          "SCOPE": "Etendue"
+          "SCOPE": "Portée"
         }
       },
       "EDIT_DIALOG": {
@@ -314,7 +314,7 @@
         "HEADER": "Cette liste est vide",
         "DRAG-AND-DROP": {
           "TITLE": "Glissez-déposez",
-          "SUBTITLE": "les fichiers à importer"
+          "SUBTITLE": "pour importer des fichiers"
         }
       },
       "EMPTY-LIST": {
@@ -329,14 +329,14 @@
   "APP": {
     "DIALOG": {
       "START": "Continuer",
-      "TITLE": "Sélectionner une application",
-      "LIST": "Liste d'application",
+      "TITLE": "Sélectionner une application de processus",
+      "LIST": "Liste des applications de processus",
       "ERROR": "Nous rencontrons un problème de connexion à Process Services"
     }
   },
   "ATTACH-FILE": {
     "DIALOG": {
-      "LOGIN": "Se connecter à '{{ ecmHost }}'"
+      "LOGIN": "Se connecter à « {{ ecmHost }} »"
     },
     "ACTIONS": {
       "LOGIN": "Connexion",

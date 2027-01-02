@@ -11,7 +11,7 @@
       "STATUS": "الحالة",
       "START_DATE": "تاريخ البدء",
       "COMPLETED_DATE": "تاريخ الإكمال",
-      "COMPLETED_BY": "إكمال بواسطة",
+      "COMPLETED_BY": "تم الإكمال بواسطة",
       "ID": "المعرف",
       "INITIATOR": "بادئ",
       "STARTED_BY": "بدأ بواسطة",
@@ -84,7 +84,7 @@
       "DUE_DATE": "تاريخ الاستحقاق",
       "CREATED": "تم الإنشاء",
       "JSON_CELL": "Json",
-      "COMPLETED_BY": "إكمال بواسطة",
+      "COMPLETED_BY": "تم الإكمال بواسطة",
       "PRIORITY_VALUES": {
         "NONE": "لا يوجد",
         "LOW": "منخفضة",
@@ -192,7 +192,7 @@
       "DUE_DATE": "DueDate",
       "SORT": "فرز",
       "START_DATE": "StartDate",
-      "COMPLETED_BY": "إكمال بواسطة",
+      "COMPLETED_BY": "تم الإكمال بواسطة",
       "COMPLETED_DATE": "CompletedDate",
       "CREATED_DATE": "CreatedDate",
       "CANDIDATE_GROUPS": "CandidateGroups"

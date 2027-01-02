@@ -38,7 +38,19 @@
       "WIDGET_UNSUPPORTED": "لا يمكن إظهار هذا الحقل: نوع الحقل {{ type }} غير متوفر.",
       "WIDGET_LOAD_FAILED": "لا يمكن إظهار هذا الحقل: فشل تحميل نوع الحقل {{ type }}.",
       "EXPAND_GROUP": "فتح {{ name }}",
-      "COLLAPSE_GROUP": "طي {{ name }}"
+      "COLLAPSE_GROUP": "طي {{ name }}",
+      "DATE_TIME_PICKER": {
+        "OPEN": "فتح التقويم",
+        "TITLE": "اختيار التاريخ والوقت",
+        "HOURS": "الساعات",
+        "HOURS_VALUE": "{{ value }} ساعات",
+        "MINUTES": "دقائق",
+        "MINUTES_VALUE": "{{ value }} دقائق",
+        "AM": "ص",
+        "PM": "م",
+        "OK": "موافق",
+        "CANCEL": "إلغاء"
+      }
     },
     "START_FORM": {
       "TITLE": "نموذج البدء"
@@ -153,6 +165,11 @@
         "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "تبديل القائمة"
       }
     },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
+      }
+    },
     "FILE_SIZE": {
       "BYTES": "بايت",
       "KB": "كيلوبايت",
@@ -174,7 +191,9 @@
       "ITEMS_RANGE": "إظهار {{ range }} من {{ total }}",
       "ITEMS_PER_PAGE": "عناصر لكل صفحة",
       "CURRENT_PAGE": "الصفحة {{ number }}",
-      "TOTAL_PAGES": "من {{ total }}"
+      "TOTAL_PAGES": "من {{ total }}",
+      "ONE_ITEM_FOUND": "تم العثور على نتيجة واحدة",
+      "TOTAL_ITEMS_FOUND": "تم العثور على {{ totalItems }} نتيجة"
     },
     "DIALOG": {
       "DOWNLOAD_ZIP": {
@@ -376,7 +395,7 @@
     }
   },
   "LOGIN": {
-    "LOGO": "ألفريسكو، اصنع تدفق الأعمال",
+    "LOGO": "Alfresco، اصنع تدفق الأعمال",
     "LABEL": {
       "LOGIN": "تسجيل دخول",
       "USERNAME": "اسم المستخدم",
@@ -544,7 +563,7 @@
   "ERROR_CONTENT": {
     "UNKNOWN": {
       "TITLE": "نواجه مشكلة.",
-      "DESCRIPTION": "يبدو أن شيئًا ما خطأ قد حدث.",
+      "DESCRIPTION": "يبدو أن خطأ ما قد حدث.",
       "SECONDARY_BUTTON": {
         "TEXT": ""
       },

@@ -38,7 +38,19 @@
       "WIDGET_UNSUPPORTED": "Este campo não pode ser exibido: o tipo de campo {{ type }} não está disponível.",
       "WIDGET_LOAD_FAILED": "Este campo não pode ser exibido: o tipo de campo {{ type }} falhou ao carregar.",
       "EXPAND_GROUP": "Expandir {{ name }}",
-      "COLLAPSE_GROUP": "Recolher {{ name }}"
+      "COLLAPSE_GROUP": "Recolher {{ name }}",
+      "DATE_TIME_PICKER": {
+        "OPEN": "Abrir calendário",
+        "TITLE": "Escolha a data e a hora",
+        "HOURS": "Horas",
+        "HOURS_VALUE": "{{ value }} horas",
+        "MINUTES": "Minutos",
+        "MINUTES_VALUE": "{{ value }} minutos",
+        "AM": "AM",
+        "PM": "PM",
+        "OK": "OK",
+        "CANCEL": "Cancelar"
+      }
     },
     "START_FORM": {
       "TITLE": "Formulário inicial"
@@ -153,6 +165,11 @@
         "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "Alternar menu"
       }
     },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
+      }
+    },
     "FILE_SIZE": {
       "BYTES": "Bytes",
       "KB": "KB",
@@ -174,7 +191,9 @@
       "ITEMS_RANGE": "Mostrando {{ range }} de {{ total }}",
       "ITEMS_PER_PAGE": "Itens por página",
       "CURRENT_PAGE": "Página {{ number }}",
-      "TOTAL_PAGES": "de {{ total }}"
+      "TOTAL_PAGES": "de {{ total }}",
+      "ONE_ITEM_FOUND": "1 resultado encontrado",
+      "TOTAL_ITEMS_FOUND": "{{ totalItems }} resultados encontrados"
     },
     "DIALOG": {
       "DOWNLOAD_ZIP": {

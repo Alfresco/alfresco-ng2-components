@@ -13,9 +13,9 @@
       "VIEW": "Visualizza",
       "UPLOAD": {
         "TITLE": "Carica la nuova versione",
-        "TOOLTIP": "Limite: è necessario caricare un file con lo stesso nome per crearne una nuova versione.",
-        "MAJOR": "modifiche essenziali ({{version}})",
-        "MINOR": "modifiche non essenziali ({{version}})",
+        "TOOLTIP": "Limitazione: è necessario caricare un file con lo stesso nome per crearne una nuova versione",
+        "MAJOR": "modifiche principali ({{version}})",
+        "MINOR": "modifiche secondarie ({{version}})",
         "COMMENT": "Lasciare un commento",
         "ADD": "Aggiungi nuova versione",
         "CANCEL": "Annulla",
@@ -32,18 +32,18 @@
   },
   "ADF-NEW-VERSION-UPLOADER": {
     "DIALOG_LIST": {
-      "TITLE": "Gestione versioni",
+      "TITLE": "Gestisci versioni",
       "CLOSE": "Chiudi"
     },
     "DIALOG_UPLOAD": {
-      "TITLE": "Caricare la nuova versione",
+      "TITLE": "Carica nuova versione",
       "CANCEL": "Annulla",
       "UPLOAD": "Carica"
     }
   },
   "ADF_VERSION_COMPARISON": {
     "CURRENT_VERSION": "Corrente",
-    "NEW_VERSION": "Nuovo",
+    "NEW_VERSION": "Nuova",
     "ACCESSIBILITY": {
       "ICON_TEXT": "Tipo di elemento {{ type }}",
       "ARROW_ICON": "Icona freccia destra"
@@ -59,7 +59,7 @@
       "CREATED_BY": "Creato da",
       "THUMBNAIL": "Miniatura",
       "NAME": "Nome",
-      "LOCATION": "Località",
+      "LOCATION": "Posizione",
       "SIZE": "Dimensione",
       "DELETED_ON": "Eliminato",
       "DELETED_BY": "Eliminato da",
@@ -74,7 +74,7 @@
       "REMOVE": "Rimuovi",
       "DOWNLOAD": "Scarica"
     },
-    "LOADER_LABEL": "Caricatore elenco documenti",
+    "LOADER_LABEL": "Indicatore di caricamento dell'elenco documenti",
     "FILE_AUTO_DOWNLOAD_DIALOG": {
       "HEADER": "Il processo di caricamento dell'anteprima non risponde",
       "LABEL": "Scaricare per visualizzare il documento o annullare per continuare senza anteprima.",
@@ -93,7 +93,7 @@
     }
   },
   "DROPDOWN": {
-    "PLACEHOLDER_LABEL": "Elenco sito",
+    "PLACEHOLDER_LABEL": "Elenco siti",
     "MY_FILES_OPTION": "I miei file"
   },
   "NODE_SELECTOR": {
@@ -152,7 +152,7 @@
       "ONE_EXISTING_TAG_AVAILABLE": "Un tag disponibile per {{ wordTyped }}",
       "EXISTING_TAGS_AVAILABLE": "{{ tagsCount }} tag esistenti disponibili per {{ wordTyped }}",
       "TITLE": "Crea tag",
-      "CREATE_TAG": "Creare: {{tag}}",
+      "CREATE_TAG": "Crea: {{tag}}",
       "TAG_SEARCH_PLACEHOLDER": "Cerca tag",
       "ERRORS": {
         "EXISTING_TAG": "Tag già presente",
@@ -160,7 +160,7 @@
         "EMPTY_TAG": "Il nome del tag non può contenere solo spazi",
         "FETCH_TAGS": "Errore durante il recupero dei tag",
         "CREATE_TAGS": "Errore durante la creazione dei tag",
-        "SPECIAL_CHARACTERS": "Il nome tag non può contenere caratteri vietati"
+        "SPECIAL_CHARACTERS": "Il nome del tag non può contenere caratteri vietati"
       },
       "TOOLTIPS": {
         "DELETE_TAG": "Elimina tag"
@@ -181,7 +181,7 @@
     "NO_EXISTING_CATEGORIES_ANNOUNCEMENT": "Nessuna categoria esistente per {{ wordTyped }}",
     "ONE_EXISTING_CATEGORY_AVAILABLE": "Una categoria disponibile per {{ wordTyped }}",
     "EXISTING_CATEGORIES_AVAILABLE": "{{ categoriesCount }} categorie esistenti disponibili per {{ wordTyped }}",
-    "GENERIC_CREATE": "Creare: {{name}}",
+    "GENERIC_CREATE": "Crea: {{name}}",
     "NAME": "Nome categoria",
     "LOADING": "Caricamento in corso",
     "NO_CATEGORIES_ADDED": "Al momento non vi sono categorie aggiunte",
@@ -200,8 +200,8 @@
   },
   "ADF_FILE_UPLOAD": {
     "BUTTON": {
-      "MINIMIZE": "Minimizzare",
-      "MAXIMIZE": "Massimizzare",
+      "MINIMIZE": "Minimizza",
+      "MAXIMIZE": "Ingrandisci",
       "CLOSE": "Chiudi",
       "STOP_ALL": "Interrompi i caricamenti",
       "STOP_FILE": "Interrompi il caricamento",
@@ -224,7 +224,7 @@
     "ARIA-LABEL": {
       "VERSION": "Versione file {{ version }}",
       "DIALOG": "Elenco caricamenti",
-      "DIALOG_MAXIMIZE": "Massimizza finestra di caricamento",
+      "DIALOG_MAXIMIZE": "Ingrandisci finestra di caricamento",
       "DIALOG_MINIMIZE": "Minimizza finestra di caricamento",
       "DIALOG_CLOSE": "Chiudi finestra di caricamento",
       "STOP_ALL": "Interrompi i caricamenti",
@@ -246,20 +246,20 @@
     },
     "VERSION": {
       "MESSAGES": {
-        "NO_ACCEPTED_FILE_TYPES": "L'impostazione \"acceptedFilesType\" non influisce sui caricamenti di nuove versioni. Il tipo di file sarà identico al file originale.",
+        "NO_ACCEPTED_FILE_TYPES": "L'impostazione \"acceptedFilesType\" non influisce sui caricamenti di nuove versioni. Il tipo di file sarà identico a quello del file originale.",
         "INCOMPATIBLE_VERSION": "È possibile caricare solo un file dello stesso tipo come nuova versione."
       }
     },
     "MESSAGES": {
       "UPLOAD_CANCELED": "Caricamento annullato",
-      "UPLOAD_PROGRESS": "Caricato {{ completed }} / {{ total }}",
-      "UPLOAD_ERROR": "Caricamento di {{ total }} non eseguito correttamente",
+      "UPLOAD_PROGRESS": "Caricati {{ completed }} / {{ total }}",
+      "UPLOAD_ERROR": "{{ total }} caricamento non riuscito",
       "UPLOAD_ERRORS": "{{ total }} caricamenti non riusciti",
       "PROGRESS": "Caricamento in corso...",
       "FOLDER_ALREADY_EXIST": "Cartella {0} già presente",
-      "FOLDER_NOT_SUPPORTED": "Il browser non supporta il caricamento di cartelle, prova con un altro browser",
-      "REMOVE_FILE_ERROR": "Impossibile rimuovere {{ fileName }}, riprova o verifica con il team IT.",
-      "REMOVE_FILES_ERROR": "Impossibile rimuovere {{ total }} file. Riprova o verifica con il team IT.",
+      "FOLDER_NOT_SUPPORTED": "Il browser non supporta il caricamento di cartelle, provare con un altro browser",
+      "REMOVE_FILE_ERROR": "Impossibile rimuovere {{ fileName }}, riprovare o rivolgersi al team IT.",
+      "REMOVE_FILES_ERROR": "Impossibile rimuovere {{ total }} file. Riprovare o rivolgersi al team IT.",
       "EXCEED_MAX_FILE_SIZE": "Il file {{ fileName }} è più grande delle dimensioni del file consentite"
     },
     "ACTION": {
@@ -289,14 +289,14 @@
       "ARIA-LABEL": "Stringa di ricerca"
     },
     "RESULTS": {
-      "SUMMARY": "Trovati {{numResults}} risultati per {{searchTerm}}",
+      "SUMMARY": "Risultati trovati per {{searchTerm}}: {{numResults}}",
       "NONE": "Nessun risultato trovato per {{searchTerm}}",
       "ERROR": "Si è verificato un problema durante la ricerca. Riprovare.",
       "WILL_CONTAIN": "I risultati includeranno '{{searchTerm}}'",
       "COLUMNS": {
         "NAME": "Nome visualizzato",
         "MODIFIED_BY": "Modificato da",
-        "MODIFIED_AT": "Modificato in"
+        "MODIFIED_AT": "Modificato il"
       }
     },
     "FILTER": {
@@ -332,7 +332,7 @@
       "VALIDATION": {
         "REQUIRED-VALUE": "Valore obbligatorio",
         "NO-DAYS": "Nessun giorno selezionato.",
-        "INVALID-FORMAT": "Formato non valido.",
+        "INVALID-FORMAT": "Formato non valido",
         "INVALID-DATE": "Data non valida. La data deve essere nel formato '{{ requiredFormat }}'",
         "BEYOND-MAX-DATE": "La data è successiva alla data massima.",
         "INVALID-DATETIME": "Data/ora non valida. La data/ora deve essere specificata nel formato '{{ requiredFormat }}'",
@@ -429,8 +429,8 @@
     },
     "DATE_RANGE_ADVANCED": {
       "OPTIONS": {
-        "ANYTIME": "sempre",
-        "IN_LAST": "Nell’ultimo",
+        "ANYTIME": "Sempre",
+        "IN_LAST": "Negli ultimi",
         "BETWEEN": "Tra"
       },
       "IN_LAST_LABELS": {
@@ -500,12 +500,12 @@
       "SIZE": "Dimensione",
       "CREATOR": "Creatore",
       "CREATED_DATE": "Data di creazione",
-      "MODIFIER": "Modificatore",
+      "MODIFIER": "Modificato da",
       "MODIFIED_DATE": "Data di modifica",
       "CONTENT_TYPE": "Tipo di contenuto",
       "TAGS": "Tag",
       "NO_TAGS_ADDED": "Al momento non vi sono tag aggiunti",
-      "NO_ITEMS_MESSAGE": "Al momento non vi sono {{ groupTitle }} aggiunti",
+      "NO_ITEMS_MESSAGE": "Al momento non sono presenti elementi in {{ groupTitle }}",
       "SAVE_OR_DISCARD_CHANGES": "Salva o ignora le modifiche per continuare"
     },
     "SMART_FOLDER": {
@@ -529,14 +529,14 @@
     },
     "ERRORS": {
       "GENERIC": "Errore nell’aggiornamento della proprietà",
-      "409": "Nome duplicato della sottodirectory non consentito [409]",
+      "409": "Nome duplicato dell'elemento figlio non consentito [409]",
       "422": "Valore della proprietà non valido"
     }
   },
   "SHARE": {
     "PUBLIC-LINK": "Link pubblico",
     "DIALOG-TITLE": "Condividi",
-    "DESCRIPTION": "Per copiarlo negli appunti, fai clic sul link seguente.",
+    "DESCRIPTION": "Per copiarlo negli appunti, fare clic sul link seguente.",
     "TITLE": "Link da condividere",
     "SHARE-LINK": "Condividi link",
     "SHARABLE-LINK-CREATED": "È stato creato un link condivisibile",
@@ -576,14 +576,14 @@
       "ADD-ACTION": "Aggiungi",
       "CLOSE-ACTION": "Annulla",
       "BASE-DIALOG-TITLE": "Cerca un gruppo o una persona da aggiungere...",
-      "BASE_DIALOG_SCREEN_READER_TITLE": "Aggiungi permessi utente o gruppo",
+      "BASE_DIALOG_SCREEN_READER_TITLE": "Aggiungi autorizzazione utente o gruppo",
       "EVERYONE": "Tutti",
       "USER-GROUP-LIST": "Elenco di utenti o gruppi",
       "REMOVE_USER_GROUP": "Rimuovi"
     },
     "COLUMN": {
       "NAME": "Utenti e gruppi ({{ count }})",
-      "LOCATION": "Località",
+      "LOCATION": "Posizione",
       "BULK-ROLE": "Imposta tutti i ruoli su"
     },
     "LABELS": {
@@ -601,13 +601,13 @@
       "EMPTY-PERMISSION": "Nessun utente/gruppo",
       "EMPTY-SUBTITLE": "Aggiungere un utente/gruppo per gestire l'autorizzazione.",
       "NO-MEMBERS": "Aggiungi gruppi o utenti per gestire i ruoli",
-      "PERMISSION-BULK-UPDATE-SUCCESS": "{{user}} utenti {{group}} gruppi aggiornati",
+      "PERMISSION-BULK-UPDATE-SUCCESS": "{{user}} utente/i e {{group}} gruppo/i aggiornati",
       "PERMISSION-UPDATE-SUCCESS": "Utente/gruppo aggiornato",
       "PERMISSION-UPDATE-FAIL": "Impossibile aggiornare utente/gruppo",
-      "PERMISSION-BULK-DELETE-SUCCESS": "{{user}} utenti {{group}} gruppi eliminati",
+      "PERMISSION-BULK-DELETE-SUCCESS": "{{user}} utente/i e {{group}} gruppo/i eliminati",
       "PERMISSION-DELETE-SUCCESS": "Utente/gruppo eliminato",
       "PERMISSION-DELETE-FAIL": "Impossibile eliminare utente/gruppo",
-      "PERMISSION-ADD-SUCCESS": "{{user}} utenti {{group}} gruppi aggiunti",
+      "PERMISSION-ADD-SUCCESS": "{{user}} utente/i e {{group}} gruppo/i aggiunti",
       "PERMISSION-ADD-FAIL": "Impossibile aggiungere utente/gruppo",
       "INHERIT-ENABLE-SUCCESS": "Autorizzazione ereditata abilitata",
       "INHERIT-DISABLE-SUCCESS": "Autorizzazione ereditata disabilitata",
@@ -625,12 +625,12 @@
   },
   "USER_ICON": {
     "GROUP_ICON_ALT": "Icona del gruppo",
-    "GROUP_USER_SELECTED_ALT": "Gruppo selezionato o icona utente"
+    "GROUP_USER_SELECTED_ALT": "Icona del gruppo o dell'utente selezionato"
   },
   "ADF-TREE-VIEW": {
     "MISSING-ID": "Nessun nodeId fornito!",
     "ACCESSIBILITY": {
-      "ARIA_LABEL": "Attiva/Disattiva {{ name }}"
+      "ARIA_LABEL": "Espandi/comprimi {{ name }}"
     }
   },
   "ADF-TREE": {
@@ -665,9 +665,9 @@
       "NONE": "Non è un membro"
     },
     "VISIBILITY": {
-      "PRIVATE": "Privato",
-      "PUBLIC": "Pubblico",
-      "MODERATED": "Moderato"
+      "PRIVATE": "Privata",
+      "PUBLIC": "Pubblica",
+      "MODERATED": "Moderata"
     },
     "HINTS": {
       "SITE_TITLE_EXISTS": "Nome libreria già utilizzato"
@@ -696,7 +696,7 @@
       "DROPDOWN": "Apri il menu breadcrumb per {{folderName}}"
     },
     "HEADER": {
-      "SELECTED": "Selezionate ({{ count }})"
+      "SELECTED": "Selezionati ({{ count }})"
     },
     "COMPACT_MENU": {
       "OPEN_COMPACT_BREADCRUMB_BUTTON": "Cartelle superiori ({{ parentsCounter }})",
@@ -741,11 +741,11 @@
   "TAG_NODE_LIST": {
     "VIEW_MORE": "Visualizza altri {{ count }}"
   },
-  "swsdp": "Esempio: Progetto di sviluppo di sito Web",
+  "swsdp": "Esempio: Progetto di design di un sito Web",
   "ADF_LIBRARY_MEMBERSHIP_MESSAGES": {
     "ERRORS": {
-      "INVALID_RECEIVER_EMAIL": "Indirizzo email del destinatario non valido. Contattare l'IT.",
-      "INVALID_SENDER_EMAIL": "L'indirizzo email deve essere valido prima della richiesta di accesso.",
+      "INVALID_RECEIVER_EMAIL": "Indirizzo e-mail del destinatario non valido. Contattare l'IT.",
+      "INVALID_SENDER_EMAIL": "L'indirizzo e-mail deve essere valido prima della richiesta di accesso.",
       "JOIN_CANCEL_FAILED": "Impossibile annullare la richiesta di partecipazione",
       "JOIN_REQUEST_FAILED": "Impossibile partecipare alla libreria"
     },
@@ -757,10 +757,10 @@
   },
   "NODE_FAVORITE_DIRECTIVE": {
     "MESSAGES": {
-      "NODE_ADDED": "Aggiunto {{ name }} ai preferiti",
-      "NODES_ADDED": "Aggiunti {{ number }} elementi ai preferiti",
-      "NODE_REMOVED": "Rimosso {{ name }} dai preferiti",
-      "NODES_REMOVED": "Rimossi {{ number }} elementi dai preferiti"
+      "NODE_ADDED": "{{ name }} aggiunto ai preferiti",
+      "NODES_ADDED": "{{ number }} elementi aggiunti ai preferiti",
+      "NODE_REMOVED": "{{ name }} rimosso dai preferiti",
+      "NODES_REMOVED": "{{ number }} elementi rimossi dai preferiti"
     }
   }
 }
