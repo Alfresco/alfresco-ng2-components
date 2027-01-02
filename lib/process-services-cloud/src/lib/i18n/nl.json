@@ -3,7 +3,7 @@
     "MESSAGES": {
       "TITLE": "Geen processen gevonden",
       "SUBTITLE": "Maak een nieuw proces dat u later gemakkelijk wilt kunnen vinden",
-      "NONE": "Geen procesinstancefilter geselecteerd."
+      "NONE": "Geen procesinstantiefilter geselecteerd."
     },
     "PROPERTIES": {
       "NAME": "Procesnaam",
@@ -16,11 +16,11 @@
       "INITIATOR": "Initiator",
       "STARTED_BY": "Gestart door",
       "APP_NAME": "Toepassingsnaam",
-      "BUSINESS_KEY": "Business key",
+      "BUSINESS_KEY": "Bedrijfssleutel",
       "DESCRIPTION": "Beschrijving",
       "LAST_MODIFIED": "Laatst gewijzigd",
       "PROCESS_NAME": "Procesnaam",
-      "PROCESS_DEFINITION_NAME": "Naam procesdefinitie",
+      "PROCESS_DEFINITION_NAME": "Naam van procesdefinitie",
       "PARENT_TASK_ID": "Id bovenliggende taak",
       "PROCESS_DEF_ID": "Procesdefinitie-id",
       "PROCESS_DEF_KEY": "Procesdefinitiesleutel",
@@ -44,7 +44,7 @@
       },
       "ERROR": {
         "LOAD_PROCESS_DEFS": "Kan procesdefinities niet laden, controleer of u over toegang beschikt.",
-        "START": "Kan geen nieuwe procesinstance starten, controleer of u over toegang beschikt.",
+        "START": "Kan geen nieuwe procesinstantie starten, controleer of u over toegang beschikt.",
         "OUTCOME_NOT_FOUND": "De aangevraagde formulieractie is niet meer beschikbaar.",
         "PROCESS_NAME_REQUIRED": "Procesnaam is vereist",
         "PROCESS_DEFINITION_REQUIRED": "Procesdefinitie is vereist",
@@ -79,7 +79,7 @@
       "ID": "Id",
       "STATUS": "Status",
       "PRIORITY": "Prioriteit",
-      "CREATED_DATE": "Datum gemaakt",
+      "CREATED_DATE": "Aanmaakdatum",
       "LAST_MODIFIED": "Laatst gewijzigd",
       "DUE_DATE": "Vervaldatum",
       "CREATED": "Aangemaakt",
@@ -120,7 +120,7 @@
       "ALL": "Alle",
       "CREATED": "Aangemaakt",
       "ASSIGNED": "Toegewezen",
-      "SUSPENDED": "Uitgesteld",
+      "SUSPENDED": "Opgeschort",
       "CANCELLED": "Geannuleerd",
       "COMPLETED": "Voltooid"
     },
@@ -148,7 +148,7 @@
     "STATUS": {
       "ALL": "Alle",
       "RUNNING": "Wordt uitgevoerd",
-      "SUSPENDED": "Uitgesteld",
+      "SUSPENDED": "Opgeschort",
       "CANCELLED": "Geannuleerd",
       "COMPLETED": "Voltooid"
     },
@@ -161,7 +161,7 @@
     "ERROR": {
       "MESSAGE": "Voer een andere waarde in",
       "REQUIRED": "Veld vereist",
-      "DATE": "Datumnotatie dd-mm-jjjj",
+      "DATE": "Datumnotatie DD/MM/JJJJ",
       "MAXIMUM_LENGTH": "Lengte overschreden, max. {{characters}} tekens."
     }
   },
@@ -241,7 +241,7 @@
       "PROCESS_NAME": "Procesnaam",
       "APP_VERSION": "AppVersion",
       "STARTED_DATE": "Begindatum",
-      "SUSPENDED_DATE": "Uitstellingsdatum",
+      "SUSPENDED_DATE": "Opschortingsdatum",
       "STARTED_BY": "Gestart door",
       "COMPLETED_DATE": "Voltooiingsdatum",
       "MAIN_PROCESS_ID": "Hoofdproces-id",
@@ -260,10 +260,10 @@
       "START_DATE": "Begindatum",
       "END_DATE": "Einddatum",
       "ID": "Id",
-      "BUSINESS_KEY": "Business key"
+      "BUSINESS_KEY": "Bedrijfssleutel"
     },
     "ERROR": {
-      "DATE": "Datumnotatie dd-mm-jjjj",
+      "DATE": "Datumnotatie DD/MM/JJJJ",
       "INDALID_START_DATE": "Ongeldige begindatum",
       "INDALID_END_DATE": "Ongeldige einddatum",
       "INVALID_DATE_FILTER": "Filteroptie voor datum wordt niet ondersteund"
@@ -321,12 +321,12 @@
       "CATEGORY_DEFAULT": "Geen categorie",
       "PARENT_NAME": "Naam bovenliggend element",
       "PARENT_NAME_DEFAULT": "Geen bovenliggend element",
-      "CREATED_BY": "Gemaakt door",
+      "CREATED_BY": "Aangemaakt door",
       "CREATED": "Aangemaakt",
       "END_DATE": "Einddatum",
       "ID": "Id",
-      "PROCESS_INSTANCE_ID": "Procesinstance-id",
-      "PROCESS_INSTANCE_ID_DEFAULT": "Geen procesinstance-id",
+      "PROCESS_INSTANCE_ID": "Procesinstantie-id",
+      "PROCESS_INSTANCE_ID_DEFAULT": "Geen procesinstantie-id",
       "DESCRIPTION": "Beschrijving",
       "DESCRIPTION_DEFAULT": "Geen beschrijving",
       "FORM_NAME": "Formuliernaam",
@@ -348,7 +348,7 @@
       "DESCRIPTION": "Beschrijving",
       "DESCRIPTION_DEFAULT": "Geen beschrijving",
       "STATUS": "Status",
-      "BUSINESS_KEY": "Business key",
+      "BUSINESS_KEY": "Bedrijfssleutel",
       "INITIATOR": "Initiator",
       "START_DATE": "Gestart",
       "LAST_MODIFIED": "Bijgewerkt",
@@ -361,15 +361,15 @@
       "TITLE": "Geen formulier beschikbaar",
       "SUBTITLE": "Voeg een formulier bij dat later kan worden weergegeven",
       "BUTTONS": {
-        "COMPLETE": "Voltooid",
+        "COMPLETE": "Voltooien",
         "CANCEL": "Annuleren",
         "CLAIM": "Claimen",
         "UNCLAIM": "Vrijgeven"
       }
     },
     "ERROR": {
-      "INVALID_DESTINATION_FOLDER_PATH": "Ongeldig pad doelmap",
-      "DESTINATION_FOLDER_PATH_ERROR": "Het doelpad is onjuist of bestaat niet, terugdraaien naar -mijn- locatie"
+      "INVALID_DESTINATION_FOLDER_PATH": "Ongeldig pad naar doelmap",
+      "DESTINATION_FOLDER_PATH_ERROR": "Het doelpad is onjuist of bestaat niet, er wordt teruggedraaid naar de locatie -my-"
     }
   },
   "ADF_CLOUD_FORM_COMPONENT": {

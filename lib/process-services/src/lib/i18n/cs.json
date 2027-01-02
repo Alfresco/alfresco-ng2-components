@@ -73,7 +73,7 @@
       "BUTTON": {
         "COMPLETE": "Dokončit",
         "CLAIM": "Převzít",
-        "UNCLAIM": "Vzdát se",
+        "UNCLAIM": "Uvolnit",
         "DRAG-ATTACHMENT": "Přetáhněte soubory, které chcete odeslat",
         "UPLOAD-ATTACHMENT": "Odeslat přílohu"
       },
@@ -139,7 +139,7 @@
         },
         "ERROR": {
           "REQUIRED": "Povinné pole",
-          "DATE": "Formát data je DD/MM/RRRR",
+          "DATE": "Formát data je DD/MM/YYYY",
           "MAXIMUM_LENGTH": "Přesáhli jste délku (maximálně lze zadat {{characters}} znaků).",
           "MESSAGE": "Zadejte jinou hodnotu"
         }
@@ -226,7 +226,7 @@
         "STARTED": "Zahájeno",
         "ENDED": "Ukončeno",
         "COMMENTS": "Komentáře",
-        "START_FORM": "Spustit formulář",
+        "START_FORM": "Formulář zahájení",
         "TASKS_ACTIVE": "Aktivní úkoly",
         "TASKS_COMPLETED": "Dokončené úkoly",
         "TASK_SUBTITLE": "Přiřazeno: {{user}}. Vytvořeno k {{created}}",
@@ -354,7 +354,7 @@
         "COMPLETE": "Dokončit",
         "CANCEL": "Zrušit",
         "CLAIM": "Převzít",
-        "UNCLAIM": "Vzdát se"
+        "UNCLAIM": "Uvolnit"
       }
     },
     "COMPLETED_TASK": {

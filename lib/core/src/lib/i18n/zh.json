@@ -17,7 +17,7 @@
   "SAVE": "保存",
   "COMPLETE": "完成",
   "CANCEL": "取消",
-  "CLAIM": "申领",
+  "CLAIM": "认领",
   "UNCLAIM": "释放",
   "START PROCESS": "启动流程",
   "DATA_LOADING": "数据正在加载",
@@ -38,7 +38,19 @@
       "WIDGET_UNSUPPORTED": "无法显示此字段：字段类型 {{ type }} 不可用。",
       "WIDGET_LOAD_FAILED": "无法显示此字段：字段类型 {{ type }} 加载失败。",
       "EXPAND_GROUP": "展开 {{ name }}",
-      "COLLAPSE_GROUP": "折叠 {{ name }}"
+      "COLLAPSE_GROUP": "折叠 {{ name }}",
+      "DATE_TIME_PICKER": {
+        "OPEN": "打开日历",
+        "TITLE": "选择日期和时间",
+        "HOURS": "小时",
+        "HOURS_VALUE": "{{ value }} 小时",
+        "MINUTES": "分钟",
+        "MINUTES_VALUE": "{{ value }} 分钟",
+        "AM": "上午",
+        "PM": "下午",
+        "OK": "确定",
+        "CANCEL": "取消"
+      }
     },
     "START_FORM": {
       "TITLE": "启动表单"
@@ -71,7 +83,7 @@
         "INVALID_DECIMAL_PRECISION": "小数值不正确,小数点后最多应为 {{precision}} 位数字。",
         "INVALID_DATE": "使用其他日期格式",
         "INVALID_DATE_FORMAT": "日期格式无效。",
-        "INVALID_VALUE": "使用其他值",
+        "INVALID_VALUE": "输入其他值",
         "NOT_GREATER_THAN": "不能大于 {{ maxValue }}",
         "NOT_LESS_THAN": "不能小于 {{ minValue }}",
         "AT_LEAST_LONG": "至少输入 {{ minLength }} 个字符",
@@ -85,7 +97,7 @@
       }
     },
     "FORM_RENDERER": {
-      "NAMELESS_TASK": "无名称的任务",
+      "NAMELESS_TASK": "无名称任务",
       "ROW_LABEL": "第 {{ number }} 行",
       "DELETE_ROW": "删除行",
       "TAB_VALIDATION_ERRORS_LABEL": "{{ tabTitle }} 包含验证错误",
@@ -153,6 +165,11 @@
         "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "切换菜单"
       }
     },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
+      }
+    },
     "FILE_SIZE": {
       "BYTES": "字节",
       "KB": "KB",
@@ -167,14 +184,16 @@
     "PAGINATION": {
       "ARIA": {
         "ITEMS_PER_PAGE": "页面大小选择器",
-        "CURRENT_PAGE": "当前页面选择器",
+        "CURRENT_PAGE": "当前页选择器",
         "PREVIOUS_PAGE": "上一页按钮",
         "NEXT_PAGE": "下一页按钮"
       },
-      "ITEMS_RANGE": "显示第 {{ range }} 项，共 {{ total }} 项",
-      "ITEMS_PER_PAGE": "每页的项目",
-      "CURRENT_PAGE": "第 {{ number }}页",
-      "TOTAL_PAGES": "/共 {{ total }} 页"
+      "ITEMS_RANGE": "显示 {{ range }}，共 {{ total }}",
+      "ITEMS_PER_PAGE": "每页条数",
+      "CURRENT_PAGE": "第 {{ number }} 页",
+      "TOTAL_PAGES": "共 {{ total }} 页",
+      "ONE_ITEM_FOUND": "找到 1 个结果",
+      "TOTAL_ITEMS_FOUND": "找到 {{ totalItems }} 个结果"
     },
     "DIALOG": {
       "DOWNLOAD_ZIP": {
@@ -192,19 +211,19 @@
       },
       "UNSAVED_CHANGES": {
         "TITLE": "未保存的更改",
-        "DESCRIPTION": "您在此屏幕上有未保存的更改。是否确定要在不保存更改的情况下离开?",
+        "DESCRIPTION": "此屏幕上有未保存的更改。确定要在不保存更改的情况下离开吗？",
         "DISCARD_CHANGES_BUTTON": "放弃更改"
       }
     },
     "BREADCRUMBS": {
-      "TITLE": "面包屑",
-      "SHOWALL": "查看全部"
+      "TITLE": "面包屑导航",
+      "SHOWALL": "显示全部"
     },
     "FILE_DIALOG": {
       "FILE_LOCK": "锁定文件",
       "ALLOW_OTHERS_CHECKBOX": "允许所有者修改此文件",
       "FILE_LOCK_CHECKBOX": "锁定文件",
-      "TIME_LOCK_CHECKBOX": "锁定时间",
+      "TIME_LOCK_CHECKBOX": "定时锁定",
       "SAVE_BUTTON": {
         "LABEL": "保存"
       },
@@ -218,10 +237,10 @@
       "FOLDER_NAME": {
         "LABEL": "名称",
         "ERRORS": {
-          "REQUIRED": "需要文件夹名称",
-          "SPECIAL_CHARACTERS": "文件夹名称不能包含 * \" < > \\ / ? : | 字符",
-          "ENDING_DOT": "文件夹名称不能以句点结尾 。",
-          "ONLY_SPACES": "文件夹名称不能只包含空格"
+          "REQUIRED": "文件夹名称为必填项",
+          "SPECIAL_CHARACTERS": "文件夹名称不能包含以下字符 * \" < > \\ / ? : |",
+          "ENDING_DOT": "文件夹名称不能以句点 . 结尾",
+          "ONLY_SPACES": "文件夹名称不能仅包含空格"
         }
       },
       "FOLDER_DESCRIPTION": {
@@ -245,23 +264,23 @@
     "MESSAGES": {
       "ERRORS": {
         "GENERIC": "此操作未成功，请重试或联系您的 IT 团队。",
-        "EXISTENT_FOLDER": "存在使用此名称的文件夹。请尝试使用其他名称。"
+        "EXISTENT_FOLDER": "已存在同名文件夹。请尝试其他名称。"
       }
     },
     "RESTORE_NODE": {
       "VIEW": "查看",
-      "PARTIAL_PLURAL": "{{ number }} 个项目无法恢复，因为恢复位置存在问题",
-      "NODE_EXISTS": "无法恢复，{{ name }} 项目已存在",
-      "LOCATION_MISSING": "无法恢复 {{ name }} 项目，原位置不存在",
-      "GENERIC": "恢复 {{ name }} 项目时出现问题",
-      "PLURAL": "成功恢复",
-      "SINGULAR": "{{ name }} 项目已恢复"
+      "PARTIAL_PLURAL": "由于还原位置存在问题，有 {{ number }} 个项目未还原",
+      "NODE_EXISTS": "无法还原，项目 {{ name }} 已存在",
+      "LOCATION_MISSING": "无法还原项目 {{ name }}，原位置已不存在",
+      "GENERIC": "还原项目 {{ name }} 时出现问题",
+      "PLURAL": "还原成功",
+      "SINGULAR": "项目 {{ name }} 已还原"
     },
     "DELETE_NODE": {
       "SINGULAR": "{{ name }} 已删除",
-      "PLURAL": "{{ number }} 个项目已删除",
-      "PARTIAL_SINGULAR": "已删除 {{ success }} 项目，{{ failed }} 无法删除",
-      "PARTIAL_PLURAL": "已删除 {{ success }} 项目，{{ failed }} 无法删除",
+      "PLURAL": "已删除 {{ number }} 个项目",
+      "PARTIAL_SINGULAR": "已删除 {{ success }} 个项目，{{ failed }} 个无法删除",
+      "PARTIAL_PLURAL": "已删除 {{ success }} 个项目，{{ failed }} 个无法删除",
       "ERROR_SINGULAR": "{{ name }} 无法删除",
       "ERROR_PLURAL": "{{ number }} 个项目无法删除"
     },
@@ -277,23 +296,23 @@
       "VALIDATORS": {
         "FLOAT_VALIDATION_ERROR": "使用数字格式",
         "INT_VALIDATION_ERROR": "使用整数格式",
-        "LONG_VALIDATION_ERROR": "使用长格式",
-        "LENGTH_VALIDATION_ERROR": "值的长度应该在 {{ minLength }} 和 {{ maxLength }} 之间",
-        "MATCH_VALIDATION_ERROR": "数值与模式不匹配：{{ expression }}",
-        "MINMAX_VALIDATION_ERROR": "值应该在 {{ minValue }} 和 {{ maxValue }} 之间",
+        "LONG_VALIDATION_ERROR": "使用长整数格式",
+        "LENGTH_VALIDATION_ERROR": "值的长度应介于 {{ minLength }} 和 {{ maxLength }} 之间",
+        "MATCH_VALIDATION_ERROR": "值与模式不匹配：{{ expression }}",
+        "MINMAX_VALIDATION_ERROR": "值应介于 {{ minValue }} 和 {{ maxValue }} 之间",
         "ONLY_POSITIVE_NUMBER": "仅允许正值"
       },
       "MORE": "更多"
     },
     "METADATA": {
       "BASIC": {
-        "HEADER": "属性",
+        "HEADER": "常规信息",
         "NAME": "名称",
         "TITLE": "标题",
         "DESCRIPTION": "说明",
         "AUTHOR": "作者",
         "MIMETYPE": "MIME 类型",
-        "SIZE": "尺寸",
+        "SIZE": "大小",
         "CREATOR": "创建者",
         "CREATED_DATE": "创建日期",
         "MODIFIER": "修改者",
@@ -303,7 +322,7 @@
       "CONTENT_TYPE": {
         "DIALOG": {
           "TITLE": "更改内容类型",
-          "DESCRIPTION": "对内容类型进行此更改将永久性地在文档中添加一些属性和存储的元数据.",
+          "DESCRIPTION": "更改内容类型将永久向文档添加一些属性和存储的元数据。",
           "CONFIRM": "确定要更改内容类型吗？",
           "CANCEL": "取消",
           "APPLY": "保存更改",
@@ -322,14 +341,14 @@
         "CLEAR": "清除",
         "TOGGLE": "切换值",
         "COPY_TO_CLIPBOARD": "双击以复制值",
-        "EDIT_ASPECTS": "编辑纵横比",
+        "EDIT_ASPECTS": "编辑方面",
         "SELECT_TEMPLATE": "单击以选择模板"
       },
       "ACCESSIBILITY": {
         "EDIT": "编辑 {{ sectionName }}",
-        "DATEPICKER": "使用箭头键在日期之间进行浏览。上下移动至同一天的下一周或上一周。左右移动到第二天或前一天。按 Enter（回车） 或 Return（返回） 键选择一个日期。",
+        "DATEPICKER": "使用方向键在日期之间导航。上下键移动到下一周或上一周的同一天。左右键移动到下一天或上一天。按 Enter 或 Return 键选择日期。",
         "COPY_TO_CLIPBOARD_MESSAGE": "值已复制到剪贴板",
-        "EDIT_ASPECTS": "编辑纵横比",
+        "EDIT_ASPECTS": "编辑方面",
         "SECTION": "{{ sectionName }} 部分"
       }
     },
@@ -352,25 +371,25 @@
     "FEATURE-FLAGS": {
       "OVERRIDES": "功能标志覆盖",
       "FILTER_OR_ADD_NEW": "筛选或新增",
-      "FILTER": "筛选",
-      "ADD_NEW": "新增功能标志(Shift + Enter)"
+      "FILTER": "筛选器",
+      "ADD_NEW": "新增功能标志 (Shift + Enter)"
     }
   },
   "COMMENTS": {
-    "PROFILE_IMAGE": "个人资料图像",
-    "NONE": "无注释",
+    "PROFILE_IMAGE": "头像",
+    "NONE": "无评论",
     "ADD": "添加",
     "HEADER": "评论 ({{ count }})",
     "CREATED_BY_HEADER": "创建者",
     "MESSAGE_HEADER": "消息",
-    "EMPTY_ERROR": "注释不能为空",
+    "EMPTY_ERROR": "评论不能为空",
     "DIALOG": {
       "TITLE": "新增评论",
       "LABELS": {
         "MESSAGE": "消息"
       },
       "BUTTON": {
-        "ADD": "添加注释",
+        "ADD": "添加评论",
         "CANCEL": "取消"
       }
     }
@@ -381,7 +400,7 @@
       "LOGIN": "登录",
       "USERNAME": "用户名",
       "PASSWORD": "密码",
-      "REMEMBER": "记住用户名和密码"
+      "REMEMBER": "记住我"
     },
     "ARIA-LABEL": {
       "SHOW-PASSWORD": "显示密码",
@@ -430,7 +449,7 @@
       "SORT_ASCENDING": "升序",
       "SORT_DESCENDING": "降序",
       "SORT_NONE": "无",
-      "SORT_DEFAULT": "可排序的",
+      "SORT_DEFAULT": "可排序",
       "SORT_ASCENDING_BY": "按 {{ string }} 升序排列",
       "SORT_DESCENDING_BY": "按 {{ string }} 降序排列",
       "ICON_TEXT": "项目类型 {{ type }}",
@@ -460,7 +479,7 @@
       "MISCELLANEOUS": "其他"
     },
     "COLUMNS_SELECTOR": {
-      "COLUMNS": "列",
+      "COLUMNS": "选择可见列",
       "SEARCH": "搜索",
       "APPLY": "应用",
       "COLUMNS_VISIBILITY": "选择要显示的列"
@@ -473,7 +492,7 @@
   "USER_PROFILE": {
     "LABELS": {
       "ECM": {
-        "JOB_TITLE": "作业标题"
+        "JOB_TITLE": "职位"
       },
       "BPM": {
         "TENANT": "租户"
@@ -482,7 +501,7 @@
     },
     "TAB": {
       "CS": "内容服务",
-      "PS": "流程服务"
+      "PS": "Process Services"
     }
   },
   "ADF_VIEWER": {
@@ -506,11 +525,11 @@
       "NEXT_PAGE": "下一页",
       "ZOOM_IN": "放大",
       "ZOOM_OUT": "缩小",
-      "FIT_PAGE": "符合页面",
+      "FIT_PAGE": "适合页面",
       "ROTATE": "旋转",
-      "CROP": "剪切",
-      "SAVE": "保存",
-      "CANCEL": "取消",
+      "CROP": "裁剪",
+      "SAVE": "保存旋转或裁剪",
+      "CANCEL": "取消旋转或裁剪",
       "RESET": "重置",
       "THUMBNAILS": "文档缩略图",
       "THUMBNAILS_PANLEL_CLOSE": "关闭“缩略图”面板",
@@ -518,7 +537,7 @@
       "NOTE_ANNOTATION_IMG": "注释标注"
     },
     "PAGE_LABEL": {
-      "SHOWING": "正在显示",
+      "SHOWING": "显示",
       "OF": "/",
       "PAGE_SELECTOR_LABEL": "页面选择器"
     },
@@ -584,7 +603,7 @@
     },
     "502": {
       "TITLE": "出现错误。",
-      "DESCRIPTION": "错误分支，请重试或联系 IT 支持 [502]。",
+      "DESCRIPTION": "错误网关，请重试或联系 IT 支持 [502]。",
       "SECONDARY_BUTTON": {
         "TEXT": ""
       },
@@ -663,7 +682,7 @@
   },
   "CLIPBOARD": {
     "CLICK_TO_COPY": "单击以复制",
-    "SUCCESS_COPY": "复制到剪贴板上的文本"
+    "SUCCESS_COPY": "文本已复制到剪贴板"
   },
   "SELECT_FILTER": {
     "INPUT": {
@@ -675,7 +694,7 @@
     }
   },
   "ADF_DROPDOWN": {
-    "LOADING": "加载...",
+    "LOADING": "正在加载...",
     "SELECTION_ARIA_LABEL": "{{placeholder}} 组合框 {{selectedOption}}"
   },
   "INFO_DRAWER": {
@@ -694,7 +713,7 @@
   "SESSION_TIMEOUT": {
     "TITLE": "您还在工作吗?",
     "MESSAGE": "由于没有任何活动,您的会话将在 {{seconds}} 秒后结束。",
-    "LOG_OUT": "注销",
+    "LOG_OUT": "退出",
     "CONTINUE_WORKING": "继续工作"
   }
 }

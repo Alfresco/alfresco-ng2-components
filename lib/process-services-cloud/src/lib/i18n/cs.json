@@ -130,8 +130,8 @@
     }
   },
   "ADF_CLOUD_SERVICE_TASK_FILTERS": {
-    "ALL_SERVICE_TASKS": "Všechny úlohy služby",
-    "ERRORED_TASKS": "Úlohy s chybou",
+    "ALL_SERVICE_TASKS": "Všechny úkoly služby",
+    "ERRORED_TASKS": "Úkoly s chybou",
     "COMPLETED_TASKS": "Dokončené úkoly",
     "STATUS": {
       "ALL": "Vše",
@@ -161,7 +161,7 @@
     "ERROR": {
       "MESSAGE": "Zadejte jinou hodnotu",
       "REQUIRED": "Povinné pole",
-      "DATE": "Formát data je DD/MM/RRRR",
+      "DATE": "Formát data je DD/MM/YYYY",
       "MAXIMUM_LENGTH": "Přesáhli jste délku (maximálně lze zadat {{characters}} znaků)."
     }
   },
@@ -263,7 +263,7 @@
       "BUSINESS_KEY": "Obchodní klíč"
     },
     "ERROR": {
-      "DATE": "Formát data je DD/MM/RRRR",
+      "DATE": "Formát data je DD/MM/YYYY",
       "INDALID_START_DATE": "Neplatné datum zahájení",
       "INDALID_END_DATE": "Neplatné datum ukončení",
       "INVALID_DATE_FILTER": "Možnost filtru data není podporována"
@@ -303,7 +303,7 @@
   "ADF_CLOUD_TASK_HEADER": {
     "BUTTON": {
       "CLAIM": "Převzít",
-      "RELEASE": "Vzdát se"
+      "RELEASE": "Uvolnit"
     },
     "PROPERTIES": {
       "TASK_NAME": "Úkol",
@@ -364,19 +364,19 @@
         "COMPLETE": "Dokončit",
         "CANCEL": "Zrušit",
         "CLAIM": "Převzít",
-        "UNCLAIM": "Vzdát se"
+        "UNCLAIM": "Uvolnit"
       }
     },
     "ERROR": {
       "INVALID_DESTINATION_FOLDER_PATH": "Neplatná cesta k cílové složce",
-      "DESTINATION_FOLDER_PATH_ERROR": "Cílová cesta je nesprávná nebo neexistuje, vrácení zpět na -moje- umístění"
+      "DESTINATION_FOLDER_PATH_ERROR": "Cílová cesta je nesprávná nebo neexistuje, bude použito umístění -my-"
     }
   },
   "ADF_CLOUD_FORM_COMPONENT": {
     "RETRIEVE_METADATA": "Automatické vyplnění formuláře"
   },
   "ADF_CLOUD_TASK_ASSIGNMENT_FILTER": {
-    "ASSIGNED_TO": "Přiděleno pro",
+    "ASSIGNED_TO": "Přiřazeno",
     "CURRENT_USER": "Přiděleno mně",
     "UNASSIGNED": "Nepřiřazeno",
     "NONE": "Žádné",

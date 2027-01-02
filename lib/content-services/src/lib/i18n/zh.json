@@ -7,7 +7,7 @@
   },
   "ADF_VERSION_LIST": {
     "ACTIONS": {
-      "RESTORE": "恢复",
+      "RESTORE": "还原",
       "DELETE": "删除",
       "DOWNLOAD": "下载",
       "VIEW": "查看",
@@ -60,13 +60,13 @@
       "THUMBNAIL": "缩略图",
       "NAME": "名称",
       "LOCATION": "位置",
-      "SIZE": "尺寸",
+      "SIZE": "大小",
       "DELETED_ON": "已删除",
       "DELETED_BY": "删除人",
       "STATUS": "状态",
       "MODIFIED_ON": "已修改",
       "MODIFIED_BY": "修改人",
-      "SHARED_BY": "分享人",
+      "SHARED_BY": "共享人",
       "LOAD_MORE": "加载更多"
     },
     "MENU_ACTIONS": {
@@ -93,7 +93,7 @@
     }
   },
   "DROPDOWN": {
-    "PLACEHOLDER_LABEL": "网站列表",
+    "PLACEHOLDER_LABEL": "站点列表",
     "MY_FILES_OPTION": "我的文件"
   },
   "NODE_SELECTOR": {
@@ -114,7 +114,7 @@
     "UPLOAD_BUTTON_SEARCH_WARNING_MESSAGE": "当搜索仍在运行时，您不能上传文件",
     "UPLOAD_BUTTON_PERMISSION_WARNING_MESSAGE": "用户没有向文件夹上传内容的权限",
     "REPOSITORY": "存储库",
-    "UPLOAD_FROM_DEVICE": "从设备上载"
+    "UPLOAD_FROM_DEVICE": "从设备上传"
   },
   "OPERATION": {
     "SUCCESS": {
@@ -141,10 +141,10 @@
       "EXIST": "标记已存在"
     },
     "BUTTON": {
-      "ADD": "添加标题"
+      "ADD": "添加标记"
     },
     "TAGS_CREATOR": {
-      "EXISTING_TAGS": "现有标签:",
+      "EXISTING_TAGS": "现有标记:",
       "EXISTING_TAGS_SELECTION": "选择一个现有标记:",
       "NO_TAGS_CREATED": "未创建标记",
       "NO_EXISTING_TAGS": "没有现有标记",
@@ -200,7 +200,7 @@
   },
   "ADF_FILE_UPLOAD": {
     "BUTTON": {
-      "MINIMIZE": "最小化(&M)",
+      "MINIMIZE": "最小化",
       "MAXIMIZE": "最大化",
       "CLOSE": "关闭",
       "STOP_ALL": "停止上传",
@@ -359,7 +359,7 @@
       "ft_ic_document": "文档文件",
       "ft_ic_website": "网站资源",
       "ft_ic_archive": "存档文件",
-      "ft_ic_presentation": "描述文件",
+      "ft_ic_presentation": "演示文稿文件",
       "ft_ic_spreadsheet": "电子表格文件"
     },
     "DOCUMENT_LIST": {
@@ -385,7 +385,7 @@
     },
     "UNKNOWN_CONFIGURATION": "未知配置",
     "SEARCH_HEADER": {
-      "TITLE": "筛选",
+      "TITLE": "筛选器",
       "TYPE": "类型",
       "FILTER_BY": "根据 {{ category }} 筛选",
       "ACTIVE_FILTER": "活动筛选器",
@@ -415,22 +415,22 @@
     },
     "LOGICAL_SEARCH": {
       "MATCH_ALL": "全部",
-      "MATCH_ALL_LABEL": "匹配所有这些短语",
+      "MATCH_ALL_LABEL": "匹配所有这些词",
       "MATCH_ALL_HINT": "结果将匹配此处输入的所有单词",
       "MATCH_ANY": "任何",
-      "MATCH_ANY_LABEL": "匹配任何这些短语",
+      "MATCH_ANY_LABEL": "匹配任何这些词",
       "MATCH_ANY_HINT": "结果将匹配此处输入的任何单词",
       "MATCH_EXACT": "精确",
       "MATCH_EXACT_LABEL": "匹配此精确短语",
       "MATCH_EXACT_HINT": "结果将匹配整个短语",
       "EXCLUDE": "排除",
-      "EXCLUDE_LABEL": "排除这些短语",
+      "EXCLUDE_LABEL": "排除这些词",
       "EXCLUDE_HINT": "结果将排除包含这些词的匹配项"
     },
     "DATE_RANGE_ADVANCED": {
       "OPTIONS": {
         "ANYTIME": "任何时间",
-        "IN_LAST": "在其内",
+        "IN_LAST": "在最近",
         "BETWEEN": "之间"
       },
       "IN_LAST_LABELS": {
@@ -497,7 +497,7 @@
       "DESCRIPTION": "说明",
       "AUTHOR": "作者",
       "MIMETYPE": "MIME 类型",
-      "SIZE": "尺寸",
+      "SIZE": "大小",
       "CREATOR": "创建者",
       "CREATED_DATE": "创建日期",
       "MODIFIER": "修改者",
@@ -515,7 +515,7 @@
     "CONTENT_TYPE": {
       "DIALOG": {
         "TITLE": "更改内容类型",
-        "DESCRIPTION": "对内容类型进行此更改将永久性地在文档中添加一些属性和存储的元数据.",
+        "DESCRIPTION": "更改内容类型将永久向文档添加一些属性和存储的元数据。",
         "CONFIRM": "确定要更改内容类型吗？",
         "CANCEL": "取消",
         "APPLY": "保存更改",
@@ -544,9 +544,9 @@
     "LINK-WITH-EXPIRY-SETTINGS": "已生成具有到期设置的新链接",
     "EXPIRES": "到期日期",
     "LINK-EXPIRY-DATE": "链接到期日期",
-    "EXPIRATION-LABEL": "截止日期。请按 MM/DD/YYYY 格式输入日期",
-    "EXPIRATION-PLACEHOLDER": "YYYY/MM/DD",
-    "CLIPBOARD-MESSAGE": "已复制到剪贴板的链接",
+    "EXPIRATION-LABEL": "到期日期。请按 MM/DD/YYYY 格式输入日期",
+    "EXPIRATION-PLACEHOLDER": "MM/DD/YYYY",
+    "CLIPBOARD-MESSAGE": "链接已复制到剪贴板",
     "CLOSE": "关闭",
     "COPY_BUTTON_LABEL": "复制链接",
     "CONFIRMATION": {
@@ -556,7 +556,7 @@
       "REMOVE": "删除"
     },
     "UNSHARE_ERROR": "取消共享此文件时出错",
-    "UNSHARE_PERMISSION_ERROR": "你没有权限取消这个文件的共享",
+    "UNSHARE_PERMISSION_ERROR": "您没有权限取消这个文件的共享",
     "INVALID_DATE_ERROR": "无效日期"
   },
   "PERMISSION_MANAGER": {
@@ -639,7 +639,7 @@
       "TOOLTIP": "打开操作菜单"
     },
     "ARIA": {
-      "SELECTED": "已选择 {{ name }}",
+      "SELECTED": "已选中{{ name }}",
       "DESELECTED": "已取消选择 {{ name }}"
     }
   },
@@ -667,7 +667,7 @@
     "VISIBILITY": {
       "PRIVATE": "私有",
       "PUBLIC": "公共",
-      "MODERATED": "适中"
+      "MODERATED": "受审核"
     },
     "HINTS": {
       "SITE_TITLE_EXISTS": "库名已在使用中"
@@ -675,13 +675,13 @@
     "ERRORS": {
       "GENERIC": "我们遇到一个问题",
       "EXISTENT_SITE": "此库 ID 不可用。请尝试使用其他库 ID。",
-      "CONFLICT": "此库 ID 已被使用。请检查垃圾桶。",
+      "CONFLICT": "此库 ID 已被使用。请检查回收站。",
       "ID_TOO_LONG": "对 URL 名称使用 72 个字符或更少字符",
       "DESCRIPTION_TOO_LONG": "对描述使用 512 个字符或更少字符",
       "TITLE_TOO_LONG": "对标题使用 256 个字符或更少字符",
       "TITLE_TOO_SHORT": "标题长度必须至少为 2 个字符",
       "ILLEGAL_CHARACTERS": "仅使用数字和字母",
-      "ONLY_SPACES": "文档库名称不能只包含空格",
+      "ONLY_SPACES": "库名称不能只包含空格",
       "LIBRARY_UPDATE_ERROR": "更新库属性时发生错误",
       "NAME_REQUIRED": "库名称为必填项",
       "ID_REQUIRED": "库 ID 为必填项"
@@ -721,7 +721,7 @@
     }
   },
   "ADF-ASPECT-LIST": {
-    "PROPERTY_NAME": "属性名",
+    "PROPERTY_NAME": "属性名称",
     "DESCRIPTION": "说明",
     "DATA_TYPE": "数据类型",
     "DIALOG": {

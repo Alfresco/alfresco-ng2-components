@@ -15,7 +15,7 @@
     }
   },
   "SAVE": "Opslaan",
-  "COMPLETE": "Voltooid",
+  "COMPLETE": "Voltooien",
   "CANCEL": "Annuleren",
   "CLAIM": "Claimen",
   "UNCLAIM": "Vrijgeven",
@@ -38,13 +38,25 @@
       "WIDGET_UNSUPPORTED": "Dit veld kan niet worden weergegeven: het veldtype {{ type }} is niet beschikbaar.",
       "WIDGET_LOAD_FAILED": "Dit veld kan niet worden weergegeven: het laden van het veldtype {{ type }} is mislukt.",
       "EXPAND_GROUP": "{{ name }} uitvouwen",
-      "COLLAPSE_GROUP": "{{ name }} samenvouwen"
+      "COLLAPSE_GROUP": "{{ name }} samenvouwen",
+      "DATE_TIME_PICKER": {
+        "OPEN": "Kalender openen",
+        "TITLE": "Datum en tijd kiezen",
+        "HOURS": "Uren",
+        "HOURS_VALUE": "{{ value }} uur",
+        "MINUTES": "Minuten",
+        "MINUTES_VALUE": "{{ value }} minuten",
+        "AM": "AM",
+        "PM": "PM",
+        "OK": "OK",
+        "CANCEL": "Annuleren"
+      }
     },
     "START_FORM": {
-      "TITLE": "Beginformulier"
+      "TITLE": "Startformulier"
     },
     "PREVIEW": {
-      "IMAGE_NOT_AVAILABLE": "Preview niet beschikbaar",
+      "IMAGE_NOT_AVAILABLE": "Voorvertoning niet beschikbaar",
       "ATTACH_FILE_WIDGET": {
         "ON_ATTACH_FILE_CLICK": "In de voorvertoningsmodus kunt u geen bestand bijvoegen"
       }
@@ -99,9 +111,9 @@
     },
     "BUTTON": {
       "PREVIOUS_TAB": "Vorige",
-      "PREVIOUS_TAB_TITLE": "Naar vorige tabblad navigeren",
+      "PREVIOUS_TAB_TITLE": "Naar het vorige tabblad navigeren",
       "NEXT_TAB": "Volgende",
-      "NEXT_TAB_TITLE": "Naar volgende tabblad navigeren"
+      "NEXT_TAB_TITLE": "Naar het volgende tabblad navigeren"
     },
     "FIELD_STYLE": {
       "FONT_SIZE": "Lettergrootte",
@@ -153,6 +165,11 @@
         "SIDEBAR_TOGGLE_BUTTON_ARIA_LABEL": "Menu in-/uitschakelen"
       }
     },
+    "SHELL": {
+      "ACCESSIBILITY": {
+        "SKIP_TO_MAIN_CONTENT": "Skip to main content"
+      }
+    },
     "FILE_SIZE": {
       "BYTES": "bytes",
       "KB": "kB",
@@ -166,7 +183,7 @@
     },
     "PAGINATION": {
       "ARIA": {
-        "ITEMS_PER_PAGE": "Selectiefunctie voor paginaformaat",
+        "ITEMS_PER_PAGE": "Selectiefunctie voor paginagrootte",
         "CURRENT_PAGE": "Selectiefunctie voor huidige pagina",
         "PREVIOUS_PAGE": "Knop Vorige pagina",
         "NEXT_PAGE": "Knop Volgende pagina"
@@ -174,7 +191,9 @@
       "ITEMS_RANGE": "{{ range }} van {{ total }} wordt weergegeven",
       "ITEMS_PER_PAGE": "Items per pagina",
       "CURRENT_PAGE": "Pagina {{ number }}",
-      "TOTAL_PAGES": "van {{ total }}"
+      "TOTAL_PAGES": "van {{ total }}",
+      "ONE_ITEM_FOUND": "1 resultaat gevonden",
+      "TOTAL_ITEMS_FOUND": "{{ totalItems }} resultaten gevonden"
     },
     "DIALOG": {
       "DOWNLOAD_ZIP": {
@@ -192,13 +211,13 @@
       },
       "UNSAVED_CHANGES": {
         "TITLE": "Niet-opgeslagen wijzigingen",
-        "DESCRIPTION": "U hebt niet-opgeslagen wijzigingen op dit scherm. Weet u zeker dat u wilt vertrekken zonder de wijzigingen op te slaan?",
+        "DESCRIPTION": "U hebt niet-opgeslagen wijzigingen op dit scherm. Weet u zeker dat u dit scherm wilt verlaten zonder de wijzigingen op te slaan?",
         "DISCARD_CHANGES_BUTTON": "Wijzigingen negeren"
       }
     },
     "BREADCRUMBS": {
       "TITLE": "Navigatiepad",
-      "SHOWALL": "Alles bekijken"
+      "SHOWALL": "Alles weergeven"
     },
     "FILE_DIALOG": {
       "FILE_LOCK": "Bestand vergrendelen",
@@ -218,10 +237,10 @@
       "FOLDER_NAME": {
         "LABEL": "Naam",
         "ERRORS": {
-          "REQUIRED": "Mapnaam is vereist",
-          "SPECIAL_CHARACTERS": "Mapnaam mag de volgende tekens niet bevatten: * \" < > \\ / ? : |",
-          "ENDING_DOT": "Mapnaam mag niet eindigen met een punt .",
-          "ONLY_SPACES": "Mapnaam mag niet alleen uit spaties bestaan"
+          "REQUIRED": "Mapnaam is verplicht",
+          "SPECIAL_CHARACTERS": "De mapnaam mag de volgende tekens niet bevatten: * \" < > \\ / ? : |",
+          "ENDING_DOT": "De mapnaam mag niet eindigen op een punt .",
+          "ONLY_SPACES": "De mapnaam mag niet alleen uit spaties bestaan"
         }
       },
       "FOLDER_DESCRIPTION": {
@@ -239,7 +258,7 @@
       "CANCEL_BUTTON": {
         "LABEL": "Annuleren"
       },
-      "FOLDER_CREATED_SUCCESS": "Map '{{ name }}' is succesvol gemaakt",
+      "FOLDER_CREATED_SUCCESS": "Map '{{ name }}' is succesvol aangemaakt",
       "FOLDER_UPDATED_SUCCESS": "Map '{{ name }}' is succesvol bijgewerkt"
     },
     "MESSAGES": {
@@ -277,17 +296,17 @@
       "VALIDATORS": {
         "FLOAT_VALIDATION_ERROR": "Gebruik een getalnotatie",
         "INT_VALIDATION_ERROR": "Gebruik een notatie voor gehele getallen",
-        "LONG_VALIDATION_ERROR": "Gebruik een lange notatie",
-        "LENGTH_VALIDATION_ERROR": "Lengte van waarde moet liggen tussen {{ minLength }} en {{ maxLength }}",
-        "MATCH_VALIDATION_ERROR": "Waarde komt niet overeen met patroon: {{ expression }}",
-        "MINMAX_VALIDATION_ERROR": "Waarde moet liggen tussen {{ minValue }} en {{ maxValue }}",
+        "LONG_VALIDATION_ERROR": "Gebruik een long-notatie",
+        "LENGTH_VALIDATION_ERROR": "De lengte van de waarde moet tussen {{ minLength }} en {{ maxLength }} liggen",
+        "MATCH_VALIDATION_ERROR": "Waarde komt niet overeen met het patroon: {{ expression }}",
+        "MINMAX_VALIDATION_ERROR": "De waarde moet tussen {{ minValue }} en {{ maxValue }} liggen",
         "ONLY_POSITIVE_NUMBER": "Alleen een positieve waarde is toegestaan"
       },
       "MORE": "Meer"
     },
     "METADATA": {
       "BASIC": {
-        "HEADER": "Eigenschappen",
+        "HEADER": "Algemene informatie",
         "NAME": "Naam",
         "TITLE": "Titel",
         "DESCRIPTION": "Beschrijving",
@@ -295,9 +314,9 @@
         "MIMETYPE": "Mimetype",
         "SIZE": "Grootte",
         "CREATOR": "Maker",
-        "CREATED_DATE": "Datum gemaakt",
-        "MODIFIER": "Gewijzigd door",
-        "MODIFIED_DATE": "Datum gewijzigd",
+        "CREATED_DATE": "Aanmaakdatum",
+        "MODIFIER": "Aangepast door",
+        "MODIFIED_DATE": "Datum aangepast",
         "CONTENT_TYPE": "Contenttype"
       },
       "CONTENT_TYPE": {
@@ -327,7 +346,7 @@
       },
       "ACCESSIBILITY": {
         "EDIT": "{{ sectionName }} bewerken",
-        "DATEPICKER": "Gebruik de pijltoetsen om te navigeren tussen datums. Met pijl-omhoog en pijl-omlaag gaat u naar dezelfde dag in de  volgende of vorige week. Met pijl-links en pijl-rechts gaat u naar de volgende of vorige dag. Druk op Enter of Return om een datum te selecteren.",
+        "DATEPICKER": "Gebruik de pijltoetsen om te navigeren tussen datums. Met pijl-omhoog en pijl-omlaag gaat u naar dezelfde dag in de volgende of vorige week. Met pijl-links en pijl-rechts gaat u naar de volgende of vorige dag. Druk op Enter of Return om een datum te selecteren.",
         "COPY_TO_CLIPBOARD_MESSAGE": "Waarde gekopieerd naar klembord",
         "EDIT_ASPECTS": "Aspect bewerken",
         "SECTION": "Sectie {{ sectionName }}"
@@ -350,10 +369,10 @@
       }
     },
     "FEATURE-FLAGS": {
-      "OVERRIDES": "Feature flag-overschrijvingen",
+      "OVERRIDES": "Overschrijvingen van featurevlaggen",
       "FILTER_OR_ADD_NEW": "Filteren of nieuwe toevoegen",
       "FILTER": "Filteren",
-      "ADD_NEW": "Nieuwe feature flag toevoegen (Shift + Enter)"
+      "ADD_NEW": "Nieuwe featurevlag toevoegen (Shift + Enter)"
     }
   },
   "COMMENTS": {
@@ -361,7 +380,7 @@
     "NONE": "Geen opmerkingen",
     "ADD": "Toevoegen",
     "HEADER": "Opmerkingen ({{ count }})",
-    "CREATED_BY_HEADER": "Gemaakt door",
+    "CREATED_BY_HEADER": "Aangemaakt door",
     "MESSAGE_HEADER": "Bericht",
     "EMPTY_ERROR": "Opmerking mag niet leeg zijn",
     "DIALOG": {
@@ -392,7 +411,7 @@
       "USERNAME-MIN": "Uw gebruikersnaam moet uit minstens {{ minLength }} tekens bestaan.",
       "PASSWORD-REQUIRED": "Voer uw wachtwoord in om u aan te melden",
       "LOGIN-ERROR-CREDENTIALS": "U hebt een onbekende gebruikersnaam of een onbekend wachtwoord ingevoerd",
-      "LOGIN-ERROR-PROVIDERS": "De definitie van providers kan niet ongedaan worden gemaakt",
+      "LOGIN-ERROR-PROVIDERS": "Providers mogen niet ongedefinieerd zijn",
       "LOGIN-ERROR-CORS": "CORS-uitzondering, controleer uw serverconfiguratie",
       "LOGIN-ERROR-CSRF": "CSRF-uitzondering, stel \"disableCSRF\": true in in app.config.json",
       "LOGIN-ECM-LICENSE": "Alfresco Content Services-repository bevindt zich in de modus Alleen-lezen",
@@ -418,7 +437,7 @@
       }
     },
     "CONTENT-ACTIONS": {
-      "TOOLTIP": "Content-acties",
+      "TOOLTIP": "Contentacties",
       "SELECT_COLUMNS": "Kolommen selecteren"
     },
     "ACCESSIBILITY": {
@@ -426,7 +445,7 @@
       "SELECT_ALL": "Alles selecteren",
       "SELECT_FILE": "Bestand selecteren",
       "SELECTED": "Geselecteerd",
-      "ROW_SELECTION": "Druk op spatie om rijselectie in/uit te schakelen",
+      "ROW_SELECTION": "Druk op spatie om rijselectie in-/uit te schakelen",
       "SORT_ASCENDING": "Oplopend",
       "SORT_DESCENDING": "Aflopend",
       "SORT_NONE": "Geen",
@@ -460,13 +479,13 @@
       "MISCELLANEOUS": "Overig"
     },
     "COLUMNS_SELECTOR": {
-      "COLUMNS": "Kolommen",
+      "COLUMNS": "Zichtbare kolommen kiezen",
       "SEARCH": "Zoeken",
       "APPLY": "Toepassen",
       "COLUMNS_VISIBILITY": "Selecteer kolommen om weer te geven"
     },
     "DRAG_DROP": {
-      "DESTINATION_HINT": "Vrijgeven om te verplaatsen naar {{ destination }}",
+      "DESTINATION_HINT": "Loslaten om te verplaatsen naar {{ destination }}",
       "CLOSE_HINT": "Esc om te annuleren"
     }
   },
@@ -496,8 +515,8 @@
       "INFO": "Info",
       "FULLSCREEN": "Modus voor volledig scherm activeren",
       "CLOSE": "Sluiten",
-      "NEXT_FILE": "Volgende bestand",
-      "PREV_FILE": "Vorige bestand",
+      "NEXT_FILE": "Volgend bestand",
+      "PREV_FILE": "Vorig bestand",
       "WAIT": "Wachten"
     },
     "ARIA": {
@@ -509,8 +528,8 @@
       "FIT_PAGE": "Aangepast aan pagina",
       "ROTATE": "Draaien",
       "CROP": "Bijsnijden",
-      "SAVE": "Opslaan",
-      "CANCEL": "Annuleren",
+      "SAVE": "Draaien of bijsnijden opslaan",
+      "CANCEL": "Draaien of bijsnijden annuleren",
       "RESET": "Opnieuw instellen",
       "THUMBNAILS": "Documentminiaturen",
       "THUMBNAILS_PANLEL_CLOSE": "Venster met miniaturen sluiten",
@@ -523,7 +542,7 @@
       "PAGE_SELECTOR_LABEL": "Selectiefunctie voor pagina"
     },
     "LOADING": "Wordt geladen",
-    "UNKNOWN_FORMAT": "Kan preview niet laden. Onbekende indeling.",
+    "UNKNOWN_FORMAT": "Kan voorvertoning niet laden. Niet-ondersteund bestandstype of laadfout. Probeer de pagina te vernieuwen.",
     "SIDEBAR": {
       "THUMBNAILS": {
         "PAGE": "Pagina {{ pageNum }}"
@@ -537,7 +556,7 @@
     },
     "SUBTITLES": "Ondertitels",
     "NON_RESPONSIVE_DIALOG": {
-      "HEADER": "Voorbeeld laden vertraagd",
+      "HEADER": "Laden van voorvertoning vertraagd",
       "LABEL": "U kunt blijven wachten of het document downloaden."
     }
   },
@@ -620,7 +639,7 @@
       "CONTENT_SERVICE_HOST": "Alfresco Content Services-URL: {{ value }}",
       "PROCESS_SERVICE_HOST": "Alfresco Process Services-URL: {{ value }}"
     },
-    "REPOSITORY": "Opslagplaats",
+    "REPOSITORY": "Repository",
     "PACKAGES": {
       "TITLE": "Pakketten",
       "NAME": "Naam",
@@ -679,7 +698,7 @@
     "SELECTION_ARIA_LABEL": "{{placeholder}} keuzelijst met invoervak {{selectedOption}}"
   },
   "INFO_DRAWER": {
-    "ICON": "Node Icon"
+    "ICON": "Nodepictogram"
   },
   "DYNAMIC_CHIP_LIST": {
     "LOAD_MORE": "Meer laden",

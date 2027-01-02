@@ -15,7 +15,7 @@
     "APPS": {
       "TITLE": "Geen toepassingen gevonden",
       "SUBTITLE": "Maak een nieuwe toepassing die u later gemakkelijk wilt kunnen vinden",
-      "TASK_APP_NAME": "Taak-app"
+      "TASK_APP_NAME": "Taken-app"
     },
     "LIST": {
       "MESSAGES": {
@@ -29,7 +29,7 @@
       "THUMBNAIL": "Miniatuur",
       "DURATION": "Duur",
       "PARENT_TASK_ID": "Id bovenliggende taak",
-      "NAME": "Naam",
+      "NAME": "Taaknaam",
       "ASSIGNEE": "Toegewezen persoon",
       "ASSIGNEE_DEFAULT": "Geen toegewezen persoon",
       "PRIORITY": "Prioriteit",
@@ -40,7 +40,7 @@
       "CATEGORY_DEFAULT": "Geen categorie",
       "PARENT_NAME": "Naam bovenliggend element",
       "PARENT_NAME_DEFAULT": "Geen bovenliggend element",
-      "CREATED_BY": "Gemaakt door",
+      "CREATED_BY": "Aangemaakt door",
       "CREATED": "Aangemaakt",
       "END_DATE": "Einddatum",
       "ID": "Id",
@@ -61,7 +61,7 @@
         "INFO_DRAWER_TAB_ACTIVITY_TITLE": "Activiteit",
         "INFO_DRAWER_TAB_DETAILS_TITLE": "Gegevens",
         "ASSIGNEE": "Toegewezen persoon",
-        "DUE": "Vervalt",
+        "DUE": "Vervaldatum",
         "FORM": "Formulier",
         "PEOPLE": "Personen met wie deze taak is gedeeld",
         "COMMENTS": "Opmerkingen",
@@ -71,7 +71,7 @@
         "ADD_ASSIGNEE": "Nieuwe toegewezen persoon toevoegen"
       },
       "BUTTON": {
-        "COMPLETE": "Voltooid",
+        "COMPLETE": "Voltooien",
         "CLAIM": "Claimen",
         "UNCLAIM": "Vrijgeven",
         "DRAG-ATTACHMENT": "Bestanden neerzetten om te uploaden",
@@ -96,7 +96,7 @@
       "CHECKLIST": {
         "NONE": "Geen controlelijst",
         "DIALOG": {
-          "TITLE": "Nieuw vakje geselecteerd",
+          "TITLE": "Nieuw controlepunt",
           "CANCEL-BUTTON": "Annuleren",
           "ADD-BUTTON": "Controlelijst toevoegen",
           "PLACEHOLDER": "Naam"
@@ -115,7 +115,7 @@
       "DEFAULT": {
         "MY_TASKS": "Mijn taken",
         "OVERDUE_TASKS": "Taken met achterstallige termijn",
-        "UNASSIGNED_TASKS": "Niet toegewezen taken",
+        "UNASSIGNED_TASKS": "Niet-toegewezen taken",
         "COMPLETED_TASKS": "Voltooide taken"
       }
     },
@@ -139,7 +139,7 @@
         },
         "ERROR": {
           "REQUIRED": "Veld vereist",
-          "DATE": "Datumnotatie dd-mm-jjjj",
+          "DATE": "Datumnotatie DD/MM/JJJJ",
           "MAXIMUM_LENGTH": "Lengte overschreden, max. {{characters}} tekens.",
           "MESSAGE": "Voer een andere waarde in"
         }
@@ -182,12 +182,12 @@
     "LIST": {
       "TITLE": "Geen processen gevonden",
       "SUBTITLE": "Maak een nieuw proces dat u later gemakkelijk wilt kunnen vinden",
-      "SUMMARY": "{{total}} procesinstances gevonden",
-      "ERROR": "Kan procesinstances niet laden. Probeer het opnieuw of geef het volgende bericht door aan het IT-team: {{errorMessage}}"
+      "SUMMARY": "{{total}} procesinstanties gevonden",
+      "ERROR": "Kan procesinstanties niet laden. Probeer het opnieuw of geef het volgende bericht door aan het IT-team: {{errorMessage}}"
     },
     "FILTERS": {
       "MESSAGES": {
-        "NONE": "Geen procesinstancefilter geselecteerd."
+        "NONE": "Geen procesinstantiefilter geselecteerd."
       },
       "DEFAULT": {
         "RUNNING": "Wordt uitgevoerd",
@@ -204,10 +204,10 @@
       "END_DATE_DEFAULT": "Geen vervaldatum",
       "CATEGORY": "Categorie",
       "CATEGORY_DEFAULT": "Geen categorie",
-      "CREATED_BY": "Gemaakt door",
+      "CREATED_BY": "Aangemaakt door",
       "CREATED_BY_DEFAULT": "Geen toegewezen persoon",
       "CREATED": "Aangemaakt",
-      "BUSINESS_KEY": "Business key",
+      "BUSINESS_KEY": "Bedrijfssleutel",
       "BUSINESS_KEY_DEFAULT": "Geen",
       "DESCRIPTION": "Beschrijving",
       "DESCRIPTION_DEFAULT": "Geen beschrijving",
@@ -226,10 +226,10 @@
         "STARTED": "Gestart",
         "ENDED": "Beëindigd",
         "COMMENTS": "Opmerkingen",
-        "START_FORM": "Beginformulier",
+        "START_FORM": "Startformulier",
         "TASKS_ACTIVE": "Actieve taken",
         "TASKS_COMPLETED": "Voltooide taken",
-        "TASK_SUBTITLE": "Toegewezen aan {{user}}, gemaakt {{created}}",
+        "TASK_SUBTITLE": "Toegewezen aan {{user}}, aangemaakt {{created}}",
         "REFRESH": "Vernieuwen"
       },
       "BUTTON": {
@@ -244,7 +244,7 @@
         "NONE": "Geen procesdetails gevonden"
       },
       "TASKS": {
-        "NO_ACTIVE": "Geen momenteel actieve taken",
+        "NO_ACTIVE": "Momenteel geen actieve taken",
         "NO_COMPLETED": "Nog geen taken voltooid",
         "TASK_DETAILS": "Taakdetails",
         "TASK_CLOSE": "Sluiten"
@@ -286,7 +286,7 @@
     "START_PROCESS": {
       "BUTTON": "Proces starten",
       "NO_PROCESS_DEFINITIONS": "U kunt geen proces starten omdat er geen procesdefinities beschikbaar zijn",
-      "NO_START_FORM": "Geen beginformulier",
+      "NO_START_FORM": "Geen startformulier",
       "NO_PROCESS_DEF_SELECTED": "Geen procesdefinitie geselecteerd",
       "FORM": {
         "LABEL": {
@@ -303,7 +303,7 @@
       },
       "ERROR": {
         "LOAD_PROCESS_DEFS": "Kan procesdefinities niet laden, controleer of u over toegang beschikt.",
-        "START": "Kan geen nieuwe procesinstance starten, controleer of u over toegang beschikt.",
+        "START": "Kan geen nieuwe procesinstantie starten, controleer of u over toegang beschikt.",
         "MAXIMUM_LENGTH": "Lengte overschreden, max. {{characters}} tekens.",
         "SPACE_VALIDATOR": "Mag niet beginnen of eindigen met een spatie.",
         "PROCESS_NAME_REQUIRED": "Procesnaam is vereist."
@@ -322,15 +322,15 @@
       },
       "COLUMNS": {
         "NAME": "Naam",
-        "CREATED-ON": "Gemaakt op"
+        "CREATED-ON": "Aangemaakt op"
       }
     }
   },
   "APP": {
     "DIALOG": {
       "START": "Doorgaan",
-      "TITLE": "App selecteren",
-      "LIST": "Lijst met apps",
+      "TITLE": "Proces-app selecteren",
+      "LIST": "Lijst met proces-apps",
       "ERROR": "Er is een probleem opgetreden bij het verbinden met Process Services"
     }
   },
@@ -351,7 +351,7 @@
       "COMPLETE-TASK-MESSAGE": "Taak {{taskName}} voltooid",
       "COMPLETE-TASK-SUB-MESSAGE": "Geen formulieren om toe te voegen",
       "BUTTONS": {
-        "COMPLETE": "Voltooid",
+        "COMPLETE": "Voltooien",
         "CANCEL": "Annuleren",
         "CLAIM": "Claimen",
         "UNCLAIM": "Vrijgeven"
